@@ -78,6 +78,7 @@ export default function Guion({ id }: { id: string }) {
   const [escribiendo, setEscribiendo] = useState(false)
   const [fallo, setFallo] = useState('')
   const [recien, setRecien] = useState(false)
+  const [volviendo, setVolviendo] = useState(false)
 
   const datos = guion.data
   const elegida = ia ?? (datos && esIA(datos.modelo_guion) ? datos.modelo_guion : MODELO_SUGERIDO)
@@ -112,6 +113,19 @@ export default function Guion({ id }: { id: string }) {
     // También tras un fallo: el guion pudo quedar guardado antes de que se cortara la respuesta.
     await consultas.invalidateQueries({ queryKey: ['guion', id] })
     setEscribiendo(false)
+  }
+
+  // GUI-011: un guion fallido vuelve a borrador; escribirlo otra vez pide su propio «sí».
+  async function reintentar() {
+    setVolviendo(true)
+    setFallo('')
+    try {
+      await pedirApi(`/anuncios/${id}/continuar`, { metodo: 'POST' })
+    } catch {
+      setFallo('No pudimos volver a empezar. No se cobró nada. Vuelve a intentar.')
+    }
+    await consultas.invalidateQueries({ queryKey: ['guion', id] })
+    setVolviendo(false)
   }
 
   if (datos) {
@@ -202,7 +216,15 @@ export default function Guion({ id }: { id: string }) {
       vista={datos && <VistaPrevia imagen={datos.foto} alt={`Foto 1 de ${datos.nombre}`} pie={datos.nombre} />}
       accion={
         datos &&
-        datos.estado !== 'error' && (
+        (datos.estado === 'error' ? (
+          <Boton
+            variante="primario"
+            cargando={volviendo ? 'Preparando…' : undefined}
+            onClick={() => void reintentar()}
+          >
+            Intentar de nuevo
+          </Boton>
+        ) : (
           <Boton
             variante="primario"
             disabled={!maximo}
@@ -211,7 +233,7 @@ export default function Guion({ id }: { id: string }) {
           >
             Sí, escribir el guion ({boton})
           </Boton>
-        )
+        ))
       }
     >
       {guion.isPending ? (
@@ -233,13 +255,16 @@ export default function Guion({ id }: { id: string }) {
           Puede que se haya borrado.
         </Aviso>
       ) : datos.estado === 'error' ? (
-        <Aviso
-          tono="error"
-          titulo="No pudimos escribir el guion."
-          accion={<EnlaceBoton a={`/productos/${datos.producto_id}/estilo`}>Crear otro anuncio</EnlaceBoton>}
-        >
-          {datos.error_mensaje ?? 'Algo falló de nuestro lado.'}
-        </Aviso>
+        <>
+          <Aviso
+            tono="error"
+            titulo="No pudimos escribir el guion."
+            accion={<EnlaceBoton a={`/productos/${datos.producto_id}/estilo`}>Crear otro anuncio</EnlaceBoton>}
+          >
+            {datos.error_mensaje ?? 'Algo falló de nuestro lado.'}
+          </Aviso>
+          {fallo && <p role="alert">{fallo}</p>}
+        </>
       ) : (
         <>
           <div>

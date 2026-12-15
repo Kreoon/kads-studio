@@ -17,3 +17,4 @@
 - T26: «Continuar» que solo monta (error → montando) no pasa por la fila de 10: puede haber 11 en marcha (ANU-006).
 - T26: el límite de peticiones está escrito tres veces (guiones, aprobaciones, anuncios); llevarlo a shared.
 - T26: si una tarea ya cobrada no se puede copiar porque su enlace venció, «Continuar» la vuelve a intentar sin pagar y falla siempre.
+- T27: JS inicial en 173,91 kB gzip según Vite (169,8 KiB; antes 172,89 kB). Si el límite de 170 se mide en kB de 1000 bytes, ya se pasaba: importar shared/ui sin el índice o marcar sideEffects.

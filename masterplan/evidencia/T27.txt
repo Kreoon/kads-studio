@@ -1,0 +1,39 @@
+# T27 · casa-dev (/srv/data/dev/kads-studio-t07), MODO_PRUEBA=1, Supabase de pruebas, Chromium (escritorio y móvil), sin gasto. 2026-12-15
+$ npx playwright test tests/e2e/avance.spec.ts --reporter=list 2>/dev/null
+Running 8 tests using 2 workers
+  ✓  1 [movil] › tests/e2e/avance.spec.ts:67:1 › el avance se mueve solo, y en error dice qué pasó, cuánto se gastó y deja continuar (5.2s)
+  ✓  2 [chromium] › tests/e2e/avance.spec.ts:67:1 › el avance se mueve solo, y en error dice qué pasó, cuánto se gastó y deja continuar (6.4s)
+  ✓  3 [movil] › tests/e2e/avance.spec.ts:99:1 › cuando queda listo lo dice y el MP4 se descarga (3.8s)
+  ✓  4 [chromium] › tests/e2e/avance.spec.ts:99:1 › cuando queda listo lo dice y el MP4 se descarga (3.0s)
+  ✓  5 [movil] › tests/e2e/avance.spec.ts:135:1 › en Mis anuncios se ve su estado, va a la papelera y se recupera (5.5s)
+  ✓  6 [chromium] › tests/e2e/avance.spec.ts:135:1 › en Mis anuncios se ve su estado, va a la papelera y se recupera (5.3s)
+  ✓  7 [movil] › tests/e2e/avance.spec.ts:160:1 › «Intentar de nuevo» en un guion fallido vuelve a dejar pedirlo, sin desbordar a 360 px (3.6s)
+  ✓  8 [chromium] › tests/e2e/avance.spec.ts:160:1 › «Intentar de nuevo» en un guion fallido vuelve a dejar pedirlo, sin desbordar a 360 px (3.6s)
+  8 passed (23.8s)
+exit 0
+$ npm run lint
+> kads-studio@0.0.0 lint
+> eslint .
+exit 0
+$ npm run typecheck
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+exit 0
+$ npm run build 2>&1 | grep -E "assets/|built"
+.output/public/assets/index-ZXlzx6Xv.css         20.82 kB │ gzip:   5.26 kB
+.output/public/assets/aprobaciones-DCDWzfJj.js    0.36 kB │ gzip:   0.25 kB
+.output/public/assets/guiones-cHNXPafq.js         0.57 kB │ gzip:   0.35 kB
+.output/public/assets/anuncios-B4HCWRdW.js        0.72 kB │ gzip:   0.38 kB
+.output/public/assets/cuentas-iGIbjpUG.js         3.40 kB │ gzip:   1.53 kB
+.output/public/assets/Estilo-BFfBY69k.js          4.57 kB │ gzip:   2.16 kB
+.output/public/assets/Avance-BxTdX-VR.js          5.37 kB │ gzip:   2.42 kB
+.output/public/assets/Detalle-DAGy2RwX.js         5.96 kB │ gzip:   2.64 kB
+.output/public/assets/Costo-92YiWBBL.js           6.27 kB │ gzip:   2.80 kB
+.output/public/assets/MisAnuncios-BrKe99na.js     9.25 kB │ gzip:   3.91 kB
+.output/public/assets/Guion-CwKFX6SC.js           9.81 kB │ gzip:   3.94 kB
+.output/public/assets/productos-kkQQalSj.js      13.67 kB │ gzip:   5.33 kB
+.output/public/assets/index-Cn4YW6Uo.js         592.34 kB │ gzip: 173.91 kB
+[plugin builtin:vite-reporter] 
+✓ built in 358ms
+✓ built in 3.21s
+exit 0
