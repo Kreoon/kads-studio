@@ -2,6 +2,7 @@
 // cada ruta se declara aquí con su camino completo debajo de /api.
 import { Router, type RequestHandler } from 'express'
 import { leerEnvServidor } from '../../shared/env.server'
+import { arrancarAnuncio } from '../aprobaciones/index.server'
 import { usuarioDe } from '../cuentas/index.server'
 import { crearAlmacen, type Almacen } from './datos/anuncios'
 import {
@@ -58,7 +59,9 @@ rutasGuiones.get('/anuncios/:id/guion/cotizacion', limite('cotizar', 60), async 
 })
 
 rutasGuiones.post('/anuncios/:id/guion', limite('guion', 5), async (req, res) => {
-  res.json(await escribirElGuion(usuarioDe(res), String(req.params.id), req.body))
+  const escrito = await escribirElGuion(usuarioDe(res), String(req.params.id), req.body)
+  await arrancarAnuncio(usuarioDe(res), escrito.anuncio.id)
+  res.json(escrito)
 })
 
 rutasGuiones.put('/anuncios/:id/escenas/:orden', limite('escena', 60), async (req, res) => {

@@ -1,0 +1,42 @@
+T15 · casa-dev (/srv/data/dev/kads-studio-t12), MODO_PRUEBA=1, sin gasto. 2026-12-14
+Las pruebas se escribieron antes del codigo, pero no se corrieron en rojo.
+$ npx vitest run tests/flujo/decision.test.ts tests/api/aprobaciones.test.ts
+✓ Compiled workflows in 2.0s (104 steps, 2 workflows)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t12
+
+ ✓ tests/flujo/decision.test.ts (4 tests) 6281ms
+   ✓ el run cotiza y espera (1)
+     ✓ deja una sola pendiente con su token y su plazo de 8 días, sin gastar 704ms
+ ✓ tests/api/aprobaciones.test.ts (6 tests) 8274ms
+   ✓ APR-003: el «sí» se registra una sola vez (1)
+     ✓ dos toques a la vez: uno decide y el otro responde 409; el run sigue 1065ms
+   ✓ APR-004: el costo mostrado ya no es el vigente (1)
+     ✓ rechaza el «sí», dice el costo nuevo y sigue pendiente 388ms
+   ✓ APR-008: los topes (2)
+     ✓ si se supera TOPE_DIARIO_USD responde 402 y explica por qué 333ms
+     ✓ si se supera TOPE_MENSUAL_USD responde 402 y explica por qué 320ms
+   ✓ APR-005: «no» (1)
+     ✓ deja el anuncio rechazado sin llamadas pagas de generación 371ms
+   ✓ quién y qué puede entrar (1)
+     ✓ lo ajeno y lo que no existe responden 404; una entrada inválida, 400 565ms
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  23:17:18
+   Duration  9.59s (tests 87%, import 13%)
+
+exit 0
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
