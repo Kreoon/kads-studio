@@ -1,4 +1,3 @@
-/// <reference types="vitest/config" />
 import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
 import { readFile } from 'node:fs/promises'
