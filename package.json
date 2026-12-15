@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "test:e2e": "playwright test",
-    "db:test": "supabase test db --remote=\"${DB_PRUEBAS_URL:?Falta DB_PRUEBAS_URL}\" --yes",
+    "db:test": "bash scripts/db-test.sh",
     "db:types": "supabase gen types typescript --remote=\"${DB_PRUEBAS_URL:?Falta DB_PRUEBAS_URL}\" > src/shared/supabase-tipos.ts",
     "mp:deriva": "node masterplan/bin/masterplan.mjs deriva",
     "mp:modulos": "node masterplan/bin/masterplan.mjs modulo revisar"

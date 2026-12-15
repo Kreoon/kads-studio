@@ -1,0 +1,11 @@
+# Supabase local (CI y equipos con Docker). Referencia:
+# https://supabase.com/docs/guides/local-development/cli/config
+# El nodo de pruebas no usa `supabase start`: ver scripts/base-pruebas.sh.
+project_id = "kads-studio"
+
+[db]
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]

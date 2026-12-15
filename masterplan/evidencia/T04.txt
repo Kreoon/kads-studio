@@ -1,0 +1,43 @@
+T04 · Tablas, permisos y aislamiento entre cuentas · nodo casa-dev (Supabase de pruebas, Podman)
+
+Migración aplicada sobre una base sin tablas en public (primera vez):
+$ supabase db push --remote="$DB_PRUEBAS_URL" --yes
+Applying migration 20261215031000_tablas.sql...
+Finished supabase db push.
+
+Antes de la migración, la prueba fallaba como se esperaba:
+ERROR:  relation "public.producto" does not exist
+La semilla se ensayó tras la migración dentro de una transacción con rollback, sin errores (no quedó cargada).
+
+$ npm run db:test
+
+> kads-studio@0.0.0 db:test
+> bash scripts/db-test.sh
+
+/srv/data/dev/kads-studio-t12/supabase/tests/aislamiento.test.sql .. ok
+All tests successful.
+Files=1, Tests=119,  0 wallclock secs ( 0.03 usr +  0.01 sys =  0.04 CPU)
+Result: PASS
+exit 0
+$ npm run db:types
+
+> kads-studio@0.0.0 db:types
+> supabase gen types typescript --remote="${DB_PRUEBAS_URL:?Falta DB_PRUEBAS_URL}" > src/shared/supabase-tipos.ts
+
+Target: custom Postgres (127.0.0.1:48601)
+Connecting to 127.0.0.1 48601
+Generated TypeScript is unformatted. Format it with:
+  npx oxfmt <generated-file.ts>
+exit 0
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
