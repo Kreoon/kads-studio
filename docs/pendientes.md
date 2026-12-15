@@ -7,9 +7,9 @@
 - Montaje: instalar las fuentes de DESIGN.md en la composición antes de T24; npm test ahora descarga Chrome y renderiza (separar en CI).
 - ANTES DE GASTAR: T19/T20 están hechas solo en modo prueba. Falta contrastar APIMart y ElevenLabs reales (labios en español, costos, errores, URL de música), Omni exige URL públicas, revisar Idempotency-Key (ADR-001) y la música de respaldo de ElevenLabs.
 - T24, con cuenta de Vercel: la ruta `MODO_PRUEBA=0` de `modules/montaje/logica/sandbox.ts` nunca se ha ejecutado. Falta render real (tiempo y costo), comprobar que `montaje/` y `package.json` viajan en la función de Nitro, y preparar un snapshot (hoy cada intento instala bibliotecas, dependencias y Chrome).
-- T24 → T25: llamar `montar(usuarioId, anuncioId, trabajo?)` con `sleep` mientras responda `montando`. El botón «Continuar» de MON-003 es de T26/T27.
-- Generación (T21): la imagen de cada escena se genera y se paga, pero ni el clip ni el montaje la usan. Decidir si es el primer cuadro del clip o si se deja de generar.
 - Generación (T21): los máximos de GEN-006 se cuentan sin candado; dos anuncios de una cuenta que avancen a la vez pueden pasarse. Cerrar con una función SQL.
 - Gasto: `gasto.resolucion` sigue sin escribirse; generacion deduce el reenvío de un «sí» `cobro_dudoso` posterior al cierre. db:test en CI requiere DB_PRUEBAS_URL y psql.
 - Alternos (T22), sin probar: gemini-omni-1.1-flash no admite `duration` (el clip podría quedar más corto que la voz); la imagen usa gpt-image-2.5-ext versión sunburst porque el gpt-image-2.5-sunburst de api.md no tiene precio verificado. No hay alterno para el video con labios (el caso de UGC), efectos ni música (api.md dice ElevenLabs y no hay cliente).
-- T25: faltan funciones para `arrancar_o_encolar`, pasar a `montando` y el progreso; sus archivos solo incluyen el workflow. Si un «sí» nuevo tarda más de 72 h, lo que quedó en vuelo vence en APIMart.
+- T25: la imagen de cada escena es el primer cuadro del clip sin voz y una referencia (`@Escena-1`) en el hablado (SkyReels no admite primer cuadro con `ref_images`). Según docs.apimart.ai; sin probar con gasto real.
+- T25: el montaje local usa puertos fijos (MONTAJE_PUERTO y el de Chrome): dos anuncios que monten a la vez en el mismo equipo pueden fallar. No afecta a Vercel Sandbox.
+- T25: si un «sí» nuevo tarda más de 72 h, lo que quedó en vuelo vence en APIMart.

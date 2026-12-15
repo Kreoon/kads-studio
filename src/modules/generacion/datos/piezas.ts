@@ -96,6 +96,11 @@ export async function guardarEscena(usuarioId: string, escenaId: string, cambios
   if (error) throw error
 }
 
+export async function guardarProgreso(usuarioId: string, anuncioId: string, progreso: number) {
+  const { error } = await base().from('anuncio').update({ progreso }).eq('id', anuncioId).eq('usuario_id', usuarioId)
+  if (error) throw error
+}
+
 export async function guardarMusica(usuarioId: string, anuncioId: string, ruta: string) {
   const { error } = await base()
     .from('anuncio')

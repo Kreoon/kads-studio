@@ -7,7 +7,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { crc32, deflateSync } from 'node:zlib'
-import grabaciones from './grabaciones/apimart.json'
+import grabaciones from './grabaciones/apimart.json' with { type: 'json' }
 
 const BASE = 'https://api.apimart.ai/v1'
 const LIMITE_MS = 60_000
@@ -142,6 +142,8 @@ export async function crearImagen({
 }
 
 /**
+ * `escenaUrl` es la imagen generada de la escena: sin voz es el primer cuadro del clip; hablada es una
+ * referencia más, porque SkyReels no admite primer cuadro junto con `ref_images`.
  * Con `vozUrl` la escena es hablada: SkyReels sincroniza los labios con ese audio (hasta 15 s).
  * `personajeUrl` es quien habla; sin él, las fotos hacen de sujeto. El proveedor debe poder
  * descargar los enlaces (firmados).
@@ -152,6 +154,7 @@ export async function crearClip({
   duracion_s,
   vozUrl,
   personajeUrl,
+  escenaUrl,
   modelo = MODELOS_APIMART.video
 }: {
   prompt: string
@@ -159,6 +162,7 @@ export async function crearClip({
   duracion_s: number
   vozUrl?: string
   personajeUrl?: string
+  escenaUrl?: string
   /** Solo sin voz: el video con labios no tiene otro modelo. */
   modelo?: string
 }) {
@@ -167,7 +171,11 @@ export async function crearClip({
   if (!vozUrl) {
     // gemini-omni-1.1-flash no admite `duration`.
     const medidas = modelo === 'gemini-omni-1.1-flash' ? { resolution: '720p', aspect_ratio: '9:16' } : comunes
-    const cuerpo = { model: modelo, prompt, ...medidas, image_urls: conFotos(fotos, 10) }
+    // El primer cuadro cuenta dentro de las 10 imágenes.
+    const referencias = escenaUrl
+      ? { first_frame_image: escenaUrl, image_urls: conFotos(fotos, 9) }
+      : { image_urls: conFotos(fotos, 10) }
+    const cuerpo = { model: modelo, prompt, ...medidas, ...referencias }
     return crear('video', '/videos/generations', cuerpo, duration)
   }
   const producto = conFotos(fotos, 5)
@@ -179,9 +187,16 @@ export async function crearClip({
   }
   const cuerpo = {
     model: MODELOS_APIMART.videoHablado,
-    prompt: `@Actor-1 habla a cámara${personajeUrl ? ' y muestra @Producto-1' : ''}. ${prompt}`,
+    prompt:
+      `@Actor-1 habla a cámara${personajeUrl ? ' y muestra @Producto-1' : ''}` +
+      `${escenaUrl ? ', con la composición de @Escena-1' : ''}. ${prompt}`,
     ...comunes,
-    ref_images: personajeUrl ? [actor, { tag: '@Producto-1', type: 'image', image_urls: producto }] : [actor]
+    // Hasta 3 sujetos.
+    ref_images: [
+      actor,
+      ...(personajeUrl ? [{ tag: '@Producto-1', type: 'image', image_urls: producto }] : []),
+      ...(escenaUrl ? [{ tag: '@Escena-1', type: 'image', image_urls: [escenaUrl] }] : [])
+    ]
   }
   return crear('video', '/videos/generations', cuerpo, duration)
 }

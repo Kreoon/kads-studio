@@ -16,7 +16,8 @@ const fallas = vi.hoisted(() => ({
   esperasAlCrear: 0,
   esperasAlConsultar: 0,
   musicaIncierta: false,
-  calladas: false,
+  /** Tipos de tarea que no terminan. */
+  calladas: [] as string[],
   musicas: 0
 }))
 
@@ -62,7 +63,7 @@ vi.mock('../../src/modules/generacion/datos/apimart', async (original) => {
     },
     consultar: async (...args: Parameters<typeof real.consultar>) => {
       if (fallas.esperasAlConsultar-- > 0) throw pideEsperar()
-      if (fallas.calladas) return { estado: 'en_proceso' as const }
+      if (fallas.calladas.includes(args[1])) return { estado: 'en_proceso' as const }
       return real.consultar(...args)
     }
   }
@@ -92,7 +93,7 @@ beforeEach(() => {
     esperasAlCrear: 0,
     esperasAlConsultar: 0,
     musicaIncierta: false,
-    calladas: false,
+    calladas: [],
     musicas: 0
   })
 })
@@ -222,10 +223,10 @@ describe('GEN-013: la espera máxima', () => {
     ['musica', 10],
     ['video', 20]
   ])('una tarea de %s que pasa de %i minutos cuenta como falla', async (concepto, minutos) => {
-    // Sin personaje, para que la imagen y el clip se pidan sin esperar a nadie más.
+    // Sin personaje: el clip solo espera la voz y la imagen de su escena.
     const id = await cuenta.anuncio([ESCENA], { estilo: 'esqueleto' })
-    fallas.calladas = true
-    for (let vuelta = 0; vuelta < 2; vuelta++) await generar(cuenta.usuarioId, id)
+    fallas.calladas = [concepto === 'musica' ? 'musica' : concepto === 'video' ? 'video' : 'imagen']
+    for (let vuelta = 0; vuelta < 3; vuelta++) await generar(cuenta.usuarioId, id)
 
     await haceMinutos(id, concepto, minutos - 1)
     await generar(cuenta.usuarioId, id)
@@ -244,9 +245,9 @@ describe('GEN-013: la espera máxima', () => {
 
   it('dos veces sin modelo alterno deja la escena en error', async () => {
     const id = await cuenta.anuncio([ESCENA])
-    // Primero el personaje; después solo callan las tareas del clip.
-    for (let vuelta = 0; vuelta < 2; vuelta++) await generar(cuenta.usuarioId, id)
-    fallas.calladas = true
+    // Primero el personaje y la imagen de la escena; después solo callan las tareas del clip.
+    for (let vuelta = 0; vuelta < 4; vuelta++) await generar(cuenta.usuarioId, id)
+    fallas.calladas = ['video']
     await generar(cuenta.usuarioId, id)
     for (let vez = 0; vez < 2; vez++) {
       await haceMinutos(id, 'video', 21)

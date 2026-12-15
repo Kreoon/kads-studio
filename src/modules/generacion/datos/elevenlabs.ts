@@ -4,7 +4,7 @@
 // Gasto real solo con MODO_PRUEBA=0; si no, responde con audio de muestra generado aquí.
 import { Buffer } from 'node:buffer'
 import { ErrorProveedor, HZ_MUESTRA, wav, type TipoError } from './apimart'
-import grabaciones from './grabaciones/elevenlabs.json'
+import grabaciones from './grabaciones/elevenlabs.json' with { type: 'json' }
 
 const BASE = 'https://api.elevenlabs.io/v1'
 const LIMITE_MS = 60_000

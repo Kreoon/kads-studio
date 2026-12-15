@@ -9,7 +9,7 @@ Object.assign(process.env, { ...loadEnv('test', process.cwd(), ''), ...process.e
 
 const vigia = vi.hoisted(() => ({
   imagenes: [] as { prompt: string; fotos: string[] }[],
-  clips: [] as { prompt: string; personajeUrl?: string }[],
+  clips: [] as { prompt: string; personajeUrl?: string; escenaUrl?: string }[],
   // A la vez ahora y lo más que hubo, por tipo.
   ahora: { imagen: 0, video: 0, audio: 0 },
   maximo: { imagen: 0, video: 0, audio: 0 },
@@ -143,6 +143,8 @@ describe('GEN-001 y GEN-006: todas las piezas, en paralelo y con máximos', () =
     }
     expect(vigia.clips).toHaveLength(8)
     expect(vigia.clips.every((c) => c.personajeUrl?.includes('personaje.png'))).toBe(true)
+    // La imagen que se paga por escena es referencia de su clip.
+    for (const clip of vigia.clips) expect(clip.escenaUrl).toContain(`/escena-${clip.prompt.split(' ')[1]}.png`)
 
     // Un cobro por pieza, todos confirmados. La grabación informa costo 0: cuenta lo reservado.
     const gastos = await filasGasto(id)

@@ -143,7 +143,9 @@ describe('APR-003: el «sí» se registra una sola vez', () => {
     const buena = respuestas.find((r) => r.estado === 200)!.cuerpo
     expect(buena).toMatchObject({ id: aprobacionId, anuncio_id: id, decision: 'aprobada' })
     expect(buena).not.toHaveProperty('hook_token')
-    expect(await run.returnValue).toBe('aprobada')
+    // El run sale de la espera y sigue a generar; lo que pasa después es de tests/flujo/completo.test.ts.
+    await expect.poll(async () => (await anuncio(id)).estado, { timeout: 30_000 }).not.toBe('por_aprobar')
+    await run.cancel()
     expect(await anuncio(id)).toMatchObject({ costo_aprobado_microusd: costo })
     expect(await directo(`rest/v1/aprobacion?anuncio_id=eq.${id}&motivo=eq.generacion_inicial`)).toHaveLength(1)
   }, 60_000)

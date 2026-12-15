@@ -3,3 +3,5 @@
 import { Router } from 'express'
 
 export const rutasAnuncios = Router()
+
+export { arrancarOEncolar, completar, dejarEnError, estadoDe, pasarAMontar, tomarSiguiente, type Turno } from './datos/estado'

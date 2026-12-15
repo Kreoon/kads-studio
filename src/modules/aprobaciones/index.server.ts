@@ -127,14 +127,26 @@ function rechazo({ resultado, costo_estimado_microusd: vigente = 0 }: datos.Resp
   }
 }
 
-/** Despierta al run. Si ya no hay uno y la respuesta fue «sí», arranca otro que la lee de la base. */
-async function avisar(usuarioId: string, { anuncio_id, decision }: datos.FilaAprobacion) {
+/** Falso si el anuncio no tiene un run vivo al que avisar. */
+async function avisarRun(anuncioId: string): Promise<boolean> {
   try {
-    await resumeHook(tokenDe(anuncio_id), {})
+    await resumeHook(tokenDe(anuncioId), {})
+    return true
   } catch (error) {
     if (!HookNotFoundError.is(error)) throw error
-    if (decision === 'aprobada') await arrancarAnuncio(usuarioId, anuncio_id)
+    return false
   }
+}
+
+/** Despierta al run del anuncio; si ya no hay uno, arranca otro que lee la base. */
+export async function despertarAnuncio(usuarioId: string, anuncioId: string) {
+  if (!(await avisarRun(anuncioId))) await arrancarAnuncio(usuarioId, anuncioId)
+}
+
+/** Tras la respuesta. Solo un «sí» justifica arrancar un run nuevo. */
+async function avisar(usuarioId: string, { anuncio_id, decision }: datos.FilaAprobacion) {
+  if (decision === 'aprobada') await despertarAnuncio(usuarioId, anuncio_id)
+  else await avisarRun(anuncio_id)
 }
 
 export const rutasAprobaciones = Router()

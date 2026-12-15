@@ -163,6 +163,32 @@ describe('fotos como referencia (MODO_PRUEBA=0)', () => {
     expect(cuerpo.prompt).toContain('@Producto-1')
   })
 
+  it('la imagen de la escena es el primer cuadro del clip sin voz', async () => {
+    red.mockResolvedValueOnce(creada())
+    await crearClip({ prompt: 'frasco', fotos: FOTOS, duracion_s: 5, escenaUrl: 'https://ejemplo.test/escena.png' })
+    expect(enviado().cuerpo).toMatchObject({ first_frame_image: 'https://ejemplo.test/escena.png', image_urls: FOTOS })
+  })
+
+  it('en el clip hablado es una referencia más: no admite primer cuadro', async () => {
+    red.mockResolvedValueOnce(creada())
+    await crearClip({
+      prompt: 'muestra el frasco',
+      fotos: FOTOS,
+      duracion_s: 5,
+      vozUrl: 'https://ejemplo.test/voz.mp3',
+      personajeUrl: 'https://ejemplo.test/persona.png',
+      escenaUrl: 'https://ejemplo.test/escena.png'
+    })
+    const { cuerpo } = enviado()
+    expect(cuerpo).not.toHaveProperty('first_frame_image')
+    expect((cuerpo.ref_images as unknown[]).at(-1)).toEqual({
+      tag: '@Escena-1',
+      type: 'image',
+      image_urls: ['https://ejemplo.test/escena.png']
+    })
+    expect(cuerpo.prompt).toContain('@Escena-1')
+  })
+
   it('sin fotos no llama', async () => {
     await expect(crearImagen({ prompt: 'x', fotos: [] })).rejects.toThrow('foto')
     await expect(crearClip({ prompt: 'x', fotos: [], duracion_s: 5 })).rejects.toThrow('foto')

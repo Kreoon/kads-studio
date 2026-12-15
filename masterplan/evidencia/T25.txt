@@ -1,0 +1,110 @@
+# T25 · casa-dev (/srv/data/dev/kads-studio-t12), MODO_PRUEBA=1, Supabase de pruebas, sin gasto
+$ npx vitest run tests/flujo/decision.test.ts tests/api/aprobaciones.test.ts
+   ✓ el run cotiza y espera (1)
+     ✓ deja una sola pendiente con su token y su plazo de 8 días, sin gastar 675ms
+   ✓ APR-005: «no» deja el anuncio rechazado (2)
+     ✓ el run termina y no queda ninguna llamada paga ni forma de hacerla 306ms
+ ✓ tests/api/aprobaciones.test.ts (6 tests) 6847ms
+   ✓ APR-003: el «sí» se registra una sola vez (1)
+     ✓ dos toques a la vez: uno decide y el otro responde 409; el run sigue 999ms
+   ✓ APR-004: el costo mostrado ya no es el vigente (1)
+     ✓ rechaza el «sí», dice el costo nuevo y sigue pendiente 394ms
+   ✓ APR-008: los topes (2)
+     ✓ si se supera TOPE_DIARIO_USD responde 402 y explica por qué 375ms
+     ✓ si se supera TOPE_MENSUAL_USD responde 402 y explica por qué 341ms
+   ✓ APR-005: «no» (1)
+     ✓ deja el anuncio rechazado sin llamadas pagas de generación 409ms
+   ✓ quién y qué puede entrar (1)
+     ✓ lo ajeno y lo que no existe responden 404; una entrada inválida, 400 602ms
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  23:52:20
+   Duration  8.56s (tests 80%, import 18%, transform 2%)
+exit 0
+
+$ npx vitest run tests/flujo/completo.test.ts tests/flujo/fila.test.ts
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t12
+stderr | tests/flujo/fila.test.ts > ANU-006: la fila de 10 > el siguiente espera sin gastar y arranca cuando otro termina en error
+Montaje b6bcde73-c0c2-4a83-8fc9-774c6cd3ee19, intento 1: Falta una pieza en clips
+stderr | tests/flujo/fila.test.ts > ANU-006: la fila de 10 > el siguiente espera sin gastar y arranca cuando otro termina en error
+Montaje b6bcde73-c0c2-4a83-8fc9-774c6cd3ee19, intento 2: Falta una pieza en clips
+stderr | tests/flujo/fila.test.ts > ANU-006: la fila de 10 > el siguiente espera sin gastar y arranca cuando otro termina en error
+Montaje b6bcde73-c0c2-4a83-8fc9-774c6cd3ee19, intento 3: Falta una pieza en clips
+ ✓ tests/flujo/fila.test.ts (2 tests) 10903ms
+   ✓ ANU-006: la fila de 10 (2)
+     ✓ el siguiente espera sin gastar y arranca cuando otro termina en error 2810ms
+     ✓ pedir un «sí» nuevo libera el lugar, y al darlo vuelve a la fila 4379ms
+ ✓ tests/flujo/completo.test.ts (2 tests) 100805ms
+   ✓ del «sí» al MP4 (2)
+     ✓ termina listo con su video, aunque el proceso se corte a mitad, sin repetir pasos ni cobros 78636ms
+     ✓ si lo aprobado no alcanza, espera el «sí» nuevo y termina 18266ms
+ Test Files  2 passed (2)
+      Tests  4 passed (4)
+   Start at  23:52:32
+   Duration  102.27s (tests 98%, import 2%)
+exit 0
+
+$ npm run lint
+> kads-studio@0.0.0 lint
+> eslint .
+exit 0
+
+$ npm run typecheck
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+exit 0
+
+$ npx vitest run --exclude tests/montaje/montaje.test.ts --exclude tests/flujo/completo.test.ts --exclude tests/e2e/**
+   ✓ el run cotiza y espera (1)
+     ✓ deja una sola pendiente con su token y su plazo de 8 días, sin gastar 792ms
+ ✓ src/modules/montaje/montaje.test.ts (1 test) 1236ms
+ ✓ src/modules/generacion/generacion.test.ts (1 test) 1287ms
+ ✓ src/modules/cuentas/cuentas.test.ts (16 tests) 1118ms
+ ✓ src/shared/ui/tokens.test.ts (2 tests) 1295ms
+ ✓ src/modules/generacion/datos/elevenlabs.test.ts (15 tests) 1333ms
+ ✓ src/shared/formato.test.ts (16 tests) 1229ms
+ ✓ src/modules/anuncios/anuncios.test.ts (1 test) 1318ms
+ ✓ src/shared/env.test.ts (29 tests) 1238ms
+ ✓ src/modules/aprobaciones/aprobaciones.test.ts (11 tests) 1311ms
+ ✓ src/ia/guion.test.ts (29 tests) 1243ms
+ ✓ tests/montaje/entorno.test.ts (3 tests) 809ms
+ ✓ src/modules/productos/productos.test.ts (22 tests) 1030ms
+ ✓ tests/flujo/idempotencia.test.ts (9 tests) 629ms
+ ✓ tests/flujo/tope.test.ts (3 tests) 437ms
+ Test Files  29 passed (29)
+      Tests  259 passed (259)
+   Start at  23:54:30
+   Duration  65.68s (tests 91%, import 8%)
+exit 0
+
+$ npx vitest run tests/montaje/montaje.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./tests/api/sesion" without a file extension (vite.config.ts:57:54). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+✓ Compiled workflows in 1.9s (112 steps, 2 workflows)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t12
+stdout | tests/montaje/montaje.test.ts > montaje con piezas de muestra > produce un MP4 1080x1920 H.264 + AAC que dura la suma de las escenas y pesa menos de 50 MB
+suma de escenas 20.32 s, MP4 20.352000 s, 3292506 bytes, {"duracion_s":20.33,"peso_bytes":3292506,"render_s":60.5}
+ ✓ tests/montaje/montaje.test.ts (9 tests) 87715ms
+   ✓ montaje con piezas de muestra (6)
+     ✓ produce un MP4 1080x1920 H.264 + AAC que dura la suma de las escenas y pesa menos de 50 MB 61176ms
+     ✓ si falta un clip, falla diciendo cuál es 1537ms
+     ✓ si una voz está dañada, falla diciendo cuál es 1469ms
+     ✓ si falta un efecto, falla diciendo cuál es 3724ms
+     ✓ si la música está dañada, falla diciendo cuál es 5221ms
+     ✓ si un clip no cubre su escena, falla diciendo cuál es 4851ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  23:55:39
+   Duration  88.04s (tests 100%)
+exit 0
+
+$ node masterplan/bin/masterplan.mjs modulo revisar
+✓ Límites de módulos en orden (src/modules).
+
+# MP4: dist/anuncio-prueba.mp4 · ffprobe: h264 1080x1920 + aac, 21.035 s, 1220219 bytes
+# Imagen por escena: se usa (GEN-001 la exige). Primer cuadro del clip sin voz; referencia @Escena-1 en el hablado
+# (docs.apimart.ai, SkyReels V4 y Gemini Omni 1.1/1.2, consultados hoy). Sin probar con gasto real.
+# Las pruebas nuevas no se corrieron en rojo antes del código. No probado: Vercel Sandbox ni el servidor de desarrollo.

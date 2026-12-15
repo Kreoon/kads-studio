@@ -73,11 +73,11 @@ function hecha(ctx: Contexto, { concepto, escena }: Pieza): boolean {
   return escena ? !!escena[COLUMNAS[concepto]] : !!ctx.personaje
 }
 
-/** Las imágenes y los clips usan al personaje de referencia (GEN-011); el clip necesita la voz. */
+/** Imágenes y clips usan al personaje (GEN-011); el clip necesita además la voz y la imagen de su escena. */
 function lista(ctx: Contexto, { concepto, escena }: Pieza): boolean {
   if (!escena || (concepto !== 'imagen' && concepto !== 'video')) return true
   if (conPersonaje(ctx) && !ctx.personaje) return false
-  return concepto === 'imagen' || !!escena.ruta_audio
+  return concepto === 'imagen' || (!!escena.ruta_audio && !!escena.ruta_imagen)
 }
 
 const filasDe = (ctx: Contexto, { concepto, escena }: Pieza) =>
@@ -269,10 +269,11 @@ async function pedirTarea(ctx: Contexto, pieza: Pieza, modelo: string): Promise<
     const fotos = await Promise.all(ctx.fotos.map((foto) => datos.firmar('fotos', foto)))
     const personaje = escena && ctx.personaje ? await datos.firmar('clips', ctx.personaje) : undefined
     if (concepto === 'video') {
-      const { prompt, ruta_audio } = escena!
+      const { prompt, ruta_audio, ruta_imagen } = escena!
+      const escenaUrl = await datos.firmar('clips', ruta_imagen!)
       const vozUrl = conPersonaje(ctx) ? await datos.firmar('audios', ruta_audio!) : undefined
       const duracion_s = segundosDe(escena!)
-      crear = () => crearClip({ prompt, fotos, duracion_s, vozUrl, personajeUrl: personaje, modelo })
+      crear = () => crearClip({ prompt, fotos, duracion_s, vozUrl, personajeUrl: personaje, escenaUrl, modelo })
     } else {
       const prompt = escena ? escena.prompt : PROMPT_PERSONAJE + ctx.escenas[0].prompt
       const version = modelo.split('@')[1]
@@ -393,6 +394,8 @@ export async function generar(usuarioId: string, anuncioId: string): Promise<Gen
 
   const piezas = piezasDe(ctx)
   const faltan = piezas.filter((p) => !hecha(ctx, p))
+  // Para Realtime. Las piezas llegan hasta 80; el montaje es el resto.
+  await datos.guardarProgreso(usuarioId, anuncioId, Math.round((80 * (piezas.length - faltan.length)) / piezas.length))
   if (faltan.length === 0) {
     await marcarEscenas(ctx, piezas, new Set())
     return { estado: 'listo' }
