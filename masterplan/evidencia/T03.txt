@@ -1,0 +1,25 @@
+# Evidencia T03 · 2026-12-14
+# Nodo: casa-dev (/srv/data/dev/kads-studio-t03) · node v24.22.1
+
+## verificar (en orden)
+$ npx vitest run src/shared/env.test.ts
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t03
+
+ ✓ src/shared/env.test.ts (29 tests) 31ms
+
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  21:39:21
+   Duration  339ms (import 52%, transform 29%, tests 16%, worker 3%)
+exit 0
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+exit 0
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+exit 0
