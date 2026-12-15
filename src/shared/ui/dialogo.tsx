@@ -32,14 +32,17 @@ export function Dialogo({
     <dialog
       ref={ref}
       aria-labelledby={id}
-      onClose={alCerrar}
+      // Esc cierra el <dialog> sin pasar por el estado: solo entonces hay que avisar.
+      onClose={() => {
+        if (abierto) alCerrar()
+      }}
       className="m-auto w-[calc(100%-32px)] max-w-recibo rounded-lg bg-superficie p-6 text-texto shadow-media backdrop:bg-[rgb(0_0_0/0.6)]"
     >
       <h2 id={id}>{titulo}</h2>
       <div className="mt-2">{children}</div>
       <div className="mt-6 flex flex-wrap justify-end gap-3">
         {/* El enfocado al abrir es el que no hace daño: showModal enfoca el primero. */}
-        <Boton onClick={alCerrar}>Volver</Boton>
+        <Boton onClick={() => ref.current?.close()}>Volver</Boton>
         <Boton variante={peligro ? 'peligro' : 'primario'} onClick={alConfirmar}>
           {confirmar}
         </Boton>

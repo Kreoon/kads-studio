@@ -33,7 +33,7 @@
       "inicio": "2026-12-15T02:09:00.193Z"
     }
   },
-  "actualizado": "2026-12-15T02:09:00.680Z",
+  "actualizado": "2026-12-15T03:07:37.023Z",
   "tipo": "app-ia",
   "audiencia": "Uso personal de Alexander en el MVP; despues emprendedores de e-commerce y dropshipping en LATAM que no programan",
   "escala": "1 persona en el MVP; 3 personas nuevas en la prueba de usabilidad",
@@ -116,7 +116,7 @@
     }
   ],
   "relevo": {
-    "decisiones": 24
+    "decisiones": 25
   },
   "necesidades": {
     "rasgos": [
@@ -376,5 +376,8 @@
       "fuente": "npm (masterplan/evidencia/verificacion-elevenlabs.md)",
       "verificado": "2026-12-14"
     }
-  }
+  },
+  "pendientes_humanos": [
+    "Crear en Kreoon el proyecto de Supabase de pruebas (~US$10/mes) y poner sus claves en .env.local"
+  ]
 }
