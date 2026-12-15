@@ -1088,8 +1088,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T29: Recorrido completo y vista previa\" && git tag mp-T29",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T09:38:49.731Z"
   },
   {
     "id": "T30",
