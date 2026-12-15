@@ -1,0 +1,144 @@
+# T24 · corrido en casa-dev (/srv/data/dev/kads-studio-t23), Node v24.22.1, Supabase de pruebas, MODO_PRUEBA=1
+# MONTAJE_PUERTO=48523 MONTAJE_NAVEGADOR=chrome-casa.sh. Vercel Sandbox: NO verificado (sin cuenta); solo con SDK simulado.
+
+$ npx vitest run tests/montaje/entorno.test.ts tests/flujo/montaje-fallo.test.ts
+✓ Compiled workflows in 1.9s (102 steps, 1 workflow)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t23
+
+ ✓ tests/montaje/entorno.test.ts (3 tests) 1233ms
+stderr | tests/flujo/montaje-fallo.test.ts > MON-003: el montaje que falla > si falta una pieza en la base, gasta los intentos y deja error
+Montaje aac05c9e-b28e-474d-8619-642b9b268713, intento 1: Falta una pieza en audios
+
+stderr | tests/flujo/montaje-fallo.test.ts > MON-003: el montaje que falla > si falta una pieza en la base, gasta los intentos y deja error
+Montaje aac05c9e-b28e-474d-8619-642b9b268713, intento 2: Falta una pieza en audios
+
+stderr | tests/flujo/montaje-fallo.test.ts > MON-003: el montaje que falla > si falta una pieza en la base, gasta los intentos y deja error
+Montaje aac05c9e-b28e-474d-8619-642b9b268713, intento 3: Falta una pieza en audios
+
+ ✓ tests/flujo/montaje-fallo.test.ts (3 tests) 12714ms
+   ✓ MON-003: el montaje que falla (2)
+     ✓ reintenta sin generar ni cobrar y al final deja el anuncio en error 2165ms
+   ✓ MON-005: el MP4 listo (1)
+     ✓ sube el video, crea la versión 1 y marca el anuncio listo; repetir no duplica 9445ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  23:10:10
+   Duration  13.90s (tests 92%, import 7%)
+
+exit 0
+
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+
+/srv/data/dev/kads-studio-t23/src/modules/guiones/logica/guion.ts
+  2:1  error  'ai' import is restricted from being used by a pattern. El SDK de los modelos se importa solo en src/ia/  no-restricted-imports
+
+/srv/data/dev/kads-studio-t23/vite.config.ts
+  1:1  error  Do not use a triple slash reference for vitest/config, use `import` style instead  @typescript-eslint/triple-slash-reference
+
+✖ 2 problems (2 errors, 0 warnings)
+
+exit 1
+
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+
+$ npx vitest run tests/montaje/montaje.test.ts
+✓ Compiled workflows in 3.0s (102 steps, 1 workflow)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t23
+
+stdout | tests/montaje/montaje.test.ts > montaje con piezas de muestra > produce un MP4 1080x1920 H.264 + AAC que dura la suma de las escenas y pesa menos de 50 MB
+suma de escenas 20.32 s, MP4 20.352000 s, 3292506 bytes, {"duracion_s":20.33,"peso_bytes":3292506,"render_s":65.9}
+
+ ✓ tests/montaje/montaje.test.ts (9 tests) 100084ms
+   ✓ montaje con piezas de muestra (6)
+     ✓ produce un MP4 1080x1920 H.264 + AAC que dura la suma de las escenas y pesa menos de 50 MB 66670ms
+     ✓ si falta un clip, falla diciendo cuál es 1600ms
+     ✓ si una voz está dañada, falla diciendo cuál es 1488ms
+     ✓ si falta un efecto, falla diciendo cuál es 4188ms
+     ✓ si la música está dañada, falla diciendo cuál es 6277ms
+     ✓ si un clip no cubre su escena, falla diciendo cuál es 6204ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  23:10:43
+   Duration  100.46s (tests 100%)
+
+exit 0
+
+
+# Segunda corrida de lint (copia actualizada) y lint solo de los archivos de T24
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+
+/srv/data/dev/kads-studio-t23/src/app/main.tsx
+  4:1  error  '@supabase/supabase-js' import is restricted from being used by a pattern. El SDK de la base se importa solo en src/shared/supabase* y en modules/*/datos/  no-restricted-imports
+
+✖ 1 problem (1 error, 0 warnings)
+
+exit 1
+
+$ npx eslint montaje src/modules/montaje tests/montaje tests/flujo/montaje-fallo.test.ts
+exit 0
+
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+
+# Corrida final (la otra sesión ya corrigió src/app/main.tsx)
+$ npx vitest run tests/montaje/entorno.test.ts tests/flujo/montaje-fallo.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./tests/api/sesion" without a file extension (vite.config.ts:57:54). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+✓ Compiled workflows in 2.8s (102 steps, 1 workflow)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t23
+
+ ✓ tests/montaje/entorno.test.ts (3 tests) 1192ms
+
+ ✓ tests/flujo/montaje-fallo.test.ts (3 tests) 14945ms
+   ✓ MON-003: el montaje que falla (2)
+     ✓ reintenta sin generar ni cobrar y al final deja el anuncio en error 2305ms
+   ✓ MON-005: el MP4 listo (1)
+     ✓ sube el video, crea la versión 1 y marca el anuncio listo; repetir no duplica 11435ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  23:13:19
+   Duration  16.09s (tests 93%, import 6%, transform 1%)
+
+exit 0
+
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+

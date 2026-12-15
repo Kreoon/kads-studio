@@ -3,3 +3,5 @@
 import { Router } from 'express'
 
 export const rutasMontaje = Router()
+
+export { montar, type Montaje, type Trabajo } from './logica/sandbox'

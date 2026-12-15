@@ -9,3 +9,5 @@
 - Gasto: definir quién escribe gasto.resolucion en cobro_dudoso (propuesta: decidir_aprobacion). db:test en CI requiere DB_PRUEBAS_URL y psql.
 - Gasto (antes de gastar de verdad): al reintentar una fila reservado, revisar de nuevo el estado del anuncio.
 - ANTES DE GASTAR: T19/T20 están hechas solo en modo prueba. Falta contrastar APIMart y ElevenLabs reales (labios en español, costos, errores, URL de música), Omni exige URL públicas, revisar Idempotency-Key (ADR-001) y la música de respaldo de ElevenLabs.
+- T24, con cuenta de Vercel: la ruta `MODO_PRUEBA=0` de `modules/montaje/logica/sandbox.ts` nunca se ha ejecutado. Falta render real (tiempo y costo), comprobar que `montaje/` y `package.json` viajan en la función de Nitro, y preparar un snapshot (hoy cada intento instala bibliotecas, dependencias y Chrome).
+- T24 → T25: llamar `montar(usuarioId, anuncioId, trabajo?)` con `sleep` mientras responda `montando`. El botón «Continuar» de MON-003 es de T26/T27.

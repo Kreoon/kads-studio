@@ -1,7 +1,8 @@
 // Monta un anuncio: node montaje/render.mjs <manifiesto.json> <salida.mp4>
 //
 // Manifiesto: { escenas: [{ clip, voz, efecto?, duracion_s, alineacion: { letras, inicios_s, fines_s } }],
-//               musica, rotulo? }
+//               musica, rotulo?, subida? }
+// Si viene `subida` (enlace firmado de subida), al terminar sube ahí el MP4.
 // Cada pieza es una ruta (relativa al manifiesto) o un enlace firmado http(s). No lee ninguna clave.
 // Opcionales: MONTAJE_PUERTO (puerto local de Remotion) y MONTAJE_NAVEGADOR (ruta de Chrome).
 import { bundle } from '@remotion/bundler'
@@ -86,6 +87,15 @@ const prepararPiezas = async ({ escenas, musica, rotulo }, base, carpeta) => {
   return { escenas: listas, musica: fondo.archivo, rotulo }
 }
 
+const subir = async (enlace, salida) => {
+  const respuesta = await globalThis.fetch(enlace, {
+    method: 'PUT',
+    headers: { 'content-type': 'video/mp4', 'x-upsert': 'true' },
+    body: await readFile(salida)
+  })
+  if (!respuesta.ok) throw new Error(`No se pudo subir el MP4: la subida respondió ${respuesta.status}`)
+}
+
 const montar = async (rutaManifiesto, salida) => {
   const inicio = performance.now()
   const manifiesto = JSON.parse(await readFile(rutaManifiesto, 'utf8'))
@@ -124,6 +134,7 @@ const montar = async (rutaManifiesto, salida) => {
     })
     const { size } = await stat(salida)
     if (size >= MAX_BYTES) throw new Error(`El MP4 pesa ${size} bytes y el límite es ${MAX_BYTES}`)
+    if (manifiesto.subida) await subir(manifiesto.subida, salida)
     const render_s = Number(((performance.now() - inicio) / 1000).toFixed(1))
     console.log(JSON.stringify({ duracion_s: Number(segundos.toFixed(2)), peso_bytes: size, render_s }))
   } finally {

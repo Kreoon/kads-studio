@@ -1,8 +1,22 @@
 // Entrada de Remotion: registra la composición «Anuncio». La duración sale de las escenas.
-import { Composition, registerRoot } from 'remotion'
+import { cancelRender, Composition, continueRender, delayRender, registerRoot } from 'remotion'
 import { Anuncio, tramos, type PropsAnuncio } from './Anuncio'
+import bricolage from './fuentes/BricolageGrotesque-Bold.ttf'
+import instrument from './fuentes/InstrumentSans-Bold.ttf'
 
 const FPS = 30
+
+// Las fuentes de DESIGN.md viajan con la composición (licencia OFL, junto a cada archivo). No se
+// pinta ningún cuadro hasta que estén cargadas.
+const espera = delayRender('fuentes')
+Promise.all(
+  [
+    ['Bricolage Grotesque', bricolage],
+    ['Instrument Sans', instrument]
+  ].map(async ([familia, url]) => {
+    document.fonts.add(await new FontFace(familia, `url(${url})`, { weight: '700' }).load())
+  })
+).then(() => continueRender(espera), cancelRender)
 
 const Raiz = () => (
   <Composition
