@@ -1,0 +1,86 @@
+$ npx playwright test tests/e2e/entrar.spec.ts --reporter=list
+
+Running 16 tests using 2 workers
+
+  ✓   1 [movil] › tests/e2e/entrar.spec.ts:27:3 › sin sesión › toda ruta privada lleva a Entrar (2.9s)
+  ✓   2 [chromium] › tests/e2e/entrar.spec.ts:27:3 › sin sesión › toda ruta privada lleva a Entrar (2.8s)
+  ✓   3 [movil] › tests/e2e/entrar.spec.ts:39:3 › sin sesión › un correo incompleto se dice sin enviar nada (1.4s)
+  ✓   4 [chromium] › tests/e2e/entrar.spec.ts:39:3 › sin sesión › un correo incompleto se dice sin enviar nada (1.5s)
+  ✓   5 [movil] › tests/e2e/entrar.spec.ts:46:3 › sin sesión › pedido el enlace, dice que revise el correo (1.5s)
+  ✓   6 [chromium] › tests/e2e/entrar.spec.ts:46:3 › sin sesión › pedido el enlace, dice que revise el correo (1.6s)
+  ✓   7 [movil] › tests/e2e/entrar.spec.ts:55:3 › sin sesión › un enlace vencido se dice (842ms)
+  ✓   8 [chromium] › tests/e2e/entrar.spec.ts:55:3 › sin sesión › un enlace vencido se dice (777ms)
+  ✓   9 [movil] › tests/e2e/entrar.spec.ts:61:3 › sin sesión › en desarrollo se entra con la cuenta de prueba y vuelve a donde estaba (2.3s)
+  ✓  10 [chromium] › tests/e2e/entrar.spec.ts:61:3 › sin sesión › en desarrollo se entra con la cuenta de prueba y vuelve a donde estaba (2.3s)
+  ✓  11 [movil] › tests/e2e/entrar.spec.ts:69:3 › sin sesión › una cuenta sin invitación lo sabe y puede entrar con otra (1.5s)
+  ✓  12 [chromium] › tests/e2e/entrar.spec.ts:69:3 › sin sesión › una cuenta sin invitación lo sabe y puede entrar con otra (1.5s)
+  ✓  13 [movil] › tests/e2e/entrar.spec.ts:85:3 › con invitación › la primera vez llega a Productos (1.5s)
+  ✓  14 [chromium] › tests/e2e/entrar.spec.ts:85:3 › con invitación › la primera vez llega a Productos (1.5s)
+  ✓  15 [movil] › tests/e2e/entrar.spec.ts:92:3 › con invitación › con algo creado llega a Mis anuncios (1.4s)
+  ✓  16 [chromium] › tests/e2e/entrar.spec.ts:92:3 › con invitación › con algo creado llega a Mis anuncios (1.5s)
+
+  16 passed (20.0s)
+exit 0
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+$ npm run build
+.output/server/_libs/workflow__core6.mjs                   141.24 kB │ gzip:  35.70 kB
+.output/server/_libs/@vercel/queue+[...].mjs               162.87 kB │ gzip:  41.27 kB
+.output/server/_libs/express+[...].mjs                     165.23 kB │ gzip:  41.57 kB
+.output/server/_libs/zod.mjs                               167.91 kB │ gzip:  38.28 kB
+.output/server/_libs/jose+vercel__oidc.mjs                 170.76 kB │ gzip:  29.14 kB
+.output/server/_libs/vercel__cli-config4.mjs               186.32 kB │ gzip:  39.83 kB
+.output/server/_libs/vercel__cli-config.mjs                186.32 kB │ gzip:  39.84 kB
+.output/server/_libs/jose+vercel__oidc2.mjs                188.79 kB │ gzip:  32.44 kB
+.output/server/_libs/@workflow/core+[2...].mjs             223.18 kB │ gzip:  67.30 kB
+.output/server/_libs/accepts+[...].mjs                     227.42 kB │ gzip:  30.71 kB
+.output/server/_libs/ai.mjs                                238.33 kB │ gzip:  50.89 kB
+.output/server/_libs/vercel__cli-config3.mjs               307.70 kB │ gzip:  63.64 kB
+.output/server/_libs/workflow__core.mjs                    310.71 kB │ gzip:  82.10 kB
+.output/server/_libs/@vercel/sandbox+[...].mjs             320.53 kB │ gzip:  70.32 kB
+.output/server/_libs/supabase__auth-js.mjs                 322.15 kB │ gzip:  65.47 kB
+.output/server/_libs/@ai-sdk/gateway+[...].mjs             330.31 kB │ gzip:  76.13 kB
+.output/server/_libs/workflow__core5.mjs                   376.37 kB │ gzip: 101.97 kB
+.output/server/_libs/@workflow/core+[5...].mjs             415.35 kB │ gzip: 113.08 kB
+.output/server/_libs/@workflow/core+[3...].mjs             496.41 kB │ gzip: 139.49 kB
+.output/server/_libs/body-parser+[...].mjs                 507.19 kB │ gzip: 204.33 kB
+.output/server/_libs/@workflow/core+[...].mjs            1,256.49 kB │ gzip: 304.62 kB
+.output/server/_libs/quickjs-wasi+workflow__core.mjs     1,784.01 kB │ gzip: 643.12 kB
+.output/server/_libs/@workflow/core+[4...].mjs           1,830.50 kB │ gzip: 460.74 kB
+.output/server/index.mjs                                 1,906.39 kB │ gzip: 353.12 kB
+.output/server/_libs/@vercel/drives+[...].mjs            2,197.84 kB │ gzip: 452.43 kB
+
+✓ built in 4.02s
+[nitro] ℹ Generated .output/nitro.json
+
+[nitro] ✔ You can preview this build using npx vite preview
+exit 0
+$ npx vitest run tests/api/salud.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./tests/api/sesion" without a file extension (vite.config.ts:57:54). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+✓ Compiled workflows in 2.4s (102 steps, 1 workflow)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t07
+
+ ✓ tests/api/salud.test.ts (4 tests) 15768ms
+   ✓ prototipo: pantalla, API y workflow (4)
+     ✓ GET /api/salud responde 200 {"ok":true} tras completar el workflow 3845ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  23:13:42
+   Duration  16.04s (tests 99%)
+
+exit 0
