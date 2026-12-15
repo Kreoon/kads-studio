@@ -18,3 +18,6 @@
 - T26: el límite de peticiones está escrito tres veces (guiones, aprobaciones, anuncios); llevarlo a shared.
 - T26: si una tarea ya cobrada no se puede copiar porque su enlace venció, «Continuar» la vuelve a intentar sin pagar y falla siempre.
 - T27: JS inicial en 173,91 kB gzip según Vite (169,8 KiB; antes 172,89 kB). Si el límite de 170 se mide en kB de 1000 bytes, ya se pasaba: importar shared/ui sin el índice o marcar sideEffects.
+- T28: `crons` de vercel.json es la forma antigua; Vercel recomienda pasar a «Schedules».
+- T28: cabeceras y cron de vercel.json sin probar en un despliegue (Nitro escribe su propia salida de build): revisar en el primer preview. La CSP permite *.supabase.co; se puede fijar al proyecto de producción.
+- T24/T26: los tests que montan video (montaje, montaje-fallo, reanudar) comparten MONTAJE_PUERTO y se pisan si corren a la vez; en la suite completa fallan al azar, por archivo y en serie pasan. Dar un puerto por archivo.

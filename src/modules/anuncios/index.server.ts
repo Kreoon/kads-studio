@@ -10,9 +10,10 @@ import {
   mandarAPapelera,
   restaurar
 } from './logica/anuncios'
+import { exigirSecreto, limpiar } from './logica/limpieza'
 
 export { arrancarOEncolar, completar, dejarEnError, estadoDe, pasarAMontar, tomarSiguiente, type Turno } from './datos/estado'
-export { continuarAnuncio }
+export { continuarAnuncio, limpiar }
 
 const limite =
   (ruta: string, porMinuto: number): RequestHandler =>
@@ -43,7 +44,8 @@ rutasAnuncios.get('/archivos', limite('archivos', 60), async (req, res) => {
   res.json(await enlacesDeArchivos(usuarioDe(res), req.query.anuncio))
 })
 
-// Sin sesión (la guardia deja pasar /cron/). T28 la llena y le pone el secreto.
-rutasAnuncios.get('/cron/limpieza', (_req, res) => {
-  res.json({ borrados: 0 })
+// Sin sesión (la guardia deja pasar /cron/): entra solo quien trae CRON_SECRET (vercel.json, diario).
+rutasAnuncios.get('/cron/limpieza', async (req, res) => {
+  exigirSecreto(req.headers.authorization)
+  res.json(await limpiar())
 })

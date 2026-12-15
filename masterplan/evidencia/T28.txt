@@ -1,0 +1,35 @@
+# T28 · casa-dev (/srv/data/dev/kads-studio-t07), MODO_PRUEBA=1, Supabase de pruebas, sin despliegue ni gasto. 2026-12-15
+$ npx vitest run tests/api/limpieza.test.ts 2>/dev/null
+✓ Compiled workflows in 2.1s (112 steps, 2 workflows)
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t07
+ ✓ tests/api/limpieza.test.ts (7 tests) 5679ms
+   ✓ ANU-005: sin el secreto no pasa nadie (2)
+     ✓ con el secreto responde cuántos archivos borró y purga lo vencido 448ms
+   ✓ ANU-005: a los 30 días (4)
+     ✓ purga lo que lleva 30 días en la papelera y deja la fila 357ms
+     ✓ borra los clips y el MP4 de 30 días y conserva las filas 514ms
+     ✓ quita las fotos de productos borrados y las que no tienen producto 408ms
+   ✓ la red diaria (1)
+     ✓ vence las aprobaciones sin respuesta y arranca lo que quedó en fila 517ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  00:38:37
+   Duration  7.18s (tests 81%, import 18%, transform 1%)
+exit 0
+$ npm run lint
+> kads-studio@0.0.0 lint
+> eslint .
+exit 0
+$ npm run typecheck
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+exit 0
+$ npm run build 2>&1 | grep -E "assets/index|built"
+.output/public/assets/index-ZXlzx6Xv.css         20.82 kB │ gzip:   5.26 kB
+.output/public/assets/index-Cn4YW6Uo.js         592.34 kB │ gzip: 173.91 kB
+[plugin builtin:vite-reporter] 
+✓ built in 415ms
+✓ built in 3.36s
+exit 0
+
+# Extra: montaje, montaje-fallo, reanudar y limpieza en serie (--no-file-parallelism): 4 archivos, 22 tests, exit 0. En paralelo los tres que montan video se pisan por MONTAJE_PUERTO (ver docs/pendientes.md).
