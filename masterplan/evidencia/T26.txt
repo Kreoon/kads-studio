@@ -1,0 +1,33 @@
+# T26 · casa-dev (/srv/data/dev/kads-studio-t07), MODO_PRUEBA=1, Supabase de pruebas, sin gasto. 2026-12-15
+$ npx vitest run tests/api/aislamiento.test.ts tests/flujo/reanudar.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./tests/api/sesion" without a file extension (vite.config.ts:57:54). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+✓ Compiled workflows in 2.1s (112 steps, 2 workflows)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t07
+ ✓ tests/api/aislamiento.test.ts (11 tests) 3670ms
+   ✓ ANU-003: lo de otra cuenta no existe (2)
+     ✓ cada ruta responde 404 a quien no es el dueño, y no cambia nada 655ms
+     ✓ un identificador mal escrito también es 404 371ms
+   ✓ ANU-002: descarga y archivos (3)
+     ✓ un video de hace 30 días o ya borrado responde 404 422ms
+   ✓ ANU-004: papelera (6)
+     ✓ va a la papelera y vuelve con su estado; repetir no cambia la fecha 325ms
+ ✓ tests/flujo/reanudar.test.ts (3 tests) 36093ms
+   ✓ ANU-008: continuar un anuncio en error (2)
+     ✓ con todas las piezas guardadas monta sin cobrar y termina listo 15612ms
+     ✓ si falta una pieza cotiza solo esa, no gasta sin el «sí» y después termina 17237ms
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  00:14:59
+   Duration  38.16s (tests 91%, import 8%, transform 1%)
+exit 0
+$ npm run lint
+> kads-studio@0.0.0 lint
+> eslint .
+exit 0
+$ npm run typecheck
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+exit 0

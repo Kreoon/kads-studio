@@ -4,4 +4,4 @@ import { Router } from 'express'
 
 export const rutasGeneracion = Router()
 
-export { generar, MAXIMOS, type Generacion } from './logica/escena'
+export { generar, loQueFalta, MAXIMOS, type Generacion } from './logica/escena'

@@ -325,28 +325,37 @@ function pagarSegun(ctx: Contexto, pieza: Pieza, { modelo, clave }: Extract<Deci
   return pagarPieza(ctx, pieza, clave ?? `${ctx.anuncioId}:${sujeto}:${pieza.concepto}:${modelo}:${intento}`, modelo)
 }
 
-/**
- * Lo que se mostraría al pedir un «sí» nuevo: por concepto, lo ya gastado más lo que falta pagar. El
- * total nunca baja de lo aprobado.
- */
-function pedidoDe(
-  ctx: Contexto,
-  motivo: NuevoSi['motivo'],
-  cambio?: { pieza: Pieza; anterior: string; modelo: string }
-): NuevoSi {
+/** El proveedor ya la cuenta o la entregó: terminarla no cuesta. */
+function yaPagada(pieza: Pieza, ultima: datos.Gasto | undefined): boolean {
+  if (!ultima) return false
+  if (ultima.estado === 'reservado' || ultima.estado === 'enviado') return true
+  if (ultima.estado !== 'confirmado') return false
+  // Un audio cobrado que no se pudo guardar se vuelve a pagar.
+  return !esAudio(pieza.concepto) || !!(ultima.resultado as { ruta?: string } | null)?.ruta
+}
+
+/** Por concepto, lo ya gastado más lo que falta pagar. */
+function sumar(ctx: Contexto, cambio?: { pieza: Pieza; modelo: string }) {
   const desglose: Record<string, number> = { guion: 0, imagen: 0, video: 0, voz: 0, efecto: 0, musica: 0 }
   for (const fila of ctx.gastos) desglose[fila.concepto] += cuenta(fila)
   for (const pieza of piezasDe(ctx)) {
-    const ultima = filasDe(ctx, pieza).at(-1)
-    const yaContada = ['reservado', 'enviado', 'confirmado'].includes(ultima?.estado ?? '')
-    if (hecha(ctx, pieza) || yaContada) continue
+    if (hecha(ctx, pieza) || yaPagada(pieza, filasDe(ctx, pieza).at(-1))) continue
     const esEste = cambio && cambio.pieza.concepto === pieza.concepto && cambio.pieza.escena === pieza.escena
     const modelo = esEste
       ? cambio.modelo
       : (alternoAprobado(ctx.aprobaciones, pieza.concepto, pieza.escena?.id ?? null) ?? modeloDe(ctx, pieza))
     desglose[pieza.concepto] += montoDe(modelo, pieza)
   }
-  const suma = Object.values(desglose).reduce((total, v) => total + v, 0)
+  return { desglose, suma: Object.values(desglose).reduce((total, v) => total + v, 0) }
+}
+
+/** Lo que se mostraría al pedir un «sí» nuevo. El total nunca baja de lo aprobado. */
+function pedidoDe(
+  ctx: Contexto,
+  motivo: NuevoSi['motivo'],
+  cambio?: { pieza: Pieza; anterior: string; modelo: string }
+): NuevoSi {
+  const { desglose, suma } = sumar(ctx, cambio)
   const alterno = cambio && {
     concepto: cambio.pieza.concepto,
     escena_id: cambio.pieza.escena?.id ?? null,
@@ -360,6 +369,17 @@ function pedidoDe(
     totalMicrousd: Math.max(ctx.anuncio.costo_aprobado_microusd, suma),
     desglose: { ...desglose, ...(alterno && { alterno }) }
   }
+}
+
+/**
+ * Para «Continuar» (ANU-008): null si no falta ninguna pieza. El total es lo ya gastado más lo que
+ * habrá que pagar; lo guardado y lo que el proveedor ya entregó no se cobra otra vez.
+ */
+export async function loQueFalta(usuarioId: string, anuncioId: string) {
+  const ctx = await leerContexto(usuarioId, anuncioId)
+  if (piezasDe(ctx).every((pieza) => hecha(ctx, pieza))) return null
+  const { desglose, suma } = sumar(ctx)
+  return { totalMicrousd: suma, desglose }
 }
 
 async function leerContexto(usuarioId: string, anuncioId: string): Promise<Contexto> {

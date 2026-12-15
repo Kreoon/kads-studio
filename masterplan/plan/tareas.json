@@ -936,8 +936,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T25: Workflow completo: del sí al video\" && git tag mp-T25",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T04:57:50.836Z"
   },
   {
     "id": "T26",
