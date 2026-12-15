@@ -1,6 +1,5 @@
 // Única puerta del navegador a Supabase. Lee con RLS; las escrituras van por la API (pedirApi).
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import { leerEnvCliente } from './env'
 import { ErrorApi, type SobreError } from './errores'
 import type { Database } from './supabase-tipos'
 
@@ -11,9 +10,11 @@ let cliente: SupabaseClient<Database> | undefined
 // Se crea al primer uso: importar este archivo no exige las variables de entorno.
 export function base() {
   if (!cliente) {
-    const env = leerEnvCliente()
+    // Sin leerEnvCliente a propósito: zod suma 22 KB gzip al JS inicial (presupuesto de DESIGN.md).
+    const { VITE_SUPABASE_URL: url, VITE_SUPABASE_PUBLISHABLE_KEY: clave } = import.meta.env
+    if (!url || !clave) throw new Error('Faltan VITE_SUPABASE_URL o VITE_SUPABASE_PUBLISHABLE_KEY')
     // PKCE: el enlace del correo solo abre sesión en el navegador que lo pidió.
-    cliente = createClient<Database>(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, {
+    cliente = createClient<Database>(url, clave, {
       auth: { flowType: 'pkce' }
     })
   }

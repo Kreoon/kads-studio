@@ -7,6 +7,7 @@ export function Dialogo({
   titulo,
   children,
   confirmar,
+  volver = 'Volver',
   peligro = false,
   alConfirmar,
   alCerrar
@@ -15,6 +16,8 @@ export function Dialogo({
   titulo: string
   children: ReactNode
   confirmar: string
+  /** Texto del botón que no hace nada. */
+  volver?: string
   peligro?: boolean
   alConfirmar: () => void
   alCerrar: () => void
@@ -42,7 +45,7 @@ export function Dialogo({
       <div className="mt-2">{children}</div>
       <div className="mt-6 flex flex-wrap justify-end gap-3">
         {/* El enfocado al abrir es el que no hace daño: showModal enfoca el primero. */}
-        <Boton onClick={() => ref.current?.close()}>Volver</Boton>
+        <Boton onClick={() => ref.current?.close()}>{volver}</Boton>
         <Boton variante={peligro ? 'peligro' : 'primario'} onClick={alConfirmar}>
           {confirmar}
         </Boton>

@@ -2,10 +2,18 @@
 // (@/modules/productos), nunca de ui/, logica/ ni datos/. Ver masterplan:kit-modulos.
 
 import { createElement } from 'react'
+import { useLocation, useParams } from 'react-router'
+import { ProductoForm } from './ui/ProductoForm'
+import { Productos } from './ui/Productos'
 
 export const productos = {
   nombre: 'productos'
 }
 
-// Pantalla provisional: la tarea de la pantalla la reemplaza sin cambiar el nombre.
-export const PantallaProductos = () => createElement('h1', null, 'Productos')
+/** Lista, producto nuevo y editar: la ruta decide cuál. */
+export function PantallaProductos() {
+  const { id } = useParams()
+  const { pathname } = useLocation()
+  if (pathname === '/productos/nuevo') return createElement(ProductoForm, { key: 'nuevo' })
+  return id ? createElement(ProductoForm, { key: id, id }) : createElement(Productos)
+}
