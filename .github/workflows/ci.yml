@@ -1,0 +1,74 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Un push nuevo a una rama cancela la corrida anterior; en main corren todas.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+
+  masterplan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+      # El CLI de Masterplan no tiene dependencias: no hace falta instalar.
+      - run: npm run mp:modulos
+      - run: npm run mp:deriva
+
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      # La base local llega con las migraciones (T04); sin supabase/config.toml no hay qué levantar.
+      - name: Levantar Supabase local
+        if: hashFiles('supabase/config.toml') != ''
+        run: npx supabase start
+      - name: Pruebas de la base
+        if: hashFiles('supabase/config.toml') != ''
+        run: npm run db:test
+        env:
+          # Credenciales fijas y públicas de la base local de la CLI; no son un secreto.
+          DB_PRUEBAS_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - run: npm run build

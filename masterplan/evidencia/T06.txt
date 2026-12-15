@@ -1,0 +1,90 @@
+T06 · casa-dev (nodo casa), copia limpia: HEAD 448f18d + archivos de T06 (sin el trabajo en curso de T08)
+No probado: la corrida en GitHub Actions ni db:test con Supabase local (aún no hay supabase/).
+
+$ npm run mp:modulos
+
+> kads-studio@0.0.0 mp:modulos
+> node masterplan/bin/masterplan.mjs modulo revisar
+
+✓ Límites de módulos en orden (src/modules).
+exit 0
+
+$ npm run test
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t06-limpio
+
+ ✓ src/modules/generacion/generacion.test.ts (1 test) 992ms
+ ✓ src/modules/productos/productos.test.ts (1 test) 994ms
+ ✓ src/modules/anuncios/anuncios.test.ts (1 test) 765ms
+ ✓ src/modules/cuentas/cuentas.test.ts (1 test) 818ms
+ ✓ src/modules/aprobaciones/aprobaciones.test.ts (1 test) 878ms
+ ✓ src/shared/env.test.ts (29 tests) 806ms
+ ✓ src/modules/montaje/montaje.test.ts (1 test) 840ms
+ ✓ src/modules/guiones/guiones.test.ts (1 test) 823ms
+ ✓ tests/api/salud.test.ts (3 tests) 11874ms
+   ✓ prototipo: pantalla, API y workflow (3)
+     ✓ GET /api/salud responde 200 {"ok":true} tras completar el workflow 2512ms
+
+ Test Files  9 passed (9)
+      Tests  39 passed (39)
+   Start at  21:55:41
+   Duration  12.12s (tests 95%, transform 2%, setup 1%, import 1%)
+
+exit 0
+
+$ npm run build
+.output/server/_libs/@vercel/queue+[...].mjs               165.61 kB │ gzip:  42.02 kB
+.output/server/_libs/jose+vercel__oidc.mjs                 170.76 kB │ gzip:  29.14 kB
+.output/server/_libs/vercel__cli-config3.mjs               186.32 kB │ gzip:  39.83 kB
+.output/server/_libs/vercel__cli-config.mjs                186.32 kB │ gzip:  39.84 kB
+.output/server/_libs/accepts+[...].mjs                     227.42 kB │ gzip:  30.71 kB
+.output/server/_libs/workflow__core.mjs                    310.68 kB │ gzip:  82.09 kB
+.output/server/_libs/workflow__core5.mjs                   376.37 kB │ gzip: 101.96 kB
+.output/server/_libs/@workflow/core+[5...].mjs             415.33 kB │ gzip: 113.08 kB
+.output/server/_libs/@workflow/core+[...].mjs              421.28 kB │ gzip: 110.94 kB
+.output/server/_libs/@workflow/core+[3...].mjs             496.41 kB │ gzip: 139.49 kB
+.output/server/_libs/body-parser+[...].mjs                 507.21 kB │ gzip: 204.33 kB
+.output/server/index.mjs                                   529.78 kB │ gzip: 122.53 kB
+.output/server/_libs/@workflow/core+[2...].mjs           1,256.45 kB │ gzip: 304.61 kB
+.output/server/_libs/quickjs-wasi+workflow__core.mjs     1,784.01 kB │ gzip: 643.11 kB
+.output/server/_libs/@workflow/core+[4...].mjs           1,830.45 kB │ gzip: 460.74 kB
+
+✓ built in 2.94s
+[nitro] ℹ Generated .output/nitro.json
+
+[nitro] ✔ You can preview this build using npx vite preview
+exit 0
+
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+
+$ npm run mp:deriva
+
+> kads-studio@0.0.0 mp:deriva
+> node masterplan/bin/masterplan.mjs deriva
+
+✓ sin deriva: specs, pruebas, RLS y variables al día
+exit 0
+
+
+# Criterio 2: importación interna a propósito (copia remota, borrada después)
+# Importación interna a propósito (criterio 2), solo en la copia
+$ npm run mp:modulos
+
+> kads-studio@0.0.0 mp:modulos
+> node masterplan/bin/masterplan.mjs modulo revisar
+
+✗ 1 importación(es) a la parte interna de otro módulo (usa su index):
+  src/modules/guiones/malo.ts:1 → ../productos/logica/secreto
+exit 1
