@@ -70,6 +70,42 @@ export async function marcarEnviado(usuarioId: string, gastoId: string): Promise
   return data.length === 1
 }
 
+/** La tarea quedó aceptada por el proveedor: la fila sigue `enviado`, ahora con su id. */
+export async function anotarIdExterno(usuarioId: string, gastoId: string, idExterno: string) {
+  const { error } = await base()
+    .from('gasto')
+    .update({ id_externo: idExterno })
+    .eq('id', gastoId)
+    .eq('usuario_id', usuarioId)
+    .eq('estado', 'enviado')
+  if (error) throw error
+}
+
+/**
+ * Lo que `reservar_gasto` revisa antes de crear la fila y no vuelve a revisar si ya existe. Devuelve
+ * por qué ya no se puede enviar, o null.
+ */
+export async function motivoParaNoEnviar({ usuarioId, anuncioId, concepto }: Paso) {
+  const anuncio = await base()
+    .from('anuncio')
+    .select('estado, borrado_en')
+    .eq('id', anuncioId)
+    .eq('usuario_id', usuarioId)
+    .single()
+  if (anuncio.error) throw anuncio.error
+  const pendientes = await base()
+    .from('aprobacion')
+    .select('id', { count: 'exact', head: true })
+    .eq('anuncio_id', anuncioId)
+    .eq('usuario_id', usuarioId)
+    .eq('decision', 'pendiente')
+  if (pendientes.error) throw pendientes.error
+  if (pendientes.count) return 'aprobacion_pendiente' as const
+  if (anuncio.data.borrado_en) return 'en_papelera' as const
+  const admite = concepto === 'guion' ? ['borrador', 'guion'] : ['generando']
+  return admite.includes(anuncio.data.estado) ? null : ('estado_no_admite' as const)
+}
+
 export type Cierre = {
   estado: 'confirmado' | 'fallido' | 'dudoso'
   montoRealMicrousd?: number

@@ -4,10 +4,10 @@
 - /api/salud arranca un workflow en cada visita: antes de producción, dejarlo como respuesta simple.
 - Conectar leerEnvServidor/leerEnvCliente y respuestaDeError al arranque (T07, cuando exista Supabase).
 - T08: faltan los componentes subida de fotos, reproductor, aviso flotante y navegación, y las fuentes propias y lucide-react (paquetes fuera de proyecto.json.versiones). La pantalla de index.html aún no usa tokens.css.
-- Costos: falta cotizar la imagen del personaje (GEN-011, US$0,03) y tratar como desconocido (no 0) un costo que AI Gateway no informe. Cerrar en T21.
 - Montaje: instalar las fuentes de DESIGN.md en la composición antes de T24; npm test ahora descarga Chrome y renderiza (separar en CI).
 - Gasto: definir quién escribe gasto.resolucion en cobro_dudoso (propuesta: decidir_aprobacion). db:test en CI requiere DB_PRUEBAS_URL y psql.
-- Gasto (antes de gastar de verdad): al reintentar una fila reservado, revisar de nuevo el estado del anuncio.
 - ANTES DE GASTAR: T19/T20 están hechas solo en modo prueba. Falta contrastar APIMart y ElevenLabs reales (labios en español, costos, errores, URL de música), Omni exige URL públicas, revisar Idempotency-Key (ADR-001) y la música de respaldo de ElevenLabs.
 - T24, con cuenta de Vercel: la ruta `MODO_PRUEBA=0` de `modules/montaje/logica/sandbox.ts` nunca se ha ejecutado. Falta render real (tiempo y costo), comprobar que `montaje/` y `package.json` viajan en la función de Nitro, y preparar un snapshot (hoy cada intento instala bibliotecas, dependencias y Chrome).
 - T24 → T25: llamar `montar(usuarioId, anuncioId, trabajo?)` con `sleep` mientras responda `montando`. El botón «Continuar» de MON-003 es de T26/T27.
+- Generación (T21): la imagen de cada escena se genera y se paga, pero ni el clip ni el montaje la usan. Decidir si es el primer cuadro del clip o si se deja de generar.
+- Generación (T21): los máximos de GEN-006 se cuentan sin candado; dos anuncios de una cuenta que avancen a la vez pueden pasarse. Cerrar con una función SQL.

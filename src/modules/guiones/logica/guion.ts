@@ -169,8 +169,6 @@ export async function escribirGuionDeAnuncio(
           { modelo: pedido.modelo, producto: { nombre, oferta, precio: `${precio} ${moneda}`, pais } },
           { resolverModelo }
         )
-        // Sin costo informado por un modelo que respondió, cuenta el máximo reservado.
-        const sinInformar = guion.llamadas.some((l) => l.resultado !== 'fallo' && l.costoMicrousd === null)
         return {
           resultado: {
             modelo_usado: guion.modeloUsado,
@@ -180,7 +178,8 @@ export async function escribirGuionDeAnuncio(
               efecto_sonido: e.efecto_sonido
             }))
           },
-          montoRealMicrousd: sinInformar ? undefined : guion.costoMicrousd
+          // Sin costo informado, cuenta el máximo reservado.
+          montoRealMicrousd: guion.costoMicrousd ?? undefined
         }
       } catch (error) {
         if (error instanceof ErrorGuion) {

@@ -7,11 +7,34 @@ import { z } from 'zod'
 import { anuncio } from '../../../workflows/anuncio'
 import { leerEnvServidor } from '../../shared/env.server'
 import { ErrorApi } from '../../shared/errores'
+import type { Json } from '../../shared/supabase-tipos'
 import { usuarioDe } from '../cuentas/index.server'
 import * as datos from './datos/aprobaciones'
 import { cotizarAnuncio, type EntradaCotizacion } from './logica/cotizar'
 
-export { pagar, SinCobro, type Paso, type Pago, type Respuesta } from './logica/pagar'
+export { pagar, SinCobro, type Aceptada, type Paso, type Pago, type Respuesta } from './logica/pagar'
+export { cerrar as cerrarPago } from './datos/gasto'
+
+export type NuevoSi = {
+  motivo: 'sobrecosto' | 'cobro_dudoso' | 'modelo_alterno'
+  /** Total del anuncio, con lo ya gastado. */
+  totalMicrousd: number
+  desglose: Record<string, unknown>
+}
+
+/** Paso del run: deja la pendiente de un «sí» nuevo y el anuncio en `por_aprobar`. */
+export async function pedirNuevoSi(usuarioId: string, anuncioId: string, { motivo, totalMicrousd, desglose }: NuevoSi) {
+  const { resultado, aprobacion } = await datos.registrar(
+    usuarioId,
+    anuncioId,
+    motivo,
+    totalMicrousd,
+    desglose as Json & object,
+    tokenDe(anuncioId)
+  )
+  if (!aprobacion) throw new Error(`No se pudo pedir el «sí»: ${resultado}`)
+  return { id: aprobacion.id, expira_en: aprobacion.expira_en }
+}
 
 const tokenDe = (anuncioId: string) => `anuncio:${anuncioId}`
 const OCHO_DIAS_MS = 8 * 86_400_000
@@ -36,9 +59,10 @@ export async function prepararDecision(usuarioId: string, anuncioId: string) {
       escenas,
       guionMicrousd: costo_real_microusd
     })
-    const { resultado, aprobacion } = await datos.registrarInicial(
+    const { resultado, aprobacion } = await datos.registrar(
       usuarioId,
       anuncioId,
+      'generacion_inicial',
       totalMicrousd,
       desglose,
       tokenDe(anuncioId)

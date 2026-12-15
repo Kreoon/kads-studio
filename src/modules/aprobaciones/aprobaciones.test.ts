@@ -32,7 +32,7 @@ describe('cotizarAnuncio', () => {
     const { desglose, totalMicrousd } = cotizarAnuncio(entrada)
     expect(desglose).toEqual({
       guion: 4_500,
-      imagen: 90_000,
+      imagen: 4 * 30_000, // 3 escenas y el personaje
       video: 26 * 112_000,
       voz: 410 * 80,
       efecto: 40_000,
@@ -46,6 +46,10 @@ describe('cotizarAnuncio', () => {
       26 * 112_000
     )
     expect(cotizarAnuncio({ ...entrada, estilo: 'esqueleto' }).desglose.video).toBe(26 * 60_000)
+  })
+
+  it('cotiza la imagen del personaje solo donde hay personaje', () => {
+    expect(cotizarAnuncio({ ...entrada, estilo: 'esqueleto' }).desglose.imagen).toBe(3 * 30_000)
   })
 
   it('falla si el modelo de la escena no tiene precio, en vez de cotizar en cero', () => {

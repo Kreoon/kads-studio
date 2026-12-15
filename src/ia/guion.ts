@@ -50,8 +50,14 @@ export type Guion = {
   modeloUsado: string
   respaldoUsado: boolean
   llamadas: Llamada[]
-  /** Suma de los costos informados. */
-  costoMicrousd: number
+  /** Suma de los costos; null si algún modelo respondió sin informarlo: desconocido no es cero. */
+  costoMicrousd: number | null
+}
+
+// Una llamada sin respuesta y sin costo no se cobró.
+function sumar(llamadas: Llamada[]): number | null {
+  if (llamadas.some((l) => l.resultado !== 'fallo' && l.costoMicrousd === null)) return null
+  return llamadas.reduce((suma, l) => suma + (l.costoMicrousd ?? 0), 0)
 }
 
 export class ErrorGuion extends Error {
@@ -168,7 +174,7 @@ export async function escribirGuion(
           modeloUsado: id,
           respaldoUsado: nombre !== modelo,
           llamadas,
-          costoMicrousd: llamadas.reduce((suma, l) => suma + (l.costoMicrousd ?? 0), 0)
+          costoMicrousd: sumar(llamadas)
         }
       } catch (error) {
         const noCumple =

@@ -68,9 +68,10 @@ export async function anotarHook(usuarioId: string, aprobacionId: string, hookTo
   if (error) throw error
 }
 
-export async function registrarInicial(
+export async function registrar(
   usuarioId: string,
   anuncioId: string,
+  motivo: string,
   totalMicrousd: number,
   desglose: Json & object,
   hookToken: string
@@ -78,7 +79,7 @@ export async function registrarInicial(
   const { data, error } = await base().rpc('registrar_aprobacion', {
     p_usuario_id: usuarioId,
     p_anuncio_id: anuncioId,
-    p_motivo: 'generacion_inicial',
+    p_motivo: motivo,
     p_costo_estimado_microusd: totalMicrousd,
     p_desglose: desglose,
     p_hook_token: hookToken

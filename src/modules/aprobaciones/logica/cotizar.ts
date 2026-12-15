@@ -6,6 +6,10 @@ import { MODELOS_PIEZA, PRECIOS, PRECIOS_TEXTO, type Precio, type PrecioTexto } 
 /** Los estilos donde una persona habla a cámara llevan labios sincronizados (GEN-007). */
 const HABLA_A_CAMARA = { ugc: true, realista_narrador: true, esqueleto: false }
 
+/** Quien habla a cámara es el personaje: se le hace una imagen una sola vez (GEN-011). */
+export const hablaACamara = (estilo: string): boolean =>
+  HABLA_A_CAMARA[estilo as keyof typeof HABLA_A_CAMARA] === true
+
 const LETRAS_POR_SEGUNDO = 14
 const CLIP_MIN_S = 3
 const CLIP_MAX_S = 15
@@ -56,7 +60,7 @@ export function cotizarAnuncio(
 
   const desglose: Desglose = {
     guion: guionMicrousd,
-    imagen: 0,
+    imagen: HABLA_A_CAMARA[estilo] ? precioDe(MODELOS_PIEZA.imagen) : 0,
     video: 0,
     voz: 0,
     efecto: 0,

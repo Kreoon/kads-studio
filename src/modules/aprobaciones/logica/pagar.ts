@@ -1,7 +1,16 @@
 // Pagar una sola vez (GEN-002, GEN-003, GEN-004, APR-007): reserva, marca enviado, llama y cierra.
 // Quien llama decide qué hacer con cada estado; el «sí» nuevo lo registra el workflow.
 import type { Json } from '../../../shared/supabase-tipos'
-import { cerrar, marcarEnviado, reservar, type FilaGasto, type Paso, type Reserva } from '../datos/gasto'
+import {
+  anotarIdExterno,
+  cerrar,
+  marcarEnviado,
+  motivoParaNoEnviar,
+  reservar,
+  type FilaGasto,
+  type Paso,
+  type Reserva
+} from '../datos/gasto'
 
 export type { Paso }
 
@@ -11,6 +20,12 @@ export type Respuesta = {
   montoRealMicrousd?: number
   idExterno?: string
 }
+
+/**
+ * El proveedor aceptó una tarea que termina después: la fila queda `enviado` con su id y la cierra
+ * `cerrarPago` cuando se sepa cómo terminó.
+ */
+export type Aceptada = { idExterno: string; enCurso: true }
 
 /**
  * La `llamada` la lanza solo cuando consta que no se cobró. Cualquier otro error deja el cobro
@@ -48,7 +63,7 @@ function segunFila(fila: FilaGasto): Pago {
 export async function pagar(
   paso: Paso,
   montoMicrousd: number,
-  llamada: () => Promise<Respuesta>
+  llamada: () => Promise<Respuesta | Aceptada>
 ): Promise<Pago> {
   const reserva = await reservar(paso, montoMicrousd)
   if (reserva.resultado === 'sobrecosto') {
@@ -69,9 +84,14 @@ export async function pagar(
     return segunFila(await cerrar(usuarioId, gasto.id, { estado: 'dudoso', errorCodigo: 'sin_respuesta' }))
   }
   if (gasto.estado !== 'reservado') return segunFila(gasto)
+  // Entre la reserva anterior y este reintento el anuncio pudo cambiar.
+  if (reserva.resultado === 'ya_existia') {
+    const motivo = await motivoParaNoEnviar(paso)
+    if (motivo) return { estado: 'rechazado', motivo }
+  }
   if (!(await marcarEnviado(usuarioId, gasto.id))) return { estado: 'en_curso', idExterno: null }
 
-  let respuesta: Respuesta
+  let respuesta: Respuesta | Aceptada
   try {
     respuesta = await llamada()
   } catch (error) {
@@ -82,5 +102,9 @@ export async function pagar(
     return segunFila(await cerrar(usuarioId, gasto.id, cierre))
   }
 
+  if ('enCurso' in respuesta) {
+    await anotarIdExterno(usuarioId, gasto.id, respuesta.idExterno)
+    return { estado: 'en_curso', idExterno: respuesta.idExterno }
+  }
   return segunFila(await cerrar(usuarioId, gasto.id, { estado: 'confirmado', ...respuesta }))
 }

@@ -1,0 +1,89 @@
+Evidencia T21 - casa-dev (Supabase local), HEAD 90ae8db + T21. SOLO MODO PRUEBA; sin gasto.
+
+$ npx vitest run tests/flujo/decision.test.ts tests/api/aprobaciones.test.ts
+
+ ✓ tests/flujo/decision.test.ts (4 tests) 4970ms
+   ✓ el run cotiza y espera (1)
+     ✓ deja una sola pendiente con su token y su plazo de 8 días, sin gastar 530ms
+ ✓ tests/api/aprobaciones.test.ts (6 tests) 7028ms
+   ✓ APR-003: el «sí» se registra una sola vez (1)
+     ✓ dos toques a la vez: uno decide y el otro responde 409; el run sigue 999ms
+   ✓ APR-004: el costo mostrado ya no es el vigente (1)
+     ✓ rechaza el «sí», dice el costo nuevo y sigue pendiente 326ms
+   ✓ APR-008: los topes (2)
+     ✓ si se supera TOPE_DIARIO_USD responde 402 y explica por qué 320ms
+     ✓ si se supera TOPE_MENSUAL_USD responde 402 y explica por qué 316ms
+   ✓ APR-005: «no» (1)
+     ✓ deja el anuncio rechazado sin llamadas pagas de generación 368ms
+   ✓ quién y qué puede entrar (1)
+     ✓ lo ajeno y lo que no existe responden 404; una entrada inválida, 400 640ms
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  23:26:19
+   Duration  8.34s (tests 84%, import 14%, transform 1%)
+
+exit 0
+
+$ npx vitest run tests/flujo/generacion.test.ts tests/flujo/duracion.test.ts
+   ✓ GEN-012: el clip dura lo que dura la voz (1)
+     ✓ redondea hacia arriba entre 3 y 15 y lo cobra por esos segundos 5154ms
+stderr | tests/flujo/generacion.test.ts > GEN-009: lo que no se puede copiar no se usa > deja la escena en error, sin URL del proveedor; al repetir lo copia sin volver a cobrar
+Copia de la escena 1 (video), intento 1: no llegó
+
+stderr | tests/flujo/generacion.test.ts > GEN-009: lo que no se puede copiar no se usa > deja la escena en error, sin URL del proveedor; al repetir lo copia sin volver a cobrar
+Copia de la escena 1 (video), intento 2: no llegó
+
+stderr | tests/flujo/generacion.test.ts > GEN-009: lo que no se puede copiar no se usa > deja la escena en error, sin URL del proveedor; al repetir lo copia sin volver a cobrar
+Copia de la escena 1 (video), intento 3: no llegó
+
+ ✓ tests/flujo/generacion.test.ts (4 tests) 9665ms
+   ✓ GEN-001 y GEN-006: todas las piezas, en paralelo y con máximos (2)
+     ✓ deja todo en Storage, con un solo personaje, sin pasar los máximos ni repetir cobros 7246ms
+   ✓ GEN-009: lo que no se puede copiar no se usa (1)
+     ✓ deja la escena en error, sin URL del proveedor; al repetir lo copia sin volver a cobrar 1213ms
+
+ Test Files  2 passed (2)
+      Tests  5 passed (5)
+   Start at  23:26:31
+   Duration  10.70s (tests 90%, import 9%, transform 1%)
+
+exit 0
+
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+
+$ npx vitest run src/ia/guion.test.ts src/modules/aprobaciones/aprobaciones.test.ts tests/api/guion.test.ts tests/flujo/idempotencia.test.ts tests/flujo/tope.test.ts
+✓ Compiled workflows in 2.1s (104 steps, 2 workflows)
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t23
+
+ ✓ src/ia/guion.test.ts (29 tests) 1512ms
+ ✓ tests/flujo/idempotencia.test.ts (9 tests) 1150ms
+stderr | tests/api/guion.test.ts > GUI-002: el «sí» antes del modelo > si ningún modelo responde no se cobra y el anuncio sigue en borrador
+guion: anthropic/claude-sonnet-5.5 falló; se usa openai/gpt-6.2-sol
+
+ ✓ tests/api/guion.test.ts (8 tests) 2091ms
+   ✓ GUI-006 y GUI-009: editar escenas (2)
+     ✓ rechaza lo que no cabe diciendo cuánto sobra o falta, sin guardar 347ms
+ ✓ src/modules/aprobaciones/aprobaciones.test.ts (11 tests) 1368ms
+ ✓ tests/flujo/tope.test.ts (3 tests) 1030ms
+
+ Test Files  5 passed (5)
+      Tests  60 passed (60)
+   Start at  23:26:56
+   Duration  4.26s (tests 65%, import 31%, transform 3%, setup 1%)
+
+exit 0
+

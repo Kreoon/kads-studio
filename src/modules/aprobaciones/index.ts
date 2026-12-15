@@ -12,6 +12,7 @@ export const PantallaCosto = () => createElement('h1', null, 'Costo y sí')
 
 export {
   cotizarAnuncio,
+  hablaACamara,
   maximoGuionMicrousd,
   segundosDeClip,
   type Cotizacion,

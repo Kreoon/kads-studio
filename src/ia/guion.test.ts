@@ -188,6 +188,20 @@ describe('GUI-005 esquema', () => {
   })
 })
 
+describe('costo del guion', () => {
+  it('si un modelo responde sin informar su costo, el total es desconocido y no cero', async () => {
+    const resolverModelo = (id: string) =>
+      new MockLanguageModelV4({
+        modelId: id,
+        doGenerate: async () => ({ ...respuesta(guionDe(9, 90)), providerMetadata: {} })
+      })
+
+    const guion = await escribirGuion({ modelo: 'claude', producto }, { resolverModelo })
+
+    expect(guion.costoMicrousd).toBeNull()
+  })
+})
+
 describe('GUI-008 los datos del producto son datos (evals/casos.jsonl)', () => {
   const casos = readFileSync(new URL('../../evals/casos.jsonl', import.meta.url), 'utf8')
     .split('\n')
