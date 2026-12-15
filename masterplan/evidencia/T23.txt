@@ -1,0 +1,43 @@
+# T23 · corrido en casa-dev (/srv/data/dev/kads-studio-t23), Node v24.22.1
+# Entorno de ese nodo: MONTAJE_PUERTO=48523 MONTAJE_NAVEGADOR=chrome-casa.sh (fija --remote-debugging-port=48611); solo deja conectar a 48000-48999.
+
+$ npx vitest run tests/montaje/montaje.test.ts
+✓ Compiled workflows in 754ms (20 steps, 1 workflow)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t23
+
+ ✓ tests/montaje/montaje.test.ts > subtítulos desde los tiempos por carácter > arma palabras con el inicio de su primera letra y el fin de la última 4ms
+ ✓ tests/montaje/montaje.test.ts > subtítulos desde los tiempos por carácter > corta las páginas en la puntuación y no pasa de cuatro palabras 1ms
+ ✓ tests/montaje/montaje.test.ts > subtítulos desde los tiempos por carácter > falla si las tres listas no tienen el mismo largo 1ms
+stdout | tests/montaje/montaje.test.ts > montaje con piezas de muestra > produce un MP4 1080x1920 H.264 + AAC que dura la suma de las escenas y pesa menos de 50 MB
+suma de escenas 20.32 s, MP4 20.352000 s, 3298042 bytes, {"duracion_s":20.33,"peso_bytes":3298042,"render_s":64.5}
+
+ ✓ tests/montaje/montaje.test.ts > montaje con piezas de muestra > produce un MP4 1080x1920 H.264 + AAC que dura la suma de las escenas y pesa menos de 50 MB 65170ms
+ ✓ tests/montaje/montaje.test.ts > montaje con piezas de muestra > si falta un clip, falla diciendo cuál es 1735ms
+ ✓ tests/montaje/montaje.test.ts > montaje con piezas de muestra > si una voz está dañada, falla diciendo cuál es 1582ms
+ ✓ tests/montaje/montaje.test.ts > montaje con piezas de muestra > si falta un efecto, falla diciendo cuál es 3900ms
+ ✓ tests/montaje/montaje.test.ts > montaje con piezas de muestra > si la música está dañada, falla diciendo cuál es 5036ms
+ ✓ tests/montaje/montaje.test.ts > montaje con piezas de muestra > si un clip no cubre su escena, falla diciendo cuál es 5118ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  22:49:44
+   Duration  93.09s (tests 100%)
+
+exit 0
+
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+
