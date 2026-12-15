@@ -9,3 +9,13 @@ export const aprobaciones = {
 
 // Pantalla provisional: la tarea de la pantalla la reemplaza sin cambiar el nombre.
 export const PantallaCosto = () => createElement('h1', null, 'Costo y sí')
+
+export {
+  cotizarAnuncio,
+  maximoGuionMicrousd,
+  segundosDeClip,
+  type Cotizacion,
+  type Desglose,
+  type EntradaCotizacion
+} from './logica/cotizar'
+export { MODELOS_PIEZA, PRECIOS, PRECIOS_TEXTO, type Precio, type PrecioTexto } from './logica/precios'

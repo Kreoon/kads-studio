@@ -1,0 +1,31 @@
+T13 · verificación en casa-dev (/srv/data/dev/kads-studio-t12) · 2026-12-14
+
+$ npx vitest run src/modules/aprobaciones/aprobaciones.test.ts
+✓ Compiled workflows in 905ms (20 steps, 1 workflow)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t12
+
+ ✓ src/modules/aprobaciones/aprobaciones.test.ts (10 tests) 929ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  22:38:12
+   Duration  1.20s (tests 88%, transform 7%, import 2%, environment 1%, setup 1%)
+
+exit 0
+
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+
