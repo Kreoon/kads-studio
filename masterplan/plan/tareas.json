@@ -58,9 +58,10 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T02: Prototipo que corre: pantalla, API y workflow\" && git tag mp-T02",
-    "estado": "pendiente",
+    "estado": "hecha",
     "fase_producto": "nucleo",
-    "hito": "esqueleto"
+    "hito": "esqueleto",
+    "actualizado": "2026-12-15T02:52:51.710Z"
   },
   {
     "id": "T03",
@@ -90,8 +91,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T03: Configuración validada y formato de error\" && git tag mp-T03",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T02:52:51.844Z"
   },
   {
     "id": "T04",
