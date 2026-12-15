@@ -13,7 +13,7 @@ claude plugin install masterplan@el-master-ia
 ```
 
 ## 2. Bajar el proyecto
-El repositorio es privado: entra a GitHub con una cuenta que tenga acceso.
+El repositorio es público: se baja sin cuenta. Para subir cambios, entra a GitHub con una cuenta que tenga permiso de escritura.
 
 ```bash
 git clone https://github.com/Kreoon/kads-studio.git
