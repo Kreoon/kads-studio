@@ -1,0 +1,95 @@
+# Evidencia T02 - 2026-12-14
+# Nodo: casa-dev - node v24.22.1 - npm 11.19.1
+
+$ npm run build
+.output/server/_libs/@vercel/queue+[...].mjs               165.61 kB │ gzip:  42.02 kB
+.output/server/_libs/jose+vercel__oidc.mjs                 170.76 kB │ gzip:  29.14 kB
+.output/server/_libs/vercel__cli-config3.mjs               186.32 kB │ gzip:  39.83 kB
+.output/server/_libs/vercel__cli-config.mjs                186.32 kB │ gzip:  39.84 kB
+.output/server/_libs/accepts+[...].mjs                     227.42 kB │ gzip:  30.71 kB
+.output/server/_libs/workflow__core.mjs                    310.68 kB │ gzip:  82.09 kB
+.output/server/_libs/workflow__core5.mjs                   376.37 kB │ gzip: 101.96 kB
+.output/server/_libs/@workflow/core+[5...].mjs             415.33 kB │ gzip: 113.08 kB
+.output/server/_libs/@workflow/core+[...].mjs              421.28 kB │ gzip: 110.94 kB
+.output/server/_libs/@workflow/core+[3...].mjs             496.41 kB │ gzip: 139.49 kB
+.output/server/_libs/body-parser+[...].mjs                 507.21 kB │ gzip: 204.33 kB
+.output/server/index.mjs                                   529.02 kB │ gzip: 122.39 kB
+.output/server/_libs/@workflow/core+[2...].mjs           1,256.45 kB │ gzip: 304.61 kB
+.output/server/_libs/quickjs-wasi+workflow__core.mjs     1,784.01 kB │ gzip: 643.11 kB
+.output/server/_libs/@workflow/core+[4...].mjs           1,830.45 kB │ gzip: 460.74 kB
+
+✓ built in 2.99s
+[nitro] ℹ Generated .output/nitro.json
+
+[nitro] ✔ You can preview this build using npx vite preview
+exit 0
+
+$ npx vitest run tests/api/salud.test.ts
+✓ Compiled workflows in 685ms (20 steps, 1 workflow)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio
+
+ ✓ tests/api/salud.test.ts (3 tests) 10664ms
+   ✓ prototipo: pantalla, API y workflow (3)
+     ✓ GET /api/salud responde 200 {"ok":true} tras completar el workflow 2253ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  21:49:35
+   Duration  10.91s (tests 99%, transform 1%)
+exit 0
+
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+exit 0
+
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+exit 0
+
+## Demostracion: npm run dev -- --port 48173 --host 127.0.0.1 --strictPort
+$ curl -i http://127.0.0.1:48173/
+HTTP/1.1 200 
+    <title>Kads Studio</title>
+        <h1>Kads Studio</h1>
+$ curl -i http://127.0.0.1:48173/api/salud
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+
+{"ok":true}
+
+$ curl -i http://127.0.0.1:48173/api/no-existe
+HTTP/1.1 404 Not Found
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+
+{"error":{"codigo":"NO_ENCONTRADO","mensaje":"Esa dirección no existe."}}
+
+procesos escuchando en 48173 tras detener: 0
+lineas con "error" en el registro: 2 (avisos de sourcemap que nombran archivos errors.ts; ningun fallo)
+
+## Comprobaciones adicionales (mismo dia, casa-dev)
+Procesos vite vivos tras la prueba y la demo: 0
+
+$ PORT=48174 HOST=127.0.0.1 node .output/server/index.mjs   (build de produccion)
+<h1>Kads Studio</h1>
+script /assets/index-CZ2bHXM9.js -> 200 text/javascript
+/api/salud -> {"ok":true} [200]
+/api/no-existe -> {"error":{"codigo":"NO_ENCONTRADO","mensaje":"Esa dirección no existe."}} [404]
+
+## Chromium (Playwright) contra el servidor de desarrollo
+claro 1280x900 | estado: Sistema listo | pasos: 7 | errores de consola: 0 | desborde horizontal: no
+oscuro 390x844 | estado: Sistema listo | pasos: 7 | errores de consola: 0 | desborde horizontal: no
+
+## Tunel desde el PC (ssh -L 5173 -> 48173)
+$ curl http://localhost:5173/api/salud
+{"ok":true} [200]
+
+## Repeticion final sobre c140df8 + archivos de T02
+build 0 · vitest 0 · lint 0 · typecheck 0

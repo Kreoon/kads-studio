@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Kads Studio</title>
+    <style>
+      /* Tokens de masterplan/DESIGN.md. Las fuentes propias se sirven desde la app más adelante. */
+      :root {
+        --fondo: #f3eee3;
+        --superficie2: #e9e2d3;
+        --texto: #16161a;
+        --texto-suave: #5a564d;
+        --exito: #2f6b2a;
+        --exito-fondo: #e2eedc;
+        --error: #a3342a;
+        --error-fondo: #f6e0dc;
+        --borde: #d8d0be;
+        --titulos: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+        --cuerpo: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fondo: #16161a;
+          --superficie2: #2a2a30;
+          --texto: #f3eee3;
+          --texto-suave: #b4aea2;
+          --exito: #8fbf7a;
+          --exito-fondo: #22301f;
+          --error: #e58a7d;
+          --error-fondo: #3a2220;
+          --borde: #34343b;
+        }
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--fondo);
+        color: var(--texto);
+        font: 400 1rem/1.55 var(--cuerpo);
+      }
+      main {
+        max-width: calc(640px + 64px);
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+      h1,
+      h2 {
+        font-family: var(--titulos);
+        line-height: 1.15;
+      }
+      h1 {
+        font-size: 1.563rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 32px 0 8px;
+      }
+      header p {
+        color: var(--texto-suave);
+        margin-bottom: 16px;
+      }
+      #estado {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 8px;
+        border-radius: 2px;
+        background: var(--superficie2);
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      #estado[data-estado='listo'] {
+        background: var(--exito-fondo);
+        color: var(--exito);
+      }
+      #estado[data-estado='error'] {
+        background: var(--error-fondo);
+        color: var(--error);
+      }
+      #estado svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      ol {
+        list-style: none;
+      }
+      li {
+        display: flex;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--borde);
+      }
+      .cuadro {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 64px;
+        border-radius: 2px;
+        background: var(--superficie2);
+        font-size: 0.75rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      li strong {
+        display: block;
+        font-weight: 600;
+      }
+      li p {
+        color: var(--texto-suave);
+        font-size: 0.875rem;
+      }
+      @media (min-width: 768px) {
+        main {
+          padding: 48px 32px 64px;
+        }
+        h1 {
+          font-size: 1.953rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Kads Studio</h1>
+        <p>Crea anuncios de video verticales con IA, desde tu producto hasta el MP4 para Meta y TikTok.</p>
+        <div id="estado" role="status" data-estado="comprobando">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path id="icono" d="M12 6v6l4 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18" />
+          </svg>
+          <span id="mensaje">Comprobando el sistema</span>
+        </div>
+      </header>
+
+      <h2>Cómo funciona</h2>
+      <ol>
+        <li>
+          <span class="cuadro" aria-hidden="true">1</span>
+          <div>
+            <strong>Entrar</strong>
+            <p>Inicia sesión con Google o con tu correo.</p>
+          </div>
+        </li>
+        <li>
+          <span class="cuadro" aria-hidden="true">2</span>
+          <div>
+            <strong>Producto</strong>
+            <p>Sube las fotos y escribe nombre, precio, oferta y país.</p>
+          </div>
+        </li>
+        <li>
+          <span class="cuadro" aria-hidden="true">3</span>
+          <div>
+            <strong>Estilo</strong>
+            <p>Elige UGC, Realista con narrador o Esqueleto.</p>
+          </div>
+        </li>
+        <li>
+          <span class="cuadro" aria-hidden="true">4</span>
+          <div>
+            <strong>Guion</strong>
+            <p>Elige la IA que lo escribe y ajusta el texto de cada escena.</p>
+          </div>
+        </li>
+        <li>
+          <span class="cuadro" aria-hidden="true">5</span>
+          <div>
+            <strong>Costo y sí</strong>
+            <p>Ves el costo en USD y decides. Sin tu sí no se genera nada.</p>
+          </div>
+        </li>
+        <li>
+          <span class="cuadro" aria-hidden="true">6</span>
+          <div>
+            <strong>Generar</strong>
+            <p>Sigue el avance en vivo mientras se crea y se monta el video.</p>
+          </div>
+        </li>
+        <li>
+          <span class="cuadro" aria-hidden="true">7</span>
+          <div>
+            <strong>Descargar</strong>
+            <p>Baja tu MP4 vertical de 1080×1920.</p>
+          </div>
+        </li>
+      </ol>
+    </main>
+
+    <script type="module">
+      const estado = document.getElementById('estado')
+      const mostrar = (nombre, texto, icono) => {
+        estado.dataset.estado = nombre
+        document.getElementById('mensaje').textContent = texto
+        document.getElementById('icono').setAttribute('d', icono)
+      }
+      try {
+        const res = await fetch('/api/salud', { signal: AbortSignal.timeout(20000) })
+        if (!res.ok || (await res.json()).ok !== true) throw new Error('sin respuesta válida')
+        mostrar('listo', 'Sistema listo', 'M5 12l5 5L19 7')
+      } catch {
+        mostrar('error', 'El sistema no responde. Recarga la página para intentarlo de nuevo.', 'M6 6l12 12M18 6 6 18')
+      }
+    </script>
+  </body>
+</html>
