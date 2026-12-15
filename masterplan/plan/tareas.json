@@ -977,8 +977,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T26: API de Mis anuncios, papelera y continuar\" && git tag mp-T26",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T05:39:18.862Z"
   },
   {
     "id": "T27",
@@ -1015,8 +1016,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T27: Pantallas de avance, lista y descarga\" && git tag mp-T27",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T05:39:18.966Z"
   },
   {
     "id": "T28",
@@ -1049,8 +1051,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T28: Limpieza diaria y cabeceras de seguridad\" && git tag mp-T28",
-    "estado": "pendiente",
-    "fase_producto": "ampliacion"
+    "estado": "hecha",
+    "fase_producto": "ampliacion",
+    "actualizado": "2026-12-15T05:39:19.081Z"
   },
   {
     "id": "T29",
