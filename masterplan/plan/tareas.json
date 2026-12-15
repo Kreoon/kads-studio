@@ -316,8 +316,9 @@
       "npx vitest run tests/api/salud.test.ts"
     ],
     "checkpoint": "git add -A && git commit -m \"T09: Entrar y rutas protegidas\" && git tag mp-T09",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T04:22:25.610Z"
   },
   {
     "id": "T10",
@@ -393,8 +394,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T11: Pantallas de productos\" && git tag mp-T11",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T04:22:25.807Z"
   },
   {
     "id": "T12",
@@ -510,8 +512,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T14: API de anuncios y guion\" && git tag mp-T14",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T04:11:42.011Z"
   },
   {
     "id": "T15",
@@ -549,8 +552,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T15: Workflow del anuncio: esperar tu respuesta\" && git tag mp-T15",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T04:18:19.903Z"
   },
   {
     "id": "T16",
@@ -585,9 +589,10 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T16: Pantallas de estilo y guion\" && git tag mp-T16",
-    "estado": "pendiente",
+    "estado": "hecha",
     "fase_producto": "nucleo",
-    "hito": "visible"
+    "hito": "visible",
+    "actualizado": "2026-12-15T04:33:46.007Z"
   },
   {
     "id": "T17",
@@ -622,8 +627,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T17: Pantalla del costo y el sí\" && git tag mp-T17",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T04:33:46.159Z"
   },
   {
     "id": "T18",
@@ -779,8 +785,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T21: Generar las escenas en paralelo\" && git tag mp-T21",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T04:32:54.914Z"
   },
   {
     "id": "T22",
@@ -815,8 +822,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T22: Fallas, modelo alterno y cobro dudoso\" && git tag mp-T22",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T04:32:55.063Z"
   },
   {
     "id": "T23",
@@ -889,8 +897,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T24: Montar en Vercel Sandbox\" && git tag mp-T24",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T04:14:05.274Z"
   },
   {
     "id": "T25",

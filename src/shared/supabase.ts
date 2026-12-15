@@ -34,7 +34,7 @@ export async function pedirApi<T>(
       ...(cuerpo === undefined ? {} : { 'content-type': 'application/json' })
     },
     body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
-    signal: AbortSignal.timeout(60_000)
+    signal: AbortSignal.timeout(310_000) // escribir el guion puede tardar hasta 300 s
   })
   if (res.status === 204) return undefined as T
   const respuesta: unknown = await res.json().catch(() => null)
