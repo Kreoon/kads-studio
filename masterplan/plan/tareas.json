@@ -356,8 +356,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T10: API de productos y subida de fotos\" && git tag mp-T10",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T04:04:02.086Z"
   },
   {
     "id": "T11",
@@ -659,8 +660,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T18: Libro de gasto: pagar una sola vez\" && git tag mp-T18",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T03:57:22.921Z"
   },
   {
     "id": "T19",
@@ -697,8 +699,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T19: APIMart: imagen, video y música\" && git tag mp-T19",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T04:00:59.697Z"
   },
   {
     "id": "T20",
@@ -731,8 +734,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T20: ElevenLabs: voz y efectos\" && git tag mp-T20",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T04:00:59.824Z"
   },
   {
     "id": "T21",
@@ -1101,7 +1105,8 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T30: Preparar las pruebas de navegador y de API\" && git tag mp-T30",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T04:04:01.912Z"
   }
 ]

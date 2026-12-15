@@ -7,3 +7,5 @@
 - Costos: falta cotizar la imagen del personaje (GEN-011, US$0,03) y tratar como desconocido (no 0) un costo que AI Gateway no informe. Cerrar en T21.
 - Montaje: instalar las fuentes de DESIGN.md en la composición antes de T24; npm test ahora descarga Chrome y renderiza (separar en CI).
 - Gasto: definir quién escribe gasto.resolucion en cobro_dudoso (propuesta: decidir_aprobacion). db:test en CI requiere DB_PRUEBAS_URL y psql.
+- Gasto (antes de gastar de verdad): al reintentar una fila reservado, revisar de nuevo el estado del anuncio.
+- ANTES DE GASTAR: T19/T20 están hechas solo en modo prueba. Falta contrastar APIMart y ElevenLabs reales (labios en español, costos, errores, URL de música), Omni exige URL públicas, revisar Idempotency-Key (ADR-001) y la música de respaldo de ElevenLabs.

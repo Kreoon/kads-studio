@@ -1,7 +1,9 @@
+/// <reference types="vitest/config" />
 import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
 import { readFile } from 'node:fs/promises'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
+import { configDefaults } from 'vitest/config'
 import { workflow } from 'workflow/vite'
 
 // Solo en desarrollo: sin esto Nitro responde /muestrario.html con la pantalla principal.
@@ -38,6 +40,8 @@ const envDelServidor: Plugin = {
 // ADR-003: un solo proyecto. /api/** va a Express; todo lo demás, a la SPA.
 export default defineConfig({
   plugins: [envDelServidor, muestrario, tailwindcss(), nitro(), workflow()],
+  // Los .spec.ts de tests/e2e los corre Playwright, no Vitest.
+  test: { exclude: [...configDefaults.exclude, 'tests/e2e/**'] },
   nitro: {
     routes: {
       '/api/**': { handler: './server/app.ts', format: 'node' }
