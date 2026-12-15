@@ -128,8 +128,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T04: Tablas, permisos y aislamiento entre cuentas\" && git tag mp-T04",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T03:52:45.794Z"
   },
   {
     "id": "T05",
@@ -165,8 +166,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T05: Funciones atómicas de gasto, aprobación y fila\" && git tag mp-T05",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T03:52:46.108Z"
   },
   {
     "id": "T06",
@@ -237,8 +239,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T07: Sesión e invitación en la API\" && git tag mp-T07",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T03:47:54.193Z"
   },
   {
     "id": "T08",
@@ -428,8 +431,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T12: Guion con los cuatro modelos\" && git tag mp-T12",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T03:36:26.673Z"
   },
   {
     "id": "T13",
@@ -463,8 +467,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T13: Precios y cotización del anuncio\" && git tag mp-T13",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T03:38:37.231Z"
   },
   {
     "id": "T14",
@@ -842,8 +847,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T23: Composición del video y subtítulos\" && git tag mp-T23",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T03:52:06.446Z"
   },
   {
     "id": "T24",

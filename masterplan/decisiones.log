@@ -23,3 +23,5 @@
 2026-12-14 | D-023 | Diseño aprobado: «Sí, construir así» | Alexander
 2026-12-14 | D-024 | Revision unica del plan: 17 observaciones corregidas (criterios de error, pruebas de regresion, T30 para pruebas de navegador, dependencias) | revision
 2026-12-14 | D-025 | Muestrario de piezas (solo desarrollo, fuera del plan) agregado porque Alexander pidió ver la construcción | Alexander
+2026-12-14 | D-026 | Meta de Alexander: dejar listo el estudio de creación de anuncios (al estilo de los studios de Higgsfield, diseño propio). Se construye en MODO_PRUEBA | Alexander
+2026-12-14 | D-027 | Base de pruebas local (Supabase en casa-dev con Podman) mientras no exista la de Kreoon; sustituye por ahora a D-022, sin costo | agente, reversible
