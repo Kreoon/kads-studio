@@ -1,0 +1,66 @@
+Evidencia T22 - casa-dev (Supabase local), HEAD fd6b36b + T22. SOLO MODO PRUEBA; sin gasto.
+
+$ npx vitest run tests/flujo/generacion.test.ts tests/flujo/duracion.test.ts
+   ✓ GEN-012: el clip dura lo que dura la voz (1)
+     ✓ redondea hacia arriba entre 3 y 15 y lo cobra por esos segundos 5153ms
+stderr | tests/flujo/generacion.test.ts > GEN-009: lo que no se puede copiar no se usa > deja la escena en error, sin URL del proveedor; al repetir lo copia sin volver a cobrar
+Copia de la escena 1 (video), intento 1: no llegó
+
+stderr | tests/flujo/generacion.test.ts > GEN-009: lo que no se puede copiar no se usa > deja la escena en error, sin URL del proveedor; al repetir lo copia sin volver a cobrar
+Copia de la escena 1 (video), intento 2: no llegó
+
+stderr | tests/flujo/generacion.test.ts > GEN-009: lo que no se puede copiar no se usa > deja la escena en error, sin URL del proveedor; al repetir lo copia sin volver a cobrar
+Copia de la escena 1 (video), intento 3: no llegó
+
+ ✓ tests/flujo/generacion.test.ts (4 tests) 10142ms
+   ✓ GEN-001 y GEN-006: todas las piezas, en paralelo y con máximos (2)
+     ✓ deja todo en Storage, con un solo personaje, sin pasar los máximos ni repetir cobros 7506ms
+   ✓ GEN-009: lo que no se puede copiar no se usa (1)
+     ✓ deja la escena en error, sin URL del proveedor; al repetir lo copia sin volver a cobrar 1272ms
+
+ Test Files  2 passed (2)
+      Tests  5 passed (5)
+   Start at  23:31:31
+   Duration  11.19s (tests 90%, import 9%, transform 1%)
+
+exit 0
+
+$ npx vitest run tests/flujo/fallas.test.ts
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t23
+
+ ✓ tests/flujo/fallas.test.ts (10 tests) 10064ms
+   ✓ GEN-005: dos fallas del mismo paso (2)
+     ✓ propone el alterno con su precio y solo lo usa con el «sí» 1365ms
+     ✓ en un video sin labios propone el otro modelo de video 1609ms
+   ✓ GEN-013: un 429 se espera (2)
+     ✓ al pedir y al consultar espera lo que dice el proveedor sin contarlo como falla 1356ms
+   ✓ GEN-013: la espera máxima (4)
+     ✓ una tarea de imagen que pasa de 10 minutos cuenta como falla 328ms
+     ✓ dos veces sin modelo alterno deja la escena en error 533ms
+   ✓ GEN-004: cobro dudoso (1)
+     ✓ no reenvía solo; con el «sí» manda un intento nuevo y el dudoso sigue contando 1152ms
+   ✓ APR-007: lo aprobado no alcanza (1)
+     ✓ pide un «sí» por el total que de verdad hace falta y luego termina 1732ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  23:31:47
+   Duration  11.17s (tests 91%, import 8%)
+
+exit 0
+
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+

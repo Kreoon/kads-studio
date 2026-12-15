@@ -121,10 +121,18 @@ const conFotos = (fotos: string[], maximo: number) => {
 const entre = (valor: number, minimo: number, maximo: number) =>
   Math.min(maximo, Math.max(minimo, Math.ceil(valor)))
 
-export async function crearImagen({ prompt, fotos }: { prompt: string; fotos: string[] }) {
+export async function crearImagen({
+  prompt,
+  fotos,
+  version = 'flare'
+}: {
+  prompt: string
+  fotos: string[]
+  version?: string
+}) {
   return crear('imagen', '/images/generations', {
     model: MODELOS_APIMART.imagen,
-    version: 'flare',
+    version,
     prompt,
     size: '9:16',
     resolution: '2K',
@@ -143,18 +151,23 @@ export async function crearClip({
   fotos,
   duracion_s,
   vozUrl,
-  personajeUrl
+  personajeUrl,
+  modelo = MODELOS_APIMART.video
 }: {
   prompt: string
   fotos: string[]
   duracion_s: number
   vozUrl?: string
   personajeUrl?: string
+  /** Solo sin voz: el video con labios no tiene otro modelo. */
+  modelo?: string
 }) {
   const duration = entre(duracion_s, 3, 15)
   const comunes = { duration, resolution: '720p', aspect_ratio: '9:16' }
   if (!vozUrl) {
-    const cuerpo = { model: MODELOS_APIMART.video, prompt, ...comunes, image_urls: conFotos(fotos, 10) }
+    // gemini-omni-1.1-flash no admite `duration`.
+    const medidas = modelo === 'gemini-omni-1.1-flash' ? { resolution: '720p', aspect_ratio: '9:16' } : comunes
+    const cuerpo = { model: modelo, prompt, ...medidas, image_urls: conFotos(fotos, 10) }
     return crear('video', '/videos/generations', cuerpo, duration)
   }
   const producto = conFotos(fotos, 5)

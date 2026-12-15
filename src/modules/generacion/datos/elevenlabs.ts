@@ -75,13 +75,21 @@ type RespuestaVoz = {
   } | null
 }
 
-export async function generarVoz({ texto, vozId }: { texto: string; vozId?: string }): Promise<Voz> {
+export async function generarVoz({
+  texto,
+  vozId,
+  modelo = MODELOS_ELEVENLABS.voz
+}: {
+  texto: string
+  vozId?: string
+  modelo?: string
+}): Promise<Voz> {
   if (enPrueba()) return vozDeMuestra(texto)
   const voz = vozId ?? process.env.ELEVENLABS_VOCES?.split(',')[0]?.trim()
   if (!voz) throw fallo('falla')
   const { datos, cabeceras } = await pedir(`/text-to-speech/${encodeURIComponent(voz)}/with-timestamps`, {
     text: texto,
-    model_id: MODELOS_ELEVENLABS.voz
+    model_id: modelo
   })
   let respuesta: RespuestaVoz
   try {

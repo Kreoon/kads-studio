@@ -25,7 +25,11 @@ export const PRECIOS: Record<string, Precio> = {
   eleven_multilingual_v2: { microusd: 80, unidad: 'carácter', fuente: `${ELEVENLABS} §1`, fecha: FECHA },
   // El costo real por efecto no está verificado: es el presupuesto que fija la evidencia.
   eleven_text_to_sound_v3: { microusd: 40_000, unidad: 'efecto', fuente: `${ELEVENLABS} §2`, fecha: FECHA },
-  suno: { microusd: 50_000, unidad: 'pedido', fuente: `${APIMART} §4`, fecha: FECHA }
+  suno: { microusd: 50_000, unidad: 'pedido', fuente: `${APIMART} §4`, fecha: FECHA },
+  // Alternos (GEN-005): solo se usan con un «sí» nuevo.
+  'gpt-image-2.5-ext@sunburst': { microusd: 30_000, unidad: 'imagen 2K', fuente: `${APIMART} §1`, fecha: FECHA },
+  'gemini-omni-1.1-flash': { microusd: 88_000, unidad: 'segundo 720p', fuente: `${APIMART} §1`, fecha: FECHA },
+  'eleven_flash_v2_5': { microusd: 40, unidad: 'carácter', fuente: `${ELEVENLABS} §1`, fecha: FECHA }
 }
 
 /** Precio por token; en USD por millón de tokens es el mismo número. */
