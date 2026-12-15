@@ -1,0 +1,34 @@
+Evidencia T20 - casa-dev, HEAD 5ee3da9 + src/modules/generacion/datos. SOLO MODO PRUEBA.
+Grabaciones SINTETICAS; nunca se llamo al proveedor. Sin contraste real.
+
+$ npx vitest run src/modules/generacion/datos/elevenlabs.test.ts
+✓ Compiled workflows in 907ms (20 steps, 1 workflow)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t23
+
+ ✓ src/modules/generacion/datos/elevenlabs.test.ts (15 tests) 1169ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  23:00:24
+   Duration  1.45s (tests 93%, import 2%, transform 2%, environment 2%, setup 1%, worker 1%)
+
+exit 0
+
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+
+Montaje real con las muestras de ambos clientes (montaje/render.mjs, prueba temporal, no versionada):
+{"duracion_s":5.63,"peso_bytes":310229,"render_s":26.2} - 1 passed

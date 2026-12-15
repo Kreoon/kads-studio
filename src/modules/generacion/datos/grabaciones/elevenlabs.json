@@ -1,0 +1,5 @@
+{
+  "_origen": "SINTÉTICA: escrita a mano según elevenlabs.io/docs (consultada el 2026-12-14). Nunca salió de ElevenLabs ni costó dinero. El audio y los tiempos los genera el código. Contrastar con una respuesta real antes de usar MODO_PRUEBA=0.",
+  "voz": { "cabeceras": { "character-cost": "0", "request-id": "prueba-voz" } },
+  "efecto": { "cabeceras": { "character-cost": "0", "request-id": "prueba-efecto" } }
+}
