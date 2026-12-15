@@ -25,8 +25,9 @@
       "npm test"
     ],
     "checkpoint": "git add -A && git commit -m \"T01: Proyecto base y comprobaciones de calidad\" && git tag mp-T01",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T02:36:32.739Z"
   },
   {
     "id": "T02",
