@@ -28,24 +28,10 @@ Sirve si el equipo no tiene acceso a casa-dev. Necesita Docker Desktop abierto.
 
 ```bash
 npx supabase start
-npx supabase status
+npm run env:local
 ```
 
-Copia `.env.example` como `.env.local` y llena esto con lo que muestra `status`:
-
-| Variable | Valor |
-|---|---|
-| `VITE_SUPABASE_URL` | `http://127.0.0.1:54321` |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | la clave «Publishable» |
-| `SUPABASE_SECRET_KEY` | la clave «Secret» |
-| `DB_PRUEBAS_URL` | `postgresql://postgres:postgres@127.0.0.1:54322/postgres` |
-| `CORREOS_PERMITIDOS` | `ana@prueba.local,beto@prueba.local` |
-| `TOPE_DIARIO_USD` / `TOPE_MENSUAL_USD` | `20` / `150` |
-| `CRON_SECRET` | cualquier texto largo inventado |
-| `MODO_PRUEBA` | `1` |
-
-Deja vacías las claves de APIMart, ElevenLabs y AI Gateway: en modo prueba no se usan.
-Esta opción no se ha recorrido a mano todavía; la base de casa-dev sí.
+El segundo comando crea `.env.local` con las claves de esa base y el modo prueba encendido. Las claves de APIMart, ElevenLabs y AI Gateway quedan vacías: en modo prueba no se usan.
 
 ### Opción B · casa-dev
 Sirve si el equipo está en Tailscale y tiene el alias SSH `casa-dev` (la llave SSH es de cada equipo: no se copia por chat ni por git). Ya está todo armado allí; sigue [trabajos.md](trabajos.md).

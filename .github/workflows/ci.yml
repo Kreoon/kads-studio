@@ -41,7 +41,7 @@ jobs:
 
   pruebas:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.2.0
@@ -49,13 +49,12 @@ jobs:
           node-version-file: package.json
           cache: npm
       - run: npm ci
-      - run: npm test
-      # La base local llega con las migraciones (T04); sin supabase/config.toml no hay qué levantar.
+      # La app y sus pruebas necesitan la base: es el mismo arranque de docs/otro-pc.md.
       - name: Levantar Supabase local
-        if: hashFiles('supabase/config.toml') != ''
         run: npx supabase start
+      - run: npm run env:local
+      - run: npm test
       - name: Pruebas de la base
-        if: hashFiles('supabase/config.toml') != ''
         run: npm run db:test
         env:
           # Credenciales fijas y públicas de la base local de la CLI; no son un secreto.
