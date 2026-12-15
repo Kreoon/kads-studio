@@ -1,0 +1,48 @@
+# T16 · casa-dev (/srv/data/dev/kads-studio-t07), MODO_PRUEBA=1, sin gasto. 2026-12-14
+$ npx playwright test tests/e2e/guion.spec.ts
+
+Running 4 tests using 2 workers
+
+  ✓  2 [chromium] › tests/e2e/guion.spec.ts:38:1 › del producto al guion: elegir estilo, pedirlo, editar y no guardar lo que no cabe (7.4s)
+  ✓  1 [movil] › tests/e2e/guion.spec.ts:38:1 › del producto al guion: elegir estilo, pedirlo, editar y no guardar lo que no cabe (7.6s)
+  ✓  3 [chromium] › tests/e2e/guion.spec.ts:80:1 › a 360 px el estilo no se desborda y un producto ajeno no se ve (2.5s)
+  ✓  4 [movil] › tests/e2e/guion.spec.ts:80:1 › a 360 px el estilo no se desborda y un producto ajeno no se ve (2.5s)
+
+  4 passed (15.4s)
+exit 0
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+$ npm run build
+.output/server/_libs/@workflow/core+[2...].mjs             223.18 kB │ gzip:  67.30 kB
+.output/server/_libs/accepts+[...].mjs                     227.42 kB │ gzip:  30.71 kB
+.output/server/_libs/ai.mjs                                238.33 kB │ gzip:  50.89 kB
+.output/server/_libs/vercel__cli-config3.mjs               307.70 kB │ gzip:  63.64 kB
+.output/server/_libs/workflow__core.mjs                    310.71 kB │ gzip:  82.10 kB
+.output/server/_libs/@vercel/sandbox+[...].mjs             320.53 kB │ gzip:  70.32 kB
+.output/server/_libs/supabase__auth-js.mjs                 322.15 kB │ gzip:  65.47 kB
+.output/server/_libs/@ai-sdk/gateway+[...].mjs             330.31 kB │ gzip:  76.13 kB
+.output/server/_libs/workflow__core5.mjs                   376.37 kB │ gzip: 101.97 kB
+.output/server/_libs/@workflow/core+[5...].mjs             415.35 kB │ gzip: 113.08 kB
+.output/server/_libs/@workflow/core+[3...].mjs             496.41 kB │ gzip: 139.49 kB
+.output/server/_libs/body-parser+[...].mjs                 507.19 kB │ gzip: 204.33 kB
+.output/server/_libs/@workflow/core+[...].mjs            1,256.49 kB │ gzip: 304.62 kB
+.output/server/_libs/quickjs-wasi+workflow__core.mjs     1,784.01 kB │ gzip: 643.12 kB
+.output/server/_libs/@workflow/core+[4...].mjs           1,830.51 kB │ gzip: 460.75 kB
+.output/server/index.mjs                                 1,925.33 kB │ gzip: 358.10 kB
+.output/server/_libs/@vercel/drives+[...].mjs            2,197.84 kB │ gzip: 452.43 kB
+
+✓ built in 3.69s
+[nitro] ℹ Generated .output/nitro.json
+
+[nitro] ✔ You can preview this build using npx vite preview
+exit 0

@@ -318,14 +318,17 @@ function Formulario({ id, inicial }: { id?: string; inicial: Inicial }) {
         />
       }
       accion={
-        <Boton
-          variante="primario"
-          type="submit"
-          form="ficha"
-          cargando={trabajo ? trabajo : undefined}
-        >
-          {id ? 'Guardar cambios' : 'Guardar y elegir estilo'}
-        </Boton>
+        <>
+          <Boton
+            variante="primario"
+            type="submit"
+            form="ficha"
+            cargando={trabajo ? trabajo : undefined}
+          >
+            {id ? 'Guardar cambios' : 'Guardar y elegir estilo'}
+          </Boton>
+          {id && <EnlaceBoton a={`/productos/${id}/estilo`}>Crear anuncio</EnlaceBoton>}
+        </>
       }
     >
       {faltan > 0 && ORDEN.some((c) => errores[c]) && (
