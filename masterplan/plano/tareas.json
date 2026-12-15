@@ -1,0 +1,1096 @@
+[
+  {
+    "id": "T01",
+    "titulo": "Proyecto base y comprobaciones de calidad",
+    "ola": 1,
+    "depende": [],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-pruebas",
+    "archivos": [
+      "package.json",
+      "tsconfig.json",
+      "eslint.config.js",
+      ".gitattributes",
+      ".gitignore"
+    ],
+    "hacer": "git init. Un solo package.json con las versiones exactas de proyecto.json, Node 24. Scripts dev, build, lint, typecheck, test, test:e2e, db:test, db:types, mp:deriva y mp:modulos. Lint con los límites de módulos (kit-modulos). .gitignore con .env*, .workflow-data y dist; .gitattributes con eol=lf.",
+    "criterios": [
+      "CUANDO se corren lint, typecheck y test en un clon limpio EL SISTEMA DEBE salir con código 0",
+      "CUANDO un archivo fuera de datos/ o src/ia/ importa el SDK de la base o de un modelo EL SISTEMA DEBE fallar el lint"
+    ],
+    "verificar": [
+      "npm install",
+      "npm run lint",
+      "npm run typecheck",
+      "npm test"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T01: Proyecto base y comprobaciones de calidad\" && git tag mp-T01",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T02",
+    "titulo": "Prototipo que corre: pantalla, API y workflow",
+    "ola": 2,
+    "depende": [
+      "T01"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-trabajos",
+    "archivos": [
+      "vite.config.ts",
+      "index.html",
+      "server/app.ts",
+      "workflows/salud.ts",
+      "tests/api/salud.test.ts"
+    ],
+    "hacer": "Consulta la documentación oficial de Workflow SDK y Nitro antes de escribir. Un proyecto con nitro() y workflow() en Vite: /api/** a Express, el resto a la SPA. /api/salud arranca un workflow de un paso con sleep corto. Si no integra, detente y reporta: el plan B son dos proyectos (ADR-003). index.html lleva una pantalla fija; main.tsx llega en T09.",
+    "criterios": [
+      "CUANDO se abre la raíz EL SISTEMA DEBE mostrar la pantalla de la app",
+      "CUANDO se llama a GET /api/salud EL SISTEMA DEBE responder 200 con {\"ok\":true} y completar el workflow de un paso",
+      "CUANDO se pide una ruta /api que no existe EL SISTEMA DEBE responder 404 y no la pantalla"
+    ],
+    "verificar": [
+      "npm run build",
+      "npx vitest run tests/api/salud.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T02: Prototipo que corre: pantalla, API y workflow\" && git tag mp-T02",
+    "estado": "pendiente",
+    "fase_producto": "nucleo",
+    "hito": "esqueleto"
+  },
+  {
+    "id": "T03",
+    "titulo": "Configuración validada y formato de error",
+    "ola": 2,
+    "depende": [
+      "T01"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-api",
+    "archivos": [
+      "src/shared/env.ts",
+      "src/shared/env.server.ts",
+      "src/shared/errores.ts",
+      ".env.example",
+      "src/shared/env.test.ts"
+    ],
+    "hacer": "Variables de seguridad.md con zod. MODO_PRUEBA vale 1 si falta. Sin CORREOS_PERMITIDOS nadie pasa. Errores con el sobre de api.md y requestId. .env.example solo con nombres.",
+    "criterios": [
+      "CUANDO falta una variable obligatoria EL SISTEMA DEBE no arrancar y nombrar cuál falta",
+      "CUANDO MODO_PRUEBA no está definida EL SISTEMA DEBE tratarla como 1",
+      "CUANDO ocurre un error no controlado EL SISTEMA DEBE responder el sobre INTERNO sin traza ni secretos"
+    ],
+    "verificar": [
+      "npx vitest run src/shared/env.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T03: Configuración validada y formato de error\" && git tag mp-T03",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T04",
+    "titulo": "Tablas, permisos y aislamiento entre cuentas",
+    "ola": 2,
+    "depende": [
+      "T01"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-datos",
+    "specs": [
+      "PROD-004",
+      "PROD-005"
+    ],
+    "archivos": [
+      "supabase/config.toml",
+      "supabase/migrations/…",
+      "supabase/tests/aislamiento.test.sql",
+      "supabase/seed.sql",
+      "src/shared/supabase-tipos.ts"
+    ],
+    "hacer": "Las 7 tablas, índices, buckets y políticas tal como datos.md y seguridad.md (solo lectura para el navegador, permisos por columna). Semilla con cuentas A y B. Contra el proyecto de pruebas; en CI con Supabase local. Consulta la documentación actual de la CLI 3 antes (cambió lo remoto). db:test y las migraciones van contra DB_PRUEBAS_URL (--db-url), sin reiniciarla; db:types escribe supabase-tipos.ts.",
+    "criterios": [
+      "CUANDO la cuenta B consulta filas de A en las 7 tablas EL SISTEMA DEBE devolver 0 filas",
+      "CUANDO un anónimo o una cuenta intenta insertar, actualizar o borrar desde el navegador EL SISTEMA DEBE rechazarlo",
+      "CUANDO se aplican las migraciones desde cero EL SISTEMA DEBE crear todo sin errores"
+    ],
+    "verificar": [
+      "npm run db:test",
+      "npm run db:types",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T04: Tablas, permisos y aislamiento entre cuentas\" && git tag mp-T04",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T05",
+    "titulo": "Funciones atómicas de gasto, aprobación y fila",
+    "ola": 3,
+    "depende": [
+      "T04"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-datos",
+    "specs": [
+      "APR-003",
+      "APR-007",
+      "APR-008",
+      "GEN-002"
+    ],
+    "archivos": [
+      "supabase/migrations/…_funciones.sql",
+      "supabase/tests/gasto.test.sql",
+      "supabase/tests/aprobacion.test.sql",
+      "src/shared/supabase-tipos.ts"
+    ],
+    "hacer": "Las funciones de datos.md › Operaciones atómicas (aprobar_guion, registrar/decidir/vencer_aprobacion, reservar/cerrar_gasto, arrancar/tomar_siguiente, guardar_guion, publicar_version, borrar_producto). security invoker, solo service_role.",
+    "criterios": [
+      "CUANDO dos reservas simultáneas pasarían juntas el 10 % de margen EL SISTEMA DEBE aceptar solo una",
+      "CUANDO se reserva dos veces la misma clave_paso EL SISTEMA DEBE devolver la misma fila sin sumar gasto",
+      "CUANDO se decide dos veces una aprobación o pasa el tope diario o mensual EL SISTEMA DEBE rechazar la segunda o el sí"
+    ],
+    "verificar": [
+      "npm run db:test",
+      "npm run db:types",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T05: Funciones atómicas de gasto, aprobación y fila\" && git tag mp-T05",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T06",
+    "titulo": "Módulos, rutas montadas e integración continua",
+    "ola": 3,
+    "depende": [
+      "T02",
+      "T03"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-ci",
+    "specs": [
+      "ANU-007"
+    ],
+    "archivos": [
+      "src/modules/…/index.ts",
+      "src/modules/…/index.server.ts",
+      "server/app.ts",
+      ".github/workflows/ci.yml"
+    ],
+    "hacer": "Crea los 7 módulos con modulo nuevo. Cada uno exporta un router vacío que server/app.ts ya monta, para que las tareas siguientes no toquen ese archivo. CI: lint, typecheck, test, db:test con Supabase local, build, mp:modulos y mp:deriva. Cada index.ts exporta una pantalla provisional con nombre fijo (PantallaEntrar, PantallaProductos…).",
+    "criterios": [
+      "CUANDO se corre mp:modulos EL SISTEMA DEBE salir 0 sin importaciones internas entre módulos",
+      "CUANDO un módulo importa la carpeta interna de otro EL SISTEMA DEBE fallar con código distinto de 0",
+      "CUANDO se sube un cambio EL SISTEMA DEBE correr en CI las mismas comprobaciones que en local"
+    ],
+    "verificar": [
+      "npm run mp:modulos",
+      "npm test",
+      "npm run build",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T06: Módulos, rutas montadas e integración continua\" && git tag mp-T06",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T07",
+    "titulo": "Sesión e invitación en la API",
+    "ola": 4,
+    "depende": [
+      "T06"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-auth",
+    "modulo": "cuentas",
+    "specs": [
+      "AUTH-003",
+      "AUTH-004"
+    ],
+    "archivos": [
+      "src/modules/cuentas/logica/guardia.ts",
+      "src/modules/cuentas/index.server.ts",
+      "src/modules/cuentas/cuentas.test.ts",
+      "tests/api/auth.test.ts"
+    ],
+    "hacer": "Guardia para todo /api salvo salud y cron: getClaims del JWT, correo verificado en CORREOS_PERMITIDOS, usuario_id solo del token. GET /api/yo.",
+    "criterios": [
+      "CUANDO llega una petición sin JWT válido EL SISTEMA DEBE responder 401 sin tocar datos",
+      "CUANDO el correo no está invitado EL SISTEMA DEBE responder 403 sin llamar a ningún proveedor",
+      "CUANDO el correo está invitado EL SISTEMA DEBE responder su correo en /api/yo"
+    ],
+    "verificar": [
+      "npx vitest run tests/api/auth.test.ts src/modules/cuentas/cuentas.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T07: Sesión e invitación en la API\" && git tag mp-T07",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T08",
+    "titulo": "Estilo visual base y componentes",
+    "ola": 4,
+    "depende": [
+      "T02"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-frontend",
+    "specs": [
+      "ANU-007"
+    ],
+    "archivos": [
+      "src/styles/tokens.css",
+      "src/shared/ui/…",
+      "src/shared/formato.ts",
+      "src/shared/formato.test.ts"
+    ],
+    "hacer": "Tokens y componentes de DESIGN.md (Tailwind 4 y shadcn). Dinero como «USD 4,20» redondeando hacia arriba; menos de un centavo «menos de USD 0,01». Claro y oscuro según el equipo.",
+    "criterios": [
+      "CUANDO se muestra un costo en micro-USD EL SISTEMA DEBE escribirlo en USD redondeado hacia arriba",
+      "CUANDO el equipo está en modo oscuro EL SISTEMA DEBE usar los tokens oscuros de DESIGN.md",
+      "CUANDO el monto falta o es negativo EL SISTEMA DEBE mostrar «—» sin romper la pantalla"
+    ],
+    "verificar": [
+      "npx vitest run src/shared/formato.test.ts",
+      "npm run lint",
+      "npm run typecheck",
+      "npm run build"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T08: Estilo visual base y componentes\" && git tag mp-T08",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T12",
+    "titulo": "Guion con los cuatro modelos",
+    "ola": 4,
+    "depende": [
+      "T03"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-ia-media",
+    "modulo": "guiones",
+    "specs": [
+      "GUI-003",
+      "GUI-004",
+      "GUI-005",
+      "GUI-007",
+      "GUI-008"
+    ],
+    "archivos": [
+      "src/ia/modelos.ts",
+      "src/ia/guion.ts",
+      "src/ia/guion.test.ts",
+      "src/ia/guias/ugc.md",
+      "evals/casos.jsonl"
+    ],
+    "hacer": "Consulta la documentación actual de AI SDK 7 y AI Gateway. Salida estructurada de 8 a 10 escenas, 150 letras por escena y 700 a 1.050 en total; respaldo de la cadena; costo real por llamada; respuestas grabadas con MODO_PRUEBA. Guía UGC: la que entregue Alexander; si no hay, una provisional marcada así. guion.test.ts recorre evals/casos.jsonl.",
+    "criterios": [
+      "CUANDO se pide el guion con cualquiera de los 4 modelos EL SISTEMA DEBE devolver escenas que cumplen el esquema y el modelo que respondió",
+      "CUANDO el modelo elegido falla EL SISTEMA DEBE usar el respaldo y registrarlo",
+      "CUANDO la salida no cumple el esquema dos veces EL SISTEMA DEBE devolver un error con mensaje claro"
+    ],
+    "verificar": [
+      "npx vitest run src/ia/guion.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T12: Guion con los cuatro modelos\" && git tag mp-T12",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T30",
+    "titulo": "Preparar las pruebas de navegador y de API",
+    "ola": 4,
+    "depende": [
+      "T04",
+      "T06"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-pruebas",
+    "archivos": [
+      "playwright.config.ts",
+      "tests/e2e/sesion.ts",
+      "tests/api/sesion.ts"
+    ],
+    "hacer": "Playwright con webServer, baseURL y navegadores instalados (Chromium, Firefox, WebKit, móvil). Sesión de prueba: cuentas con contraseña creadas en el proyecto de PRUEBAS con la clave secreta, incluidas en CORREOS_PERMITIDOS; nunca en producción. MODO_PRUEBA=1 siempre.",
+    "criterios": [
+      "CUANDO corre una prueba de navegador o de API EL SISTEMA DEBE iniciar sesión con la cuenta de prueba sin Google ni correo",
+      "CUANDO las variables apuntan a producción EL SISTEMA DEBE negarse a crear la sesión y fallar"
+    ],
+    "verificar": [
+      "npx playwright install",
+      "npx playwright test --list --pass-with-no-tests",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T30: Preparar las pruebas de navegador y de API\" && git tag mp-T30",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T09",
+    "titulo": "Entrar y rutas protegidas",
+    "ola": 5,
+    "depende": [
+      "T07",
+      "T08",
+      "T30"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-auth",
+    "modulo": "cuentas",
+    "specs": [
+      "AUTH-001",
+      "AUTH-002",
+      "AUTH-005"
+    ],
+    "archivos": [
+      "src/modules/cuentas/ui/Entrar.tsx",
+      "src/shared/supabase.ts",
+      "src/app/main.tsx",
+      "index.html",
+      "tests/e2e/entrar.spec.ts"
+    ],
+    "hacer": "Google y enlace al correo con los estados de EXPERIENCE.md › Entrar, incluido «no invitada» y el aviso de privacidad. main.tsx declara TODAS las rutas del mapa apuntando a la pantalla provisional de cada módulo, para que las tareas de pantalla no lo toquen.",
+    "criterios": [
+      "CUANDO no hay sesión EL SISTEMA DEBE redirigir cualquier ruta privada a Entrar",
+      "CUANDO entra una cuenta invitada por primera vez EL SISTEMA DEBE llevarla a Productos",
+      "CUANDO la cuenta no está invitada EL SISTEMA DEBE decirlo y ofrecer entrar con otra"
+    ],
+    "verificar": [
+      "npx playwright test tests/e2e/entrar.spec.ts",
+      "npm run lint",
+      "npm run typecheck",
+      "npm run build",
+      "npx vitest run tests/api/salud.test.ts"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T09: Entrar y rutas protegidas\" && git tag mp-T09",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T10",
+    "titulo": "API de productos y subida de fotos",
+    "ola": 5,
+    "depende": [
+      "T05",
+      "T07"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-api",
+    "modulo": "productos",
+    "specs": [
+      "PROD-001",
+      "PROD-002",
+      "PROD-003",
+      "PROD-007",
+      "PROD-004"
+    ],
+    "archivos": [
+      "src/modules/productos/index.server.ts",
+      "src/modules/productos/logica/producto.ts",
+      "src/modules/productos/datos/productos.ts",
+      "src/modules/productos/productos.test.ts",
+      "tests/api/productos.test.ts"
+    ],
+    "hacer": "Rutas de productos de api.md con contrato zod exportado por el módulo, URL firmada de subida y comprobación de los primeros bytes. Borrado suave.",
+    "criterios": [
+      "CUANDO se guarda un producto con 1 a 8 fotos válidas EL SISTEMA DEBE crearlo en la cuenta del token",
+      "CUANDO un archivo no es JPG, PNG o WebP o pesa más de 10 MB EL SISTEMA DEBE rechazarlo con un mensaje claro y borrarlo",
+      "CUANDO se borra un producto con anuncios en marcha EL SISTEMA DEBE responder 409"
+    ],
+    "verificar": [
+      "npx vitest run tests/api/productos.test.ts src/modules/productos/productos.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T10: API de productos y subida de fotos\" && git tag mp-T10",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T13",
+    "titulo": "Precios y cotización del anuncio",
+    "ola": 5,
+    "depende": [
+      "T03",
+      "T12"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-api",
+    "modulo": "aprobaciones",
+    "specs": [
+      "APR-001",
+      "GUI-009"
+    ],
+    "archivos": [
+      "src/modules/aprobaciones/logica/precios.ts",
+      "src/modules/aprobaciones/logica/cotizar.ts",
+      "src/modules/aprobaciones/aprobaciones.test.ts",
+      "src/modules/aprobaciones/index.ts"
+    ],
+    "hacer": "Tabla de precios en micro-USD con fuente y fecha (evidencia/). Cotiza imágenes, clips (SkyReels en escenas habladas, Omni en las demás), voz, efectos, música y guion usado. Segundos estimados por letras/14, clip entre 3 y 15.",
+    "criterios": [
+      "CUANDO se cotiza un guion EL SISTEMA DEBE devolver el desglose y un total igual a la suma",
+      "CUANDO una escena no tiene precio conocido para su modelo EL SISTEMA DEBE fallar y no cotizar en cero"
+    ],
+    "verificar": [
+      "npx vitest run src/modules/aprobaciones/aprobaciones.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T13: Precios y cotización del anuncio\" && git tag mp-T13",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T23",
+    "titulo": "Composición del video y subtítulos",
+    "ola": 5,
+    "depende": [
+      "T06"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-media",
+    "modulo": "montaje",
+    "specs": [
+      "MON-001",
+      "MON-002"
+    ],
+    "archivos": [
+      "montaje/Anuncio.tsx",
+      "montaje/raiz.tsx",
+      "montaje/subtitulos.ts",
+      "montaje/render.mjs",
+      "tests/montaje/montaje.test.ts"
+    ],
+    "hacer": "Consulta la documentación de Remotion 4. 1080x1920, H.264+AAC, clips escalados desde 720p, voz, música baja bajo la voz, efectos y subtítulos desde los tiempos por carácter; menos de 50 MB. Prueba con archivos de muestra generados en la prueba. Los tiempos llegan como {letras, inicios_s, fines_s}. Usa el ffprobe que trae Remotion (npx remotion ffprobe).",
+    "criterios": [
+      "CUANDO se monta con piezas de muestra EL SISTEMA DEBE producir un MP4 1080x1920 H.264 con audio",
+      "CUANDO se mide su duración con ffprobe EL SISTEMA DEBE coincidir con la suma de las escenas con 1 segundo de margen",
+      "CUANDO falta una pieza o está dañada EL SISTEMA DEBE fallar diciendo cuál es"
+    ],
+    "verificar": [
+      "npx vitest run tests/montaje/montaje.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T23: Composición del video y subtítulos\" && git tag mp-T23",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T11",
+    "titulo": "Pantallas de productos",
+    "ola": 6,
+    "depende": [
+      "T09",
+      "T10"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-frontend",
+    "modulo": "productos",
+    "specs": [
+      "PROD-001",
+      "PROD-002",
+      "PROD-006"
+    ],
+    "archivos": [
+      "src/modules/productos/index.ts",
+      "src/modules/productos/ui/Productos.tsx",
+      "src/modules/productos/ui/ProductoForm.tsx",
+      "tests/e2e/producto.spec.ts"
+    ],
+    "hacer": "Lista y formulario con los estados y textos de EXPERIENCE.md, pensados primero para celular. Lectura con RLS; escritura por la API.",
+    "criterios": [
+      "CUANDO la persona guarda un producto y recarga EL SISTEMA DEBE mostrarlo en su lista",
+      "CUANDO falta el nombre o la foto EL SISTEMA DEBE no enviar y decir qué falta"
+    ],
+    "verificar": [
+      "npx playwright test tests/e2e/producto.spec.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T11: Pantallas de productos\" && git tag mp-T11",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T14",
+    "titulo": "API de anuncios y guion",
+    "ola": 6,
+    "depende": [
+      "T10",
+      "T12",
+      "T13"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-api",
+    "modulo": "guiones",
+    "specs": [
+      "GUI-001",
+      "GUI-002",
+      "GUI-006",
+      "GUI-009",
+      "GUI-010"
+    ],
+    "archivos": [
+      "src/modules/guiones/index.server.ts",
+      "src/modules/guiones/logica/guion.ts",
+      "src/modules/guiones/datos/anuncios.ts",
+      "tests/api/guion.test.ts",
+      "tests/api/anuncios.test.ts"
+    ],
+    "hacer": "Crear anuncio, cotizar guion, escribirlo (aprobar_guion, reservar, src/ia, cerrar, guardar) y editar escenas. Solo UGC tiene guía; los otros estilos salen «Pronto» y responden 400.",
+    "criterios": [
+      "CUANDO se escribe un guion EL SISTEMA DEBE registrar el sí con su máximo antes de llamar al modelo",
+      "CUANDO el estilo no existe o no tiene guía EL SISTEMA DEBE responder 400 sin crear nada",
+      "CUANDO se edita una escena después del primer sí de generación EL SISTEMA DEBE responder 409"
+    ],
+    "verificar": [
+      "npx vitest run tests/api/guion.test.ts tests/api/anuncios.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T14: API de anuncios y guion\" && git tag mp-T14",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T18",
+    "titulo": "Libro de gasto: pagar una sola vez",
+    "ola": 6,
+    "depende": [
+      "T05",
+      "T03"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-trabajos",
+    "modulo": "aprobaciones",
+    "specs": [
+      "GEN-002",
+      "GEN-003",
+      "GEN-004",
+      "APR-007"
+    ],
+    "archivos": [
+      "src/modules/aprobaciones/logica/pagar.ts",
+      "src/modules/aprobaciones/datos/gasto.ts",
+      "tests/flujo/idempotencia.test.ts",
+      "tests/flujo/tope.test.ts"
+    ],
+    "hacer": "Una función pagar(clave_paso, monto, llamada): reserva, marca enviado, llama, cierra. Si encuentra enviado sin respuesta queda dudoso y no reenvía. Devuelve el resultado guardado si ya está confirmado. Expórtala solo desde el index.server del módulo en T21.",
+    "criterios": [
+      "CUANDO se repite un paso confirmado EL SISTEMA DEBE devolver lo guardado sin llamar",
+      "CUANDO no se sabe si la llamada llegó EL SISTEMA DEBE marcarla dudoso y no reenviarla",
+      "CUANDO el siguiente cobro pasaría el margen del 10 % EL SISTEMA DEBE no hacerlo y pedir un nuevo sí"
+    ],
+    "verificar": [
+      "npx vitest run tests/flujo/idempotencia.test.ts tests/flujo/tope.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T18: Libro de gasto: pagar una sola vez\" && git tag mp-T18",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T15",
+    "titulo": "Workflow del anuncio: esperar tu respuesta",
+    "ola": 7,
+    "depende": [
+      "T14"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-trabajos",
+    "modulo": "aprobaciones",
+    "specs": [
+      "APR-002",
+      "APR-004",
+      "APR-005",
+      "APR-006",
+      "APR-008"
+    ],
+    "archivos": [
+      "workflows/anuncio.ts",
+      "src/modules/aprobaciones/index.server.ts",
+      "src/modules/aprobaciones/datos/aprobaciones.ts",
+      "tests/flujo/decision.test.ts",
+      "tests/api/aprobaciones.test.ts"
+    ],
+    "hacer": "Run por anuncio con token de hook anuncio:<id>: cotiza, crea la pendiente, espera hook contra sleep de 8 días. POST /api/aprobaciones/:id usa decidir_aprobacion y resumeHook. Sin generación todavía. Pruebas con @workflow/vitest.",
+    "criterios": [
+      "CUANDO dice no EL SISTEMA DEBE dejar el anuncio rechazado sin llamadas pagas",
+      "CUANDO pasan 8 días EL SISTEMA DEBE marcarlo vencido",
+      "CUANDO el costo mostrado ya no es el vigente o supera un tope EL SISTEMA DEBE rechazar el sí y explicar por qué"
+    ],
+    "verificar": [
+      "npx vitest run tests/flujo/decision.test.ts tests/api/aprobaciones.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T15: Workflow del anuncio: esperar tu respuesta\" && git tag mp-T15",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T16",
+    "titulo": "Pantallas de estilo y guion",
+    "ola": 7,
+    "depende": [
+      "T11",
+      "T14"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-frontend",
+    "modulo": "guiones",
+    "specs": [
+      "GUI-001",
+      "GUI-002",
+      "GUI-006"
+    ],
+    "archivos": [
+      "src/modules/guiones/index.ts",
+      "src/modules/guiones/ui/Estilo.tsx",
+      "src/modules/guiones/ui/Guion.tsx",
+      "tests/e2e/guion.spec.ts"
+    ],
+    "hacer": "Pantallas 4 y 5 de EXPERIENCE.md: estilos, selector de IA con «Sugerida», botón con el máximo en USD, edición por escena con límite de letras.",
+    "criterios": [
+      "CUANDO la persona pide el guion EL SISTEMA DEBE mostrar de 8 a 10 escenas editables",
+      "CUANDO una escena pasa de 150 letras EL SISTEMA DEBE avisar cuántas sobran y no guardar"
+    ],
+    "verificar": [
+      "npx playwright test tests/e2e/guion.spec.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T16: Pantallas de estilo y guion\" && git tag mp-T16",
+    "estado": "pendiente",
+    "fase_producto": "nucleo",
+    "hito": "visible"
+  },
+  {
+    "id": "T19",
+    "titulo": "APIMart: imagen, video y música",
+    "ola": 7,
+    "depende": [
+      "T03",
+      "T12"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-ia-media",
+    "modulo": "generacion",
+    "specs": [
+      "GEN-008",
+      "GEN-009",
+      "GEN-010",
+      "GEN-007"
+    ],
+    "archivos": [
+      "src/modules/generacion/datos/apimart.ts",
+      "src/modules/generacion/datos/apimart.test.ts",
+      "src/modules/generacion/datos/grabaciones/apimart.json"
+    ],
+    "hacer": "Primero el contraste: con la prueba pagada que Alexander apruebe, graba una respuesta real de imagen, Omni, SkyReels (labios en español) y Suno. Cliente con crear y consultar, fotos como referencia, tiempo límite y errores distinguidos (429, contenido, falla). Sin grabaciones reales, detente.",
+    "criterios": [
+      "CUANDO MODO_PRUEBA es 1 EL SISTEMA DEBE responder con las grabaciones sin salir a la red",
+      "CUANDO APIMart responde 429 EL SISTEMA DEBE señalar espera y no falla",
+      "CUANDO pide imagen o clip EL SISTEMA DEBE incluir las fotos del producto como referencia",
+      "CUANDO la prueba pagada aprobada usa una voz en español EL SISTEMA DEBE entregar un clip con labios sincronizados, revisado por Alexander"
+    ],
+    "verificar": [
+      "npx vitest run src/modules/generacion/datos/apimart.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T19: APIMart: imagen, video y música\" && git tag mp-T19",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T20",
+    "titulo": "ElevenLabs: voz y efectos",
+    "ola": 7,
+    "depende": [
+      "T03",
+      "T12"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-ia-media",
+    "modulo": "generacion",
+    "specs": [
+      "GEN-008"
+    ],
+    "archivos": [
+      "src/modules/generacion/datos/elevenlabs.ts",
+      "src/modules/generacion/datos/elevenlabs.test.ts",
+      "src/modules/generacion/datos/grabaciones/elevenlabs.json"
+    ],
+    "hacer": "Contraste con prueba aprobada y voces de ELEVENLABS_VOCES. TTS con marcas de tiempo (para subtítulos), efectos con eleven_text_to_sound_v3, costo de la cabecera. Sin grabaciones reales, detente.",
+    "criterios": [
+      "CUANDO MODO_PRUEBA es 1 EL SISTEMA DEBE responder con las grabaciones sin salir a la red",
+      "CUANDO genera voz EL SISTEMA DEBE devolver audio, duración y tiempos por carácter",
+      "CUANDO ElevenLabs responde 401 o 5xx EL SISTEMA DEBE devolver un error distinguible sin exponer la clave"
+    ],
+    "verificar": [
+      "npx vitest run src/modules/generacion/datos/elevenlabs.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T20: ElevenLabs: voz y efectos\" && git tag mp-T20",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T17",
+    "titulo": "Pantalla del costo y el sí",
+    "ola": 8,
+    "depende": [
+      "T15",
+      "T16"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-frontend",
+    "modulo": "aprobaciones",
+    "specs": [
+      "APR-001",
+      "APR-003",
+      "APR-004"
+    ],
+    "archivos": [
+      "src/modules/aprobaciones/ui/Costo.tsx",
+      "src/modules/aprobaciones/index.ts",
+      "tests/e2e/costo.spec.ts"
+    ],
+    "hacer": "Recibo de EXPERIENCE.md › Costo y sí, con avisos de nuevo sí, precio cambiado y tope.",
+    "criterios": [
+      "CUANDO hay un guion listo EL SISTEMA DEBE mostrar el desglose en USD y los botones de sí y no",
+      "CUANDO toca sí dos veces EL SISTEMA DEBE registrar una sola decisión"
+    ],
+    "verificar": [
+      "npx vitest run src/modules/aprobaciones/aprobaciones.test.ts",
+      "npx playwright test tests/e2e/costo.spec.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T17: Pantalla del costo y el sí\" && git tag mp-T17",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T21",
+    "titulo": "Generar las escenas en paralelo",
+    "ola": 8,
+    "depende": [
+      "T18",
+      "T19",
+      "T20",
+      "T15"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-ia-media",
+    "modulo": "generacion",
+    "specs": [
+      "GEN-001",
+      "GEN-006",
+      "GEN-009",
+      "GEN-011",
+      "GEN-012"
+    ],
+    "archivos": [
+      "src/modules/generacion/logica/escena.ts",
+      "src/modules/generacion/index.server.ts",
+      "src/modules/aprobaciones/index.server.ts",
+      "tests/flujo/generacion.test.ts",
+      "tests/flujo/duracion.test.ts"
+    ],
+    "hacer": "Por escena: voz, imagen, clip de los segundos del audio; personaje una sola vez y reutilizado; música y efectos. Todo pago pasa por pagar(). Máximo 4 imágenes, 4 clips, 3 voces a la vez. Copia a Storage antes de usar.",
+    "criterios": [
+      "CUANDO se aprueba el costo en modo prueba EL SISTEMA DEBE dejar en Storage imagen, clip y voz de cada escena más música y efectos",
+      "CUANDO el audio dura N segundos EL SISTEMA DEBE pedir un clip de N redondeado hacia arriba entre 3 y 15",
+      "CUANDO hay escenas independientes EL SISTEMA DEBE generarlas a la vez sin pasar los máximos",
+      "CUANDO una pieza no se puede copiar a Storage EL SISTEMA DEBE marcar la escena en error y no usar la URL del proveedor"
+    ],
+    "verificar": [
+      "npx vitest run tests/flujo/decision.test.ts tests/api/aprobaciones.test.ts",
+      "npx vitest run tests/flujo/generacion.test.ts tests/flujo/duracion.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T21: Generar las escenas en paralelo\" && git tag mp-T21",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T24",
+    "titulo": "Montar en Vercel Sandbox",
+    "ola": 8,
+    "depende": [
+      "T23"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-trabajos",
+    "modulo": "montaje",
+    "specs": [
+      "MON-003",
+      "MON-004",
+      "MON-005"
+    ],
+    "archivos": [
+      "src/modules/montaje/logica/sandbox.ts",
+      "src/modules/montaje/datos/videos.ts",
+      "src/modules/montaje/index.server.ts",
+      "tests/montaje/entorno.test.ts",
+      "tests/flujo/montaje-fallo.test.ts"
+    ],
+    "hacer": "Consulta la documentación de Sandbox 5. Sandbox persistent:false, comando desprendido y consulta; recibe solo URL firmadas y sube el MP4 por una de subida. publicar_version. Prueba real de un render en la cuenta de Vercel; anota tiempo y costo. Si conviene @remotion/vercel, justifícalo.",
+    "criterios": [
+      "CUANDO se lanza el montaje EL SISTEMA DEBE no entregar ninguna clave a la máquina",
+      "CUANDO el montaje falla EL SISTEMA DEBE reintentar sin generar piezas ni cobrar y al final dejar error",
+      "CUANDO el MP4 está listo EL SISTEMA DEBE crear la versión 1 y marcar el anuncio listo"
+    ],
+    "verificar": [
+      "npx vitest run tests/montaje/entorno.test.ts tests/flujo/montaje-fallo.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T24: Montar en Vercel Sandbox\" && git tag mp-T24",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T22",
+    "titulo": "Fallas, modelo alterno y cobro dudoso",
+    "ola": 9,
+    "depende": [
+      "T21"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-trabajos",
+    "modulo": "generacion",
+    "specs": [
+      "GEN-004",
+      "GEN-005",
+      "GEN-013"
+    ],
+    "archivos": [
+      "src/modules/generacion/logica/fallas.ts",
+      "src/modules/generacion/logica/escena.ts",
+      "tests/flujo/fallas.test.ts"
+    ],
+    "hacer": "429 espera; esperas máximas de api.md; dos fallas del mismo paso devuelven propuesta de modelo alterno con precio; dudoso devuelve pedido de nuevo sí. La escena informa; el workflow decide (T25).",
+    "criterios": [
+      "CUANDO un paso falla 2 veces EL SISTEMA DEBE proponer el alterno con su precio sin usarlo todavía",
+      "CUANDO llega un 429 EL SISTEMA DEBE esperar sin contarlo como falla",
+      "CUANDO una tarea supera su espera máxima EL SISTEMA DEBE contarla como falla"
+    ],
+    "verificar": [
+      "npx vitest run tests/flujo/generacion.test.ts tests/flujo/duracion.test.ts",
+      "npx vitest run tests/flujo/fallas.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T22: Fallas, modelo alterno y cobro dudoso\" && git tag mp-T22",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T25",
+    "titulo": "Workflow completo: del sí al video",
+    "ola": 10,
+    "depende": [
+      "T15",
+      "T22",
+      "T24"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-trabajos",
+    "specs": [
+      "GEN-001",
+      "GEN-003",
+      "MON-005",
+      "ANU-006"
+    ],
+    "archivos": [
+      "workflows/anuncio.ts",
+      "tests/flujo/completo.test.ts",
+      "tests/flujo/fila.test.ts"
+    ],
+    "hacer": "Une decisión, fila de 10, generación, nuevo sí (alterno, sobrecosto, dudoso, reanudar), montaje, progreso para Realtime y liberar el lugar. Cada paso idempotente; los pagos no se reintentan solos.",
+    "criterios": [
+      "CUANDO se aprueba en modo prueba EL SISTEMA DEBE terminar en listo con su MP4",
+      "CUANDO el proceso se corta y se retoma EL SISTEMA DEBE no repetir pasos ni cobros",
+      "CUANDO hay 10 en marcha EL SISTEMA DEBE dejar el siguiente en_fila y arrancarlo al liberarse un lugar"
+    ],
+    "verificar": [
+      "npx vitest run tests/flujo/decision.test.ts tests/api/aprobaciones.test.ts",
+      "npx vitest run tests/flujo/completo.test.ts tests/flujo/fila.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T25: Workflow completo: del sí al video\" && git tag mp-T25",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T26",
+    "titulo": "API de Mis anuncios, papelera y continuar",
+    "ola": 11,
+    "depende": [
+      "T25"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-api",
+    "modulo": "anuncios",
+    "specs": [
+      "ANU-003",
+      "ANU-004",
+      "ANU-008",
+      "MON-003",
+      "GUI-011"
+    ],
+    "archivos": [
+      "src/modules/anuncios/index.server.ts",
+      "src/modules/anuncios/logica/anuncios.ts",
+      "workflows/reanudar.ts",
+      "tests/api/aislamiento.test.ts",
+      "tests/flujo/reanudar.test.ts"
+    ],
+    "hacer": "Rutas de api.md: continuar, papelera, restaurar, descarga (5 min) y archivos. Continuar monta sin cobrar o cotiza lo que falta. continuar también devuelve un guion fallido a borrador. Deja GET /api/cron/limpieza vacía.",
+    "criterios": [
+      "CUANDO B pide un anuncio, versión o archivo de A EL SISTEMA DEBE responder 404",
+      "CUANDO se continúa un anuncio en error EL SISTEMA DEBE reutilizar las piezas y cobrar solo lo que falte con un sí",
+      "CUANDO manda un anuncio en marcha a la papelera EL SISTEMA DEBE responder 409",
+      "CUANDO se toca «Intentar de nuevo» en un guion fallido EL SISTEMA DEBE devolver el anuncio a borrador"
+    ],
+    "verificar": [
+      "npx vitest run tests/api/aislamiento.test.ts tests/flujo/reanudar.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T26: API de Mis anuncios, papelera y continuar\" && git tag mp-T26",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T27",
+    "titulo": "Pantallas de avance, lista y descarga",
+    "ola": 12,
+    "depende": [
+      "T26",
+      "T17"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-frontend",
+    "modulo": "anuncios",
+    "specs": [
+      "ANU-001",
+      "ANU-002",
+      "ANU-007"
+    ],
+    "archivos": [
+      "src/modules/anuncios/index.ts",
+      "src/modules/anuncios/ui/MisAnuncios.tsx",
+      "src/modules/anuncios/ui/Avance.tsx",
+      "src/modules/anuncios/ui/Detalle.tsx",
+      "tests/e2e/avance.spec.ts"
+    ],
+    "hacer": "Pantallas 7 a 9 de EXPERIENCE.md, con los mensajes por causa y «Continuar». Realtime sobre anuncio y escena, con lectura del estado al reconectar.",
+    "criterios": [
+      "CUANDO el anuncio avanza EL SISTEMA DEBE actualizar la pantalla sin recargar",
+      "CUANDO está listo EL SISTEMA DEBE permitir descargar el MP4",
+      "CUANDO termina en error EL SISTEMA DEBE decir qué pasó, cuánto se gastó y ofrecer Continuar"
+    ],
+    "verificar": [
+      "npx playwright test tests/e2e/avance.spec.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T27: Pantallas de avance, lista y descarga\" && git tag mp-T27",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  },
+  {
+    "id": "T28",
+    "titulo": "Limpieza diaria y cabeceras de seguridad",
+    "ola": 12,
+    "depende": [
+      "T26"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-deploy",
+    "modulo": "anuncios",
+    "specs": [
+      "ANU-005"
+    ],
+    "archivos": [
+      "src/modules/anuncios/index.server.ts",
+      "src/modules/anuncios/logica/limpieza.ts",
+      "src/modules/anuncios/datos/limpieza.ts",
+      "vercel.json",
+      "tests/api/limpieza.test.ts"
+    ],
+    "hacer": "GET /api/cron/limpieza con CRON_SECRET: 30 días, fotos huérfanas, aprobaciones vencidas y fila atascada. vercel.json: cron diario y cabeceras de seguridad.md.",
+    "criterios": [
+      "CUANDO un archivo o anuncio en papelera cumple 30 días EL SISTEMA DEBE borrarlo",
+      "CUANDO llaman a la limpieza sin el secreto EL SISTEMA DEBE responder 401 sin borrar nada"
+    ],
+    "verificar": [
+      "npx vitest run tests/api/limpieza.test.ts",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T28: Limpieza diaria y cabeceras de seguridad\" && git tag mp-T28",
+    "estado": "pendiente",
+    "fase_producto": "ampliacion"
+  },
+  {
+    "id": "T29",
+    "titulo": "Recorrido completo y vista previa",
+    "ola": 13,
+    "depende": [
+      "T27"
+    ],
+    "agente": "masterplan:constructor",
+    "kit": "masterplan:kit-pruebas",
+    "specs": [
+      "ANU-002",
+      "ANU-007",
+      "MON-001"
+    ],
+    "archivos": [
+      "tests/e2e/flujo.spec.ts",
+      "CLAUDE.md",
+      "docs/trabajos.md"
+    ],
+    "hacer": "E2E de los 7 pasos en MODO_PRUEBA en escritorio y celular (Chromium, Firefox, WebKit). Despliega vista previa en Kreoon (con permiso) y repite. Completa solo la sección «Comandos» del CLAUDE.md de Alexander. Documenta la tarea programada.",
+    "criterios": [
+      "CUANDO una persona invitada recorre los 7 pasos en modo prueba EL SISTEMA DEBE entregar el MP4 sin ningún gasto",
+      "CUANDO se usa en un celular EL SISTEMA DEBE completar el recorrido sin desplazamiento horizontal",
+      "CUANDO entra una cuenta no invitada EL SISTEMA DEBE mostrar que no está invitada y no dejar crear nada"
+    ],
+    "verificar": [
+      "npm run test:e2e",
+      "npm test",
+      "npm run build",
+      "npm run lint",
+      "npm run typecheck"
+    ],
+    "checkpoint": "git add -A && git commit -m \"T29: Recorrido completo y vista previa\" && git tag mp-T29",
+    "estado": "pendiente",
+    "fase_producto": "nucleo"
+  }
+]

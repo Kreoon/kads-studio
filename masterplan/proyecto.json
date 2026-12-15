@@ -1,0 +1,380 @@
+{
+  "nombre": "Kads Studio",
+  "modo": "greenfield",
+  "fase": 6,
+  "voz": "negocio",
+  "contrato": "avisar",
+  "rigor": "medio",
+  "paralelo_max": 5,
+  "objetivo": "Una persona entra, crea su producto y descarga un anuncio de video MP4 1080x1920 hecho con IA, pagando solo lo que aprueba.",
+  "creado": "2026-12-14",
+  "tiempos": {
+    "1": {
+      "inicio": "2026-12-15T01:27:24.981Z",
+      "fin": "2026-12-15T01:30:25.124Z"
+    },
+    "2": {
+      "inicio": "2026-12-15T01:30:25.126Z",
+      "fin": "2026-12-15T01:32:47.104Z"
+    },
+    "3": {
+      "inicio": "2026-12-15T01:32:47.105Z",
+      "fin": "2026-12-15T01:59:35.463Z"
+    },
+    "4": {
+      "inicio": "2026-12-15T01:59:35.465Z",
+      "fin": "2026-12-15T02:06:17.014Z"
+    },
+    "5": {
+      "inicio": "2026-12-15T02:06:17.016Z",
+      "fin": "2026-12-15T02:09:00.191Z"
+    },
+    "6": {
+      "inicio": "2026-12-15T02:09:00.193Z"
+    }
+  },
+  "actualizado": "2026-12-15T02:09:00.680Z",
+  "tipo": "app-ia",
+  "audiencia": "Uso personal de Alexander en el MVP; despues emprendedores de e-commerce y dropshipping en LATAM que no programan",
+  "escala": "1 persona en el MVP; 3 personas nuevas en la prueba de usabilidad",
+  "etapa": "validacion",
+  "restricciones": [
+    "Stack fijo: React + Vite, Express en Vercel Functions, Vercel Workflows, FFmpeg + Remotion en Vercel Sandbox, AI Gateway, APIMart, ElevenLabs, Supabase, TypeScript",
+    "Cuentas de Alexander (Kreoon) en Vercel y Supabase, region Estados Unidos",
+    "Se parte de cero, sin reutilizar App-nube",
+    "Nada pago sin aprobacion registrada; claves solo en variables de entorno"
+  ],
+  "metricaExito": "9 de cada 10 de los primeros 20 anuncios terminan sin error, y 3 personas nuevas llegan al MP4 sin ayuda",
+  "alcance": {
+    "version": "recomendada",
+    "flujoPrincipal": [
+      "Entra con Google o con enlace al correo",
+      "Crea su producto con fotos, precio, oferta y pais",
+      "Elige el estilo (UGC, Realista con narrador o Esqueleto)",
+      "Elige la IA, revisa y edita el guion por escenas",
+      "Ve el costo en USD y dice si",
+      "Ve el avance en vivo mientras se genera y se monta",
+      "Descarga el MP4 1080x1920 desde Mis anuncios"
+    ],
+    "noGoals": [
+      "Anuncios de imagen e investigacion: vuelven en la fase 2 del documento, cuando el video funcione",
+      "Landings, embudo de WhatsApp y Shopify: fase 3 del documento",
+      "Meta Ads S.E.P, flujos, Oficina y Fabrica: fase 4 del documento",
+      "Los otros 10 estilos: uno a la vez, cuando lleguen sus guias",
+      "4 versiones por anuncio: se entrega 1; las 4 con ganchos distintos cuando la primera sea estable",
+      "Cobro a terceros, BYOK y roles: cuando deje de ser de uso personal",
+      "Avisos de afirmaciones de salud y dominio propio: cuando se abra a clientes"
+    ]
+  },
+  "modulos": [
+    {
+      "nombre": "cuentas",
+      "objetivo": "Entrar con Google o con enlace magico al correo",
+      "depende": []
+    },
+    {
+      "nombre": "productos",
+      "objetivo": "Ficha del producto con fotos, precio, oferta y pais",
+      "depende": [
+        "cuentas"
+      ]
+    },
+    {
+      "nombre": "guiones",
+      "objetivo": "La IA elegida escribe el guion por escenas y la persona lo edita",
+      "depende": [
+        "productos"
+      ]
+    },
+    {
+      "nombre": "aprobaciones",
+      "objetivo": "Calcular el costo, pedir el si y vigilar el tope del 10 %",
+      "depende": [
+        "guiones"
+      ]
+    },
+    {
+      "nombre": "generacion",
+      "objetivo": "Imagenes, clips, voz, musica y efectos sin repetir cobros",
+      "depende": [
+        "aprobaciones"
+      ]
+    },
+    {
+      "nombre": "montaje",
+      "objetivo": "Unir todo en el MP4 1080x1920 con subtitulos",
+      "depende": [
+        "generacion"
+      ]
+    },
+    {
+      "nombre": "anuncios",
+      "objetivo": "Mis anuncios: avance en vivo, versiones, descarga y papelera",
+      "depende": [
+        "montaje"
+      ]
+    }
+  ],
+  "relevo": {
+    "decisiones": 24
+  },
+  "necesidades": {
+    "rasgos": [
+      "spa",
+      "postgres",
+      "auth-email",
+      "subidas-directas",
+      "archivos-grandes",
+      "proceso-largo",
+      "workflows-durables",
+      "generacion-imagenes",
+      "generacion-video",
+      "voz-sintetica",
+      "api-generativa",
+      "ia-llm",
+      "gateway-modelos",
+      "pubsub",
+      "errores"
+    ],
+    "presupuesto": "bajo",
+    "comercial": false,
+    "region": "latam",
+    "preferir": [
+      "supabase",
+      "vercel",
+      "elevenlabs"
+    ],
+    "evitar": []
+  },
+  "entorno": {
+    "base": "hospedada",
+    "paralelo_base": false
+  },
+  "perfil": "react-vite-supabase-vercel",
+  "proveedores": {
+    "hosting-web": "vercel",
+    "base-de-datos": "supabase",
+    "auth": "supabase-auth",
+    "almacenamiento": "supabase-storage",
+    "tiempo-real": "supabase-realtime",
+    "trabajos": "vercel-workflows",
+    "montaje": "vercel-sandbox",
+    "ia-modelos": "vercel-ai-gateway",
+    "ia-media": "apimart",
+    "voz": "elevenlabs"
+  },
+  "capacidades": [
+    "auth",
+    "datos",
+    "api",
+    "frontend",
+    "deploy",
+    "observabilidad",
+    "archivos",
+    "trabajos",
+    "tiempo-real",
+    "ia-texto",
+    "ia-media",
+    "modulos",
+    "pruebas",
+    "ci"
+  ],
+  "calidad": {
+    "mandan": [
+      "costo",
+      "seguridad",
+      "recuperacion"
+    ],
+    "sacrificado": "rendimiento"
+  },
+  "aprobaciones": {
+    "diseno": "2026-12-14"
+  },
+  "versiones": {
+    "react": {
+      "version": "19.3.1",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "react-dom": {
+      "version": "19.3.1",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "vite": {
+      "version": "8.4.3",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "@vitejs/plugin-react": {
+      "version": "6.3.1",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "typescript": {
+      "version": "6.0.3",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "tailwindcss": {
+      "version": "4.3.5",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "@tailwindcss/vite": {
+      "version": "4.3.5",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "shadcn": {
+      "version": "4.24.1",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "@tanstack/react-query": {
+      "version": "5.108.7",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "react-router": {
+      "version": "8.5.4",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "zod": {
+      "version": "4.6.7",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "react-hook-form": {
+      "version": "7.93.0",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "@hookform/resolvers": {
+      "version": "7.0.19",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "@supabase/supabase-js": {
+      "version": "2.120.0",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "supabase": {
+      "version": "3.6.0",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "express": {
+      "version": "5.3.0",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "@types/express": {
+      "version": "5.0.6",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "vitest": {
+      "version": "5.1.2",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "@testing-library/react": {
+      "version": "16.3.3",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "@testing-library/dom": {
+      "version": "10.4.2",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "jsdom": {
+      "version": "31.3.0",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "@playwright/test": {
+      "version": "1.66.0",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "eslint": {
+      "version": "10.17.0",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "@eslint/js": {
+      "version": "10.0.1",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "typescript-eslint": {
+      "version": "8.76.0",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "eslint-plugin-react-hooks": {
+      "version": "7.1.1",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "prettier": {
+      "version": "3.10.3",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "remotion": {
+      "version": "4.0.550",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "@remotion/renderer": {
+      "version": "4.0.550",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "@remotion/bundler": {
+      "version": "4.0.550",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "@remotion/captions": {
+      "version": "4.0.550",
+      "fuente": "npm view (masterplan/evidencia/versiones.md)",
+      "verificado": "2026-12-14"
+    },
+    "workflow": {
+      "version": "5.11.0",
+      "fuente": "npm (masterplan/evidencia/verificacion-vercel.md)",
+      "verificado": "2026-12-14"
+    },
+    "@workflow/vitest": {
+      "version": "5.0.24",
+      "fuente": "npm (masterplan/evidencia/verificacion-vercel.md)",
+      "verificado": "2026-12-14"
+    },
+    "nitro": {
+      "version": "3.0.261211-rc",
+      "fuente": "npm (masterplan/evidencia/verificacion-vercel.md)",
+      "verificado": "2026-12-14"
+    },
+    "@vercel/sandbox": {
+      "version": "5.3.1",
+      "fuente": "npm (masterplan/evidencia/verificacion-vercel.md)",
+      "verificado": "2026-12-14"
+    },
+    "ai": {
+      "version": "7.1.5",
+      "fuente": "npm (masterplan/evidencia/verificacion-vercel.md)",
+      "verificado": "2026-12-14"
+    },
+    "@elevenlabs/elevenlabs-js": {
+      "version": "2.83.0",
+      "fuente": "npm (masterplan/evidencia/verificacion-elevenlabs.md)",
+      "verificado": "2026-12-14"
+    }
+  }
+}

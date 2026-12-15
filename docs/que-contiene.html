@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kads Studio · Qué contiene la herramienta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16161A; --ink2:#1E1E23; --ink3:#2A2A30; --line:#34343B;
+    --ivory:#F3EEE3; --mute:#A39E93; --gold:#C9A66B; --gold2:#E2C690;
+    --ok:#8FBF7A; --warn:#E0B062; --bad:#D9786A;
+    --r:4px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ink);color:var(--ivory);font:15px/1.55 Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Bricolage Grotesque",Inter,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-.02em;margin:0}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .muted{color:var(--mute)}
+  section{padding:72px 0;border-top:1px solid var(--line)}
+
+  /* cabecera */
+  header.top{position:sticky;top:0;z-index:5;background:rgba(22,22,26,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+  .logo{width:28px;height:28px;flex:none}
+  .brand{font-family:"Bricolage Grotesque";font-weight:700;font-size:16px}
+  header nav{margin-left:auto;display:flex;gap:22px;font-size:13px}
+  header nav a{text-decoration:none;color:var(--mute)}
+  header nav a:hover{color:var(--ivory)}
+
+  /* portada */
+  .hero{padding:84px 0 64px;border-top:0}
+  .hero h1{font-size:clamp(40px,6vw,72px);line-height:1;font-weight:800;max-width:900px;margin:16px 0 20px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.lead{font-size:18px;max-width:660px;color:#D6D0C4;margin:0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
+  .stat{background:var(--ink);padding:20px 22px}
+  .stat b{display:block;font-family:"Bricolage Grotesque";font-size:34px;font-weight:700;color:var(--gold2);line-height:1.1}
+  .stat span{font-size:13px;color:var(--mute)}
+
+  /* maqueta de la app */
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;margin-top:8px}
+  .sec-head p{max-width:440px;margin:0;color:var(--mute)}
+  .browser{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--ink2);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .bar{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;background:#121215;border-bottom:1px solid var(--line)}
+  .dot{width:10px;height:10px;border-radius:50%;background:#3A3A41}
+  .demo{margin-left:auto;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);border:1px solid var(--gold);padding:3px 8px;border-radius:3px}
+  .url{margin-left:14px;font-size:12px;color:var(--mute);background:var(--ink2);padding:4px 12px;border-radius:3px;border:1px solid var(--line)}
+  .app{display:grid;grid-template-columns:232px 1fr;min-height:560px}
+  .side{border-right:1px solid var(--line);padding:16px 12px;background:#18181C}
+  .side .crear{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--gold);color:var(--ink);border:0;border-radius:var(--r);font:600 13px Inter;padding:10px;margin-bottom:16px;cursor:pointer}
+  .grp{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#77736B;margin:14px 10px 6px}
+  .item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:#CFC9BD;font:500 13.5px Inter;padding:8px 10px;border-radius:var(--r);cursor:pointer}
+  .item svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7}
+  .item:hover{background:var(--ink3)}
+  .item[aria-selected=true]{background:var(--ink3);color:var(--ivory);box-shadow:inset 2px 0 0 var(--gold)}
+  .main{padding:28px 32px;min-width:0}
+  .crumb{font-size:12px;color:var(--mute);margin-bottom:6px}
+  .main h3{font-size:28px;font-weight:700;margin-bottom:6px}
+  .main .desc{color:#CFC9BD;max-width:640px;margin:0 0 22px}
+  .two{display:grid;grid-template-columns:1fr 280px;gap:22px}
+  .panel{background:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  .panel h4{margin:0 0 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .panel ul{margin:0;padding-left:18px;color:#D6D0C4;font-size:13.5px}
+  .panel li{margin:4px 0}
+  .fade{animation:fade .35s ease}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none}}
+  .item:focus-visible,.crear:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* mini vistas */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .tile{aspect-ratio:9/12;border-radius:var(--r);border:1px solid var(--line);display:flex;align-items:flex-end;padding:10px;font-size:12px;font-weight:600;position:relative;overflow:hidden}
+  .tile small{display:block;font-weight:400;color:var(--mute);font-size:10.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:99px;color:#D6D0C4;background:var(--ink2)}
+  .chip.g{border-color:var(--gold);color:var(--gold2)}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--ink2);font-size:13px}
+  .row .grow{flex:1;min-width:0}
+  .row small{color:var(--mute);display:block}
+  .pill{font-size:11px;font-weight:600;padding:3px 8px;border-radius:3px}
+  .p-ok{background:rgba(143,191,122,.15);color:var(--ok)}
+  .p-warn{background:rgba(224,176,98,.15);color:var(--warn)}
+  .p-bad{background:rgba(217,120,106,.15);color:var(--bad)}
+  .p-gold{background:rgba(201,166,107,.15);color:var(--gold2)}
+  .prog{height:6px;background:var(--ink3);border-radius:3px;overflow:hidden;width:110px}
+  .prog i{display:block;height:100%;background:var(--gold)}
+  .chat{display:flex;flex-direction:column;gap:8px;max-width:420px}
+  .bub{padding:9px 12px;border-radius:10px;font-size:13px;max-width:80%}
+  .in{background:var(--ink3);align-self:flex-start;border-bottom-left-radius:2px}
+  .out{background:#2E3A26;align-self:flex-end;border-bottom-right-radius:2px}
+  .ph{background:repeating-linear-gradient(135deg,#25252B 0 8px,#2B2B31 8px 16px);border-radius:3px}
+  .wire{display:grid;gap:8px}
+  .avatars{display:flex;gap:10px;flex-wrap:wrap}
+  .av{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-family:"Bricolage Grotesque";color:var(--ink)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;font-weight:600;color:var(--mute);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line)}
+  td{padding:8px;border-bottom:1px solid var(--line);color:#D6D0C4}
+  .floors{display:flex;flex-direction:column-reverse;gap:6px}
+  .floor{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--ink2);padding:9px 12px;border-radius:var(--r);font-size:13px}
+  .floor .n{font-family:"Bricolage Grotesque";color:var(--gold);font-weight:700;width:26px}
+  .live{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(143,191,122,.18);margin-left:auto}
+
+  .lienzo{position:relative;height:250px;border:1px solid var(--line);border-radius:var(--r);background:#141417 radial-gradient(#2E2E35 1px,transparent 1px) 0 0/16px 16px;overflow:hidden}
+  .lienzo svg{position:absolute;inset:0;width:100%;height:100%}
+  .nodo{position:absolute;width:31%;background:#24242A;border:1px solid #3A3A42;border-top:3px solid var(--c);border-radius:6px;padding:7px 10px}
+  .nodo i{display:block;font-style:normal;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+  .nodo b{display:block;font-size:13px}.nodo small{color:var(--mute);font-size:11px}
+
+  /* recorrido */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .step{background:var(--ink);padding:22px 20px;min-height:170px;position:relative}
+  .step .num{font-family:"Bricolage Grotesque";font-size:13px;color:var(--gold);font-weight:700}
+  .step h3{font-size:19px;margin:10px 0 6px}
+  .step p{margin:0;font-size:13.5px;color:var(--mute)}
+  .step .fase{position:absolute;top:22px;right:20px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#77736B}
+  .loop{margin-top:16px;display:flex;align-items:center;gap:12px;color:var(--gold2);font-size:14px}
+  .loop svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.8}
+
+  /* estilos */
+  .styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .style{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--ink2);transition:border-color .2s,transform .2s}
+  .style:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .style .art{height:120px;position:relative}
+  .style .art span{position:absolute;left:12px;bottom:10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:rgba(22,22,26,.75);padding:3px 7px;border-radius:2px;color:var(--gold2)}
+  .style .body{padding:14px 16px 16px}
+  .style h3{font-size:18px;margin-bottom:4px}
+  .style p{margin:0;font-size:13px;color:var(--mute)}
+
+  /* tecnología */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--ink2)}
+  .card h3{font-size:19px;margin:8px 0 12px}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+  .kv:first-of-type{border-top:0}
+  .kv b{font-weight:600}
+  .kv span{color:var(--mute);text-align:right}
+  .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+  .rule{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+  .rule b{font-family:"Bricolage Grotesque";font-size:22px;color:var(--gold);line-height:1}
+  .rule p{margin:0;font-size:14px;color:#D6D0C4}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:13px;color:var(--mute)}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    header nav{display:none}
+    .url{display:none}
+    .tile{aspect-ratio:4/3}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .app{grid-template-columns:1fr}
+    .side{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:12px}
+    .side .crear{width:auto;margin:0;white-space:nowrap;padding:8px 12px}
+    .grp{display:none}
+    .item{white-space:nowrap;width:auto}
+    .main{padding:22px 18px}
+    .two{grid-template-columns:1fr}
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr 1fr}
+    .grid3,.rules{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#16161A"/><rect x="5.5" y="5.5" width="53" height="53" fill="none" stroke="#C9A66B"/><g fill="#F3EEE3"><rect x="20" y="16.5" width="6.4" height="29"/><rect x="16" y="15.6" width="14.4" height="1.5"/><rect x="16" y="45" width="14.4" height="1.5"/><path d="M26.4 33.2 L41.2 17.1 L43.1 17.1 L27.4 34.6 Z"/><rect x="37.4" y="15.6" width="10" height="1.5"/><path d="M29.6 30.3 L34 27.6 L47.4 45.4 L41.2 45.4 Z"/><rect x="37.6" y="45" width="12.4" height="1.5"/></g><rect x="18" y="50.4" width="28" height="1.4" fill="#C9A66B"/></svg>
+    <span class="brand">Kads Studio</span>
+    <nav>
+      <a href="#app">La app</a><a href="#recorrido">Recorrido</a><a href="#estilos">Estilos</a><a href="#tecnologia">Cómo funciona</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Kads Studio · App-nube</div>
+    <h1>De tu producto a un anuncio <em>listo para vender</em>.</h1>
+    <p class="lead">Kads Studio es una app web que crea anuncios de video e imagen con inteligencia artificial, y además arma la landing, el embudo de WhatsApp y la lectura de las campañas en Meta Ads. Todo en un solo lugar, pensado para tiendas de e-commerce y dropshipping.</p>
+    <div class="stats">
+      <div class="stat"><b>13</b><span>estilos de video</span></div>
+      <div class="stat"><b>12</b><span>secciones en el menú</span></div>
+      <div class="stat"><b>10</b><span>pasos del producto a la venta</span></div>
+      <div class="stat"><b>1080×1920</b><span>videos verticales para Meta y TikTok</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="app">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">01 · Lo que vas a ver</div><h2>Así se organiza la app</h2></div>
+      <p>Toca cada sección del menú para ver qué hace y qué contiene. Los nombres y cifras de la maqueta son de ejemplo, no resultados reales.</p>
+    </div>
+    <div class="browser">
+      <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="url">127.0.0.1:4455 / kads-studio</span><span class="demo">Datos de ejemplo</span></div>
+      <div class="app">
+        <aside class="side" id="menu" role="tablist" aria-label="Secciones de la app"></aside>
+        <main class="main" id="vista" aria-live="polite"></main>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="recorrido">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">02 · El recorrido</div><h2>Del producto a la venta en 10 pasos</h2></div>
+      <p>Tres fases: preparar, crear el anuncio y vender. Lo que pasa en las campañas vuelve a alimentar el siguiente anuncio.</p>
+    </div>
+    <div class="steps" id="pasos"></div>
+    <div class="loop"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>Resultados → aprendizajes y variaciones → el siguiente anuncio</div>
+  </div>
+</section>
+
+<section id="estilos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">03 · Formatos</div><h2>Los estilos de video</h2></div>
+      <p>Cada estilo tiene su propia guía para que la IA escriba el guion, genere las escenas y las monte. Las escenas se generan en paralelo.</p>
+    </div>
+    <div class="styles" id="lista-estilos"></div>
+  </div>
+</section>
+
+<section id="tecnologia">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">04 · Por dentro</div><h2>Cómo funciona</h2></div>
+      <p>Hoy corre en la Mac del usuario; la propuesta la pasa a Vercel y Supabase, con IA por API.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="eyebrow">Tecnología</div><h3>Lo que la construye</h3>
+        <div class="kv"><b>Interfaz</b><span>React + Vite</span></div>
+        <div class="kv"><b>Servidor</b><span>Node.js + Express</span></div>
+        <div class="kv"><b>Montaje de video</b><span>FFmpeg + Remotion</span></div>
+        <div class="kv"><b>Procesos de apoyo</b><span>Python</span></div>
+        <div class="kv"><b>Hoy</b><span>local en la Mac</span></div>
+        <div class="kv"><b>Propuesta</b><span>Vercel + Supabase</span></div>
+      </div>
+      <div class="card"><div class="eyebrow">Servicios de IA</div><h3>Lo que usa por API</h3>
+        <div class="kv"><b>Claude · GPT · Grok · Gemini</b><span>intercambiables por tarea</span></div>
+        <div class="kv"><b>APIMart</b><span>imágenes, video, música</span></div>
+        <div class="kv"><b>ElevenLabs</b><span>voz y transcripción</span></div>
+        <div class="kv"><b>TrendTrack · Apify</b><span>investigación</span></div>
+        <div class="kv"><b>Meta · Shopify · iComfly</b><span>ventas y campañas</span></div>
+      </div>
+      <div class="card"><div class="eyebrow">Guardado</div><h3>Dónde quedarán los datos</h3>
+        <div class="kv"><b>Supabase Auth</b><span>cuentas y roles</span></div>
+        <div class="kv"><b>Postgres</b><span>productos, anuncios, flujos</span></div>
+        <div class="kv"><b>Storage</b><span>fotos, clips y MP4 privados</span></div>
+        <div class="kv"><b>Realtime</b><span>avance y Oficina en vivo</span></div>
+        <div class="kv"><b>GitHub</b><span>solo el código</span></div>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>1</b><p><strong>Nada se cobra sin un sí.</strong> Antes de generar imágenes o videos, la app muestra el costo y espera la aprobación.</p></div>
+      <div class="rule"><b>2</b><p><strong>Las claves nunca llegan al navegador.</strong> Viven cifradas en el servidor y nunca se suben a GitHub.</p></div>
+      <div class="rule"><b>3</b><p><strong>Si se cierra, retoma.</strong> Los trabajos largos van en cola y siguen donde quedaron.</p></div>
+      <div class="rule"><b>4</b><p><strong>Cada cuenta ve solo lo suyo.</strong> Sus productos, anuncios, agentes y flujos, con su propio tope de gasto.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Kads Studio · un proyecto de Kaleth Benjumea Hernández</span>
+    <span>Fuente: github.com/kalethabh/App-nube</span>
+  </div>
+</footer>
+
+<script>
+const I = {
+  casa:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+  video:'<rect x="3" y="6" width="13" height="12" rx="1"/><path d="m16 10 5-3v10l-5-3"/>',
+  img:'<rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/>',
+  lupa:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  web:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+  caja:'<path d="m3 7 9-4 9 4v10l-9 4-9-4z"/><path d="m3 7 9 4 9-4M12 11v10"/>',
+  libro:'<path d="M4 4h5v16H4zM10 4h5v16h-5zM16 5l4 1-3 14-4-1"/>',
+  cohete:'<path d="M12 3c4 2 6 6 5 11l-3 3h-4l-3-3c-1-5 1-9 5-11z"/><circle cx="12" cy="10" r="2"/><path d="M8 17l-3 4M16 17l3 4"/>',
+  flujo:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.5 8l4.5 7.5M17.5 8 13 15.5"/>',
+  fabrica:'<path d="M3 21V10l6 3V10l6 3V6h6v15z"/>',
+  edificio:'<rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>'
+};
+
+const ESTILOS = [
+  ['Claymation','Animación','Personajes de plastilina y un narrador que engancha con una pregunta y remata con un giro.',['#B5653F','#E3A36C']],
+  ['Crochet','Animación','Un mundo en miniatura tejido a ganchillo, cálido y artesanal, con el producto también tejido.',['#B4627A','#E6B8B0']],
+  ['Zack D Films','3D explicativo','Animación 3D de cine que muestra por dentro cómo funciona algo, con un giro al final.',['#2E4A63','#6E9CC0']],
+  ['Estilo Pixar','Animación 3D','Animación tierna de película familiar con un narrador que explica el mecanismo.',['#3E6E9E','#F2C46B']],
+  ['Realista con narrador','Realista','Personas que parecen reales, grabadas como con celular, y una voz cercana que cuenta su cambio.',['#5A5048','#A89584']],
+  ['Esqueleto','Viral','El esqueleto 3D viral: «¿qué le pasa a tu cuerpo si…?» o «día 1 contra día 30».',['#2B2B30','#D8D4CA']],
+  ['Estilo Lego','Animación','Minifiguras y mundos de ladrillos; lo que no se puede mostrar se cuenta con piezas.',['#C0392B','#F1C40F']],
+  ['UGC','Testimonio','Una persona creada con IA habla a cámara: reseña, rutina o recomendación.',['#6C4F3D','#D9A982']],
+  ['Objeto parlante','Animación 3D','Un objeto, ingrediente o parte del cuerpo que habla en primera persona, con la boca sincronizada.',['#3C7A5A','#A6D49F']],
+  ['Podcast','Conversación','Dos anfitriones frente al micrófono; el producto entra como recomendación entre amigos.',['#3B2F4A','#9B7FC2']],
+  ['Entrevista callejera','Conversación','Paran a alguien en la calle, le preguntan y el producto aparece cuando ya se confesó.',['#4A4A3A','#C7B86E']],
+  ['Musical','Canción','El producto se vende con una canción corta y con coro, sobre imágenes animadas.',['#7A2E4F','#E88FB0']],
+  ['Historia musical','Canción larga','Una historia de 4 a 10 minutos cantada de principio a fin, como una carta de ventas.',['#2F3D6B','#C9A66B']],
+];
+
+const tile = (n, s, c) => `<div class="tile" style="background:linear-gradient(160deg,${c[1]}33,${c[0]}AA)"><div>${n}<small>${s}</small></div></div>`;
+
+const SECCIONES = [
+  {id:'inicio', grupo:null, nombre:'Inicio', icono:'casa', desc:'Lo primero que ves al entrar: lo que está en marcha, lo último que terminó y accesos rápidos para crear.',
+   tiene:['Resumen de anuncios en marcha','Últimos anuncios terminados','Saldo de los servicios de IA','Atajo a «Crear anuncio»'],
+   vista:()=>`<div class="rows">
+     <div class="row"><div class="grow"><b>Crema reafirmante · UGC</b><small>Generando clips · escena 4 de 7</small></div><div class="prog"><i style="width:58%"></i></div></div>
+     <div class="row"><div class="grow"><b>Suplemento digestivo · Zack D Films</b><small>Montaje y subtítulos</small></div><div class="prog"><i style="width:86%"></i></div></div>
+     <div class="row"><div class="grow"><b>Shampoo anticaspa · Podcast</b><small>Terminado hace 2 horas</small></div><span class="pill p-ok">Listo</span></div>
+   </div>`},
+  {id:'video', grupo:'Crear', nombre:'Anuncio de video', icono:'video', desc:'Eliges el producto y un estilo; la IA escribe el guion, muestra el costo y, con tu sí, genera y monta el video completo.',
+   tiene:['13 estilos y «Agregar» (rehacer un video de referencia)','Guion con la IA que elijas: Claude, GPT, Grok o Gemini','Costo antes de generar','Editor, versiones y «Más ganchos»'],
+   vista:()=>`<div class="tiles">${ESTILOS.slice(0,8).map(e=>tile(e[0],e[1],e[3])).join('')}</div>`},
+  {id:'imagenes', grupo:'Crear', nombre:'Anuncios de imagen', icono:'img', desc:'Crea estáticos para Meta por lotes: títulos que venden, variaciones fieles y un chat para corregir cada imagen.',
+   tiene:['Lotes de imágenes por producto','Títulos orientados al deseo','Variaciones de una imagen ganadora','Inspiración de anuncios que funcionan'],
+   vista:()=>`<div class="tiles">${['Antes y después','Beneficio principal','Testimonio','Oferta x3'].map((t,i)=>`<div class="tile ph" style="aspect-ratio:4/5"><div>${t}<small>Formato 4:5</small></div></div>`).join('')}</div>`},
+  {id:'investigacion', grupo:'Crear', nombre:'Investigación', icono:'lupa', desc:'Antes de crear, entiende al cliente: avatar, dolores, deseos y qué está haciendo la competencia.',
+   tiene:['Avatar con nombre y su historia','Dolores y deseos priorizados','Anuncios de la competencia (TrendTrack)','Voz del cliente desde Reddit y reseñas'],
+   vista:()=>`<div class="panel" style="background:var(--ink2)"><h4>Informe · Índice</h4><div class="rows">
+     ${['1. Avatar: «Marcela, 38 años»','2. Dolores principales','3. Lo que desea lograr y en cuánto tiempo','4. Competencia y ángulos saturados','5. Textos para anuncios'].map(x=>`<div class="row">${x}</div>`).join('')}</div></div>`},
+  {id:'landings', grupo:'Crear', nombre:'Landings', icono:'web', desc:'Arma la página de venta: clonar una que funciona para tu producto, crear desde cero con la investigación o usar tu plantilla.',
+   tiene:['Clonar tal cual para tu producto','Crear desde cero con una base','Plantillas propias','Publicar en Shopify'],
+   vista:()=>`<div class="wire" style="max-width:360px">
+     <div class="ph" style="height:26px"></div><div class="ph" style="height:120px"></div>
+     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div class="ph" style="height:60px"></div><div class="ph" style="height:60px"></div><div class="ph" style="height:60px"></div></div>
+     <div style="background:var(--gold);color:var(--ink);text-align:center;font-weight:600;padding:9px;border-radius:3px;font-size:13px">Tratamiento completo x3</div></div>`},
+  {id:'whatsapp', grupo:'Crear', nombre:'Embudo de WhatsApp', icono:'chat', desc:'La conversación de venta por WhatsApp, paso a paso, con las fotos y videos de la landing en el momento justo.',
+   tiene:['Saludo, dolor, prueba, oferta y cierre','Respuestas a objeciones','Fotos y videos de la landing','Exportar a JSON o CSV'],
+   vista:()=>`<div class="chat">
+     <div class="bub in">Hola, vi el anuncio. ¿Sí funciona?</div>
+     <div class="bub out">¡Hola! Sí 🙌 Mira el resultado de Andrea en 30 días 👇</div>
+     <div class="bub out ph" style="height:90px;width:60%"></div>
+     <div class="bub out">Hoy tienes el tratamiento completo x3 con envío gratis. ¿Te lo apartamos?</div></div>`},
+  {id:'anuncios', grupo:'Tu contenido', nombre:'Mis anuncios', icono:'grid', desc:'Todos los anuncios, los terminados y los que están en marcha, con sus versiones y su descarga.',
+   tiene:['Pestaña «En marcha» con el avance','Versiones de cada anuncio','Descargar el MP4','Papelera recuperable 30 días'],
+   vista:()=>`<div class="rows">
+     <div class="row"><div class="grow"><b>Aguaje · Historia musical</b><small>v3 · 4:12 min</small></div><span class="pill p-ok">Listo</span></div>
+     <div class="row"><div class="grow"><b>Cayenne · Esqueleto</b><small>Esperando tu aprobación del costo</small></div><span class="pill p-warn">Por aprobar</span></div>
+     <div class="row"><div class="grow"><b>TriRelax · UGC</b><small>Generando voz</small></div><span class="pill p-gold">En marcha</span></div></div>`},
+  {id:'productos', grupo:'Tu contenido', nombre:'Productos', icono:'caja', desc:'La ficha de cada producto: fotos, precio, oferta e investigación. Todo lo que se crea queda ligado a él.',
+   tiene:['Fotos y datos del producto','Oferta y precios por país','Investigación vinculada','Inversión por producto'],
+   vista:()=>`<div class="rows">${[['Aguaje Complex 10X','Colombia'],['Cayenne 12 en 1','Colombia'],['TamaKhura','Perú'],['TriRelax','México']].map(p=>`<div class="row"><div class="ph" style="width:38px;height:38px"></div><div class="grow"><b>${p[0]}</b><small>${p[1]}</small></div></div>`).join('')}</div>`},
+  {id:'biblioteca', grupo:'Tu contenido', nombre:'Biblioteca', icono:'libro', desc:'Lo que se reutiliza sin pagar de nuevo: avatares, música y clips de anuncios anteriores.',
+   tiene:['Avatares desde fotos o anuncios','Música generada guardada sola','Clips reutilizables','Compartida entre tus apps'],
+   vista:()=>`<div class="avatars">${['#D9A982','#A6D49F','#9B7FC2','#E88FB0','#6E9CC0','#F2C46B'].map((c,i)=>`<div class="av" style="background:${c}">${'ACMLSV'[i]}</div>`).join('')}</div>
+     <div class="chips" style="margin-top:16px"><span class="chip">🎵 Jingle crochet</span><span class="chip">🎵 Lego original</span><span class="chip">🎬 Clip producto 3D</span></div>`},
+  {id:'sep', grupo:'Resultados', nombre:'Meta Ads (S.E.P)', icono:'cohete', desc:'Testeo, escalado y optimización de campañas: revisa anuncio, conjunto y campaña con las ventanas de 3, 5 y 14 días.',
+   tiene:['Lee las métricas de Meta Ads','Decide: escalar, sostener, variar o pausar','Apaga lo malo, no la campaña entera','Pide variaciones a imagen y video'],
+   vista:()=>`<table><thead><tr><th>Anuncio</th><th>ROAS 3d</th><th>ROAS 14d</th><th>Decisión</th></tr></thead><tbody>
+     <tr><td>Antes/después v2</td><td>3,1</td><td>2,6</td><td><span class="pill p-ok">Escalar</span></td></tr>
+     <tr><td>UGC rutina</td><td>1,4</td><td>2,2</td><td><span class="pill p-gold">Variar</span></td></tr>
+     <tr><td>Esqueleto día 30</td><td>0,6</td><td>0,8</td><td><span class="pill p-bad">Pausar</span></td></tr></tbody></table>`},
+  {id:'flujos', grupo:'Resultados', nombre:'Flujos', icono:'flujo', desc:'Un lienzo para conectar bloques y agentes con la IA que quieras (Claude, GPT, Grok o Gemini). La Oficina y la Fábrica son vistas en vivo de estos mismos flujos.',
+   tiene:['Agentes con modelo, instrucciones, herramientas y tope de gasto','Bloques: entradas, generación, herramientas y control','Aprobación con costo antes de gastar o publicar','Programados, por evento o manuales','Historial y reintento desde un paso','Plantillas oficiales; los tuyos quedan privados'],
+   vista:()=>{const n=(x,y,c,k,t,s)=>`<div class="nodo" style="left:${x}%;top:${y}px;--c:${c}"><i>${k}</i><b>${t}</b><small>${s}</small></div>`;
+     return `<div class="lienzo"><svg viewBox="0 0 100 250" preserveAspectRatio="none"><path d="M33 45 L36 45 M67 45 C81 45 81 60 81 82 M81 148 C81 193 75 193 67 193 M36 193 L33 193" stroke="#C9A66B" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/></svg>
+       ${n(2,12,'#3F6F9A','Entrada','Producto','Aguaje 10X')}${n(36,12,'#C9A66B','Agente','Copywriter','Grok · 5 hooks')}
+       ${n(66,82,'#CFC9BD','Control','Aprobación','costo + tu sí')}${n(36,164,'#B5584A','Generación','Video UGC','APIMart')}${n(2,164,'#5E8A63','Herramienta','Biblioteca','guardar')}</div>`}},
+  {id:'fabrica', grupo:'Resultados', nombre:'Fábrica', icono:'fabrica', desc:'El plan de la semana como un flujo programado: cuántos videos y estáticos hacer por producto, de qué tipo y por qué.',
+   tiene:['Plan semanal por producto','Contenido por etapa: TOFU, MOFU y BOFU','Responde a lo que pide el S.E.P','Reglas del método ajustables'],
+   vista:()=>`<table><thead><tr><th>Etapa</th><th>Videos</th><th>Estáticos</th><th>Por qué</th></tr></thead><tbody>
+     <tr><td>TOFU</td><td>3</td><td>4</td><td>Público nuevo</td></tr><tr><td>MOFU</td><td>2</td><td>2</td><td>Ya conoce el problema</td></tr><tr><td>BOFU</td><td>1</td><td>3</td><td>Listo para comprar</td></tr></tbody></table>`},
+  {id:'oficina', grupo:'Resultados', nombre:'Oficina', icono:'edificio', desc:'La vista en vivo de tus flujos: cada agente es una persona en su piso y cada paso, una tarea en su escritorio. Se sincroniza con todo.',
+   tiene:['Un piso por área de trabajo','Estado de cada agente en vivo','Levanta la mano cuando necesita tu sí','Tocar a alguien abre su paso en el lienzo'],
+   vista:()=>`<div class="floors">${['Coordinación','Video','Imagen','Investigación','Landing','WhatsApp','Análisis'].map((f,i)=>`<div class="floor"><span class="n">${i+1}</span>${f}<span class="live"></span></div>`).join('')}</div>`},
+];
+
+const menu = document.getElementById('menu'), vista = document.getElementById('vista');
+let html = `<button class="crear" data-id="video">＋ Crear anuncio</button>`, g = undefined;
+SECCIONES.forEach(s => {
+  if (s.grupo !== g) { g = s.grupo; if (g) html += `<div class="grp">${g}</div>`; }
+  html += `<button class="item" role="tab" data-id="${s.id}" aria-selected="false"><svg viewBox="0 0 24 24">${I[s.icono]}</svg>${s.nombre}</button>`;
+});
+menu.innerHTML = html;
+
+function mostrar(id){
+  const s = SECCIONES.find(x => x.id === id);
+  menu.querySelectorAll('.item').forEach(b => b.setAttribute('aria-selected', b.dataset.id === id));
+  vista.innerHTML = `<div class="fade"><div class="crumb">${s.grupo ? s.grupo + ' / ' : ''}${s.nombre}</div><h3>${s.nombre}</h3><p class="desc">${s.desc}</p>
+    <div class="two"><div>${s.vista()}</div><div class="panel"><h4>Contiene</h4><ul>${s.tiene.map(t=>`<li>${t}</li>`).join('')}</ul></div></div></div>`;
+}
+menu.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) mostrar(b.dataset.id); });
+mostrar(location.hash==='#flujos'?'flujos':'video');
+
+const PASOS = [
+  ['Producto','Nombre, fotos, precio y oferta.','Preparar'],
+  ['Investigación','Avatar, dolores y competencia.','Preparar'],
+  ['Elegir formato','Video en uno de 13 estilos o imágenes.','Crear'],
+  ['Guion con IA','Escenas, voz y textos del anuncio.','Crear'],
+  ['Aprobar el costo','Se muestra el costo; sin un sí no se genera.','Crear'],
+  ['Generar','Imágenes, clips, voz y música.','Crear'],
+  ['Montar y entregar','MP4 vertical, versiones y editor.','Crear'],
+  ['Landing','La página de venta del producto.','Vender'],
+  ['Embudo de WhatsApp','La conversación que cierra la venta.','Vender'],
+  ['Meta Ads (S.E.P)','Testear, escalar y optimizar.','Vender'],
+];
+document.getElementById('pasos').innerHTML = PASOS.map((p,i)=>`<div class="step"><span class="fase">${p[2]}</span><div class="num">${String(i+1).padStart(2,'0')}</div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+
+document.getElementById('lista-estilos').innerHTML = ESTILOS.map(e=>`<article class="style"><div class="art" style="background:linear-gradient(135deg,${e[3][0]},${e[3][1]})"><span>${e[1]}</span></div><div class="body"><h3>${e[0]}</h3><p>${e[2]}</p></div></article>`).join('');
+</script>
+</body>
+</html>
