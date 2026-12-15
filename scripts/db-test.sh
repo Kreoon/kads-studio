@@ -14,3 +14,6 @@ else
   : "${DB_PRUEBAS_URL:?Falta DB_PRUEBAS_URL}"
   supabase test db --remote="$DB_PRUEBAS_URL" --yes
 fi
+
+# Dos reservas simultáneas (necesita psql fuera del nodo de pruebas).
+bash scripts/db-concurrencia.sh

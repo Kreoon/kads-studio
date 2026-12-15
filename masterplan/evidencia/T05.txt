@@ -1,0 +1,45 @@
+T05 · Funciones atómicas de gasto, aprobación y fila · nodo casa-dev (Supabase de pruebas local, 127.0.0.1)
+
+Antes de la migración las pruebas nuevas fallaban como se esperaba:
+ERROR:  function public.reservar_gasto(uuid, uuid, text, text, unknown, text, bigint, uuid) does not exist
+ERROR:  function public.aprobar_guion(unknown, uuid, bigint, jsonb, bigint, bigint) does not exist
+
+$ supabase db push --remote="$DB_PRUEBAS_URL" --yes
+Applying migration 20261215034000_funciones.sql...
+Finished supabase db push.
+
+$ npm run db:test
+
+> kads-studio@0.0.0 db:test
+> bash scripts/db-test.sh
+
+/srv/data/dev/kads-studio-t12/supabase/tests/aislamiento.test.sql .. ok
+/srv/data/dev/kads-studio-t12/supabase/tests/aprobacion.test.sql ... ok
+/srv/data/dev/kads-studio-t12/supabase/tests/gasto.test.sql ........ ok
+All tests successful.
+Files=3, Tests=228,  1 wallclock secs ( 0.05 usr  0.03 sys +  0.01 cusr  0.02 csys =  0.11 CPU)
+Result: PASS
+ok concurrencia: la 1a reserva entra, la 2a espera el bloqueo y da sobrecosto (1 fila, 600 de 1100)
+exit 0
+$ npm run db:types
+
+> kads-studio@0.0.0 db:types
+> supabase gen types typescript --remote="${DB_PRUEBAS_URL:?Falta DB_PRUEBAS_URL}" > src/shared/supabase-tipos.ts
+
+Target: custom Postgres (127.0.0.1:48601)
+Connecting to 127.0.0.1 48601
+Generated TypeScript is unformatted. Format it with:
+  npx oxfmt <generated-file.ts>
+exit 0
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0

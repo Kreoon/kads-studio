@@ -187,8 +187,50 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "fotos_en_carpeta":
+            "aprobar_guion":
+{ Args: { "p_anuncio_id": string,"p_desglose": Json,"p_maximo_microusd": number,"p_tope_diario_microusd": number,"p_tope_mensual_microusd": number,"p_usuario_id": string }; Returns: Json
+                           },
+"arrancar_o_encolar":
+{ Args: { "p_anuncio_id": string,"p_usuario_id": string }; Returns: Json
+                           },
+"borrar_producto":
+{ Args: { "p_producto_id": string,"p_usuario_id": string }; Returns: Json
+                           },
+"cerrar_gasto":
+{ Args: { "p_error_codigo"?: string,"p_estado": string,"p_gasto_id": string,"p_id_externo"?: string,"p_monto_real_microusd"?: number,"p_resultado"?: Json,"p_usuario_id": string }; Returns: Json
+                           },
+"decidir_aprobacion":
+{ Args: { "p_aprobacion_id": string,"p_costo_mostrado_microusd": number,"p_decision": string,"p_tope_diario_microusd": number,"p_tope_mensual_microusd": number,"p_usuario_id": string }; Returns: Json
+                           },
+"fotos_en_carpeta":
 { Args: { "p_carpeta": string,"p_fotos": (string)[] }; Returns: boolean
+                           },
+"gasto_contado":
+{ Args: { "p_anuncio_id": string }; Returns: number
+                           },
+"gasto_cuenta":
+{ Args: { "p_estado": string,"p_real": number,"p_reservado": number }; Returns: number
+                           },
+"guardar_guion":
+{ Args: { "p_anuncio_id": string,"p_escenas": Json,"p_modelo_usado"?: string,"p_usuario_id": string }; Returns: Json
+                           },
+"publicar_version":
+{ Args: { "p_anuncio_id": string,"p_duracion_s": number,"p_gancho": string,"p_numero": number,"p_ruta_mp4": string,"p_usuario_id": string }; Returns: Json
+                           },
+"registrar_aprobacion":
+{ Args: { "p_anuncio_id": string,"p_costo_estimado_microusd": number,"p_desglose": Json,"p_hook_token"?: string,"p_motivo": string,"p_usuario_id": string }; Returns: Json
+                           },
+"reservar_gasto":
+{ Args: { "p_anuncio_id": string,"p_clave_paso": string,"p_concepto": string,"p_escena_id"?: string,"p_modelo": string,"p_monto_microusd": number,"p_proveedor": string,"p_usuario_id": string }; Returns: Json
+                           },
+"revisar_topes":
+{ Args: { "p_incremento": number,"p_tope_diario": number,"p_tope_mensual": number }; Returns: string
+                           },
+"tomar_siguiente_en_fila":
+{ Args: { "p_usuario_id": string }; Returns: Json
+                           },
+"vencer_aprobacion":
+{ Args: { "p_aprobacion_id": string,"p_usuario_id": string }; Returns: Json
                            }
           }
           Enums: {
