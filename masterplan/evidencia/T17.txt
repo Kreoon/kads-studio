@@ -1,0 +1,71 @@
+# T17 · casa-dev (/srv/data/dev/kads-studio-t07), MODO_PRUEBA=1, sin gasto. 2026-12-14
+$ npx vitest run src/modules/aprobaciones/aprobaciones.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./tests/api/sesion" without a file extension (vite.config.ts:57:54). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+✓ Compiled workflows in 2.3s (104 steps, 2 workflows)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/srv/data/dev/kads-studio-t07[39m
+
+ [32m✓[39m src/modules/aprobaciones/aprobaciones.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1658[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 23:31:45
+[2m   Duration [22m 2.02s[2m (tests 92%, transform 5%, environment 1%, setup 1%, import 1%)[22m
+
+exit 0
+$ npx playwright test tests/e2e/costo.spec.ts
+
+Running 10 tests using 2 workers
+
+  ✓   2 [movil] › tests/e2e/costo.spec.ts:87:1 › desglose en USD, y dos toques en «sí» registran una sola decisión (2.7s)
+  ✓   1 [chromium] › tests/e2e/costo.spec.ts:87:1 › desglose en USD, y dos toques en «sí» registran una sola decisión (3.1s)
+  ✓   4 [chromium] › tests/e2e/costo.spec.ts:108:1 › a 360 px se ven el total y los dos botones, y «no» pide confirmación (4.8s)
+  ✓   3 [movil] › tests/e2e/costo.spec.ts:108:1 › a 360 px se ven el total y los dos botones, y «no» pide confirmación (5.5s)
+  ✓   5 [chromium] › tests/e2e/costo.spec.ts:124:1 › si el precio cambió, lo dice y muestra el nuevo (2.1s)
+  ✓   6 [movil] › tests/e2e/costo.spec.ts:124:1 › si el precio cambió, lo dice y muestra el nuevo (2.4s)
+  ✓   7 [chromium] › tests/e2e/costo.spec.ts:135:1 › con el tope alcanzado no se empieza nada (1.8s)
+  ✓   8 [movil] › tests/e2e/costo.spec.ts:135:1 › con el tope alcanzado no se empieza nada (1.8s)
+  ✓   9 [chromium] › tests/e2e/costo.spec.ts:149:1 › un «sí» nuevo dice por qué y cuánto falta (1.6s)
+  ✓  10 [movil] › tests/e2e/costo.spec.ts:149:1 › un «sí» nuevo dice por qué y cuánto falta (1.7s)
+
+  10 passed (21.3s)
+exit 0
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+$ npm run build
+.output/server/_libs/@workflow/core+[2...].mjs             223.18 kB │ gzip:  67.30 kB
+.output/server/_libs/accepts+[...].mjs                     227.42 kB │ gzip:  30.71 kB
+.output/server/_libs/ai.mjs                                238.33 kB │ gzip:  50.89 kB
+.output/server/_libs/vercel__cli-config3.mjs               307.70 kB │ gzip:  63.64 kB
+.output/server/_libs/workflow__core.mjs                    310.71 kB │ gzip:  82.10 kB
+.output/server/_libs/@vercel/sandbox+[...].mjs             320.53 kB │ gzip:  70.32 kB
+.output/server/_libs/supabase__auth-js.mjs                 322.15 kB │ gzip:  65.47 kB
+.output/server/_libs/@ai-sdk/gateway+[...].mjs             330.31 kB │ gzip:  76.13 kB
+.output/server/_libs/workflow__core5.mjs                   376.37 kB │ gzip: 101.97 kB
+.output/server/_libs/@workflow/core+[5...].mjs             415.35 kB │ gzip: 113.08 kB
+.output/server/_libs/@workflow/core+[3...].mjs             496.41 kB │ gzip: 139.49 kB
+.output/server/_libs/body-parser+[...].mjs                 507.19 kB │ gzip: 204.33 kB
+.output/server/_libs/@workflow/core+[...].mjs            1,256.49 kB │ gzip: 304.62 kB
+.output/server/_libs/quickjs-wasi+workflow__core.mjs     1,784.01 kB │ gzip: 643.12 kB
+.output/server/_libs/@workflow/core+[4...].mjs           1,830.51 kB │ gzip: 460.75 kB
+.output/server/index.mjs                                 1,925.82 kB │ gzip: 358.20 kB
+.output/server/_libs/@vercel/drives+[...].mjs            2,197.84 kB │ gzip: 452.43 kB
+
+✓ built in 3.82s
+[nitro] ℹ Generated .output/nitro.json
+
+[nitro] ✔ You can preview this build using npx vite preview
+exit 0
