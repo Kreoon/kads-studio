@@ -4,6 +4,8 @@
 import { execSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import console from 'node:console'
+import process from 'node:process'
 
 const variables = (texto) =>
   Object.fromEntries([...texto.matchAll(/^([A-Z0-9_]+)="?(.*?)"?\r?$/gm)].map((m) => [m[1], m[2]]))
@@ -38,7 +40,9 @@ const deseadas = {
   TOPE_MENSUAL_USD: '150',
   ELEVENLABS_VOCES: '',
   CRON_SECRET: randomBytes(24).toString('hex'),
-  MODO_PRUEBA: '1'
+  MODO_PRUEBA: '1',
+  // Solo para pruebas: firmar sesiones vencidas y comprobar que se rechazan.
+  BASE_JWT_SECRET: base.JWT_SECRET ?? ''
 }
 const nuevas = Object.entries(deseadas).filter(([nombre]) => !(nombre in hay))
 if (nuevas.length) {
