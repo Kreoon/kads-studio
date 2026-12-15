@@ -12,7 +12,6 @@
 - Gasto: `gasto.resolucion` sigue sin escribirse; generacion deduce el reenvío de un «sí» `cobro_dudoso` posterior al cierre. db:test en CI requiere DB_PRUEBAS_URL y psql.
 - Alternos (T22), sin probar: gemini-omni-1.1-flash no admite `duration` (el clip podría quedar más corto que la voz); la imagen usa gpt-image-2.5-ext versión sunburst porque el gpt-image-2.5-sunburst de api.md no tiene precio verificado. No hay alterno para el video con labios (el caso de UGC), efectos ni música (api.md dice ElevenLabs y no hay cliente).
 - T25: la imagen de cada escena es el primer cuadro del clip sin voz y una referencia (`@Escena-1`) en el hablado (SkyReels no admite primer cuadro con `ref_images`). Según docs.apimart.ai; sin probar con gasto real.
-- T25: el montaje local usa puertos fijos (MONTAJE_PUERTO y el de Chrome): dos anuncios que monten a la vez en el mismo equipo pueden fallar. No afecta a Vercel Sandbox.
 - T25: si un «sí» nuevo tarda más de 72 h, lo que quedó en vuelo vence en APIMart.
 - T26: «Continuar» que solo monta (error → montando) no pasa por la fila de 10: puede haber 11 en marcha (ANU-006).
 - T26: el límite de peticiones está escrito tres veces (guiones, aprobaciones, anuncios); llevarlo a shared.
@@ -20,4 +19,5 @@
 - T27: JS inicial en 173,91 kB gzip según Vite (169,8 KiB; antes 172,89 kB). Si el límite de 170 se mide en kB de 1000 bytes, ya se pasaba: importar shared/ui sin el índice o marcar sideEffects.
 - T28: `crons` de vercel.json es la forma antigua; Vercel recomienda pasar a «Schedules».
 - T28: cabeceras y cron de vercel.json sin probar en un despliegue (Nitro escribe su propia salida de build): revisar en el primer preview. La CSP permite *.supabase.co; se puede fijar al proyecto de producción.
-- T24/T26: los tests que montan video (montaje, montaje-fallo, reanudar) comparten MONTAJE_PUERTO y se pisan si corren a la vez; en la suite completa fallan al azar, por archivo y en serie pasan. Dar un puerto por archivo.
+- T29: la vista previa en Kreoon y repetir el recorrido allí no se hicieron: no hay despliegue ni cuenta de Vercel. Hacerlo en el primer preview, junto con la revisión de cabeceras y cron de T28.
+- T29: el recorrido se prueba solo en Chromium (escritorio y celular emulado): el disco de casa-dev no da para Firefox ni WebKit.

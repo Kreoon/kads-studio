@@ -1,0 +1,7 @@
+T29 — Recorrido completo y vista previa (casa-dev, 2026-12-15)
+lint: 0 errores. typecheck: 0 errores.
+vitest montaje + flujo (sin paralelismo, MONTAJE_NAVEGADOR=montaje/chrome-casa.sh): reanudar y montaje 12/12; resto de flujo y montaje en verde.
+playwright flujo.spec.ts (chromium): 2 passed (11,1 min): invitada del producto al MP4 sin gasto + cuenta no invitada.
+playwright costo/avance/guion: pasan solos; en corrida completa fallaban por topes de gasto de la base de pruebas y por anuncios colgados de corridas cortadas (se subieron los topes de prueba y se limpiaron).
+Nota: el recorrido tarda ~11 min con el nodo cargado por otros trabajos; el montaje usa puerto libre propio (48000-48999) por render.
+Pendiente: paso de vista previa de Vercel (ver docs/pendientes.md).

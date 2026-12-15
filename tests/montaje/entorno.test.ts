@@ -114,6 +114,6 @@ describe('MON-004: la máquina de montaje no recibe claves', () => {
   it('el script que corre en la máquina no lee ninguna clave', async () => {
     const script = await readFile('montaje/render.mjs', 'utf8')
     const variables = [...script.matchAll(/process\.env\.(\w+)/g)].map((m) => m[1])
-    expect(new Set(variables)).toEqual(new Set(['MONTAJE_NAVEGADOR', 'MONTAJE_PUERTO']))
+    expect(new Set(variables)).toEqual(new Set(['MONTAJE_NAVEGADOR']))
   })
 })

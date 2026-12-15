@@ -40,4 +40,11 @@ Un módulo está terminado cuando:
 - hay una demostración visible: el comando que se corrió y su salida real, pegados en la respuesta.
 
 ## Comandos
-[se completa en el módulo 2]
+- `npm run dev` — servidor de desarrollo (Vite + API + workflows).
+- `npm test` — pruebas con Vitest. Montan video de verdad: necesitan Chrome y la base de pruebas.
+- `npm run test:e2e` — recorrido en el navegador (Chromium de escritorio y celular) en `MODO_PRUEBA=1`. Levanta su propio servidor en el puerto 48320 (`PUERTO_E2E` lo cambia).
+- `npm run build` — compila para producción.
+- `npm run lint` y `npm run typecheck` — ESLint y TypeScript sin emitir.
+- `npm run db:test` — pruebas pgTAP de la base (`DB_PRUEBAS_URL`).
+- `bash scripts/base-pruebas.sh arrancar|parar|estado|probar` — base de pruebas en casa-dev.
+- Cómo correr todo en casa-dev: `docs/trabajos.md`.

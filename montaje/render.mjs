@@ -4,13 +4,14 @@
 //               musica, rotulo?, subida? }
 // Si viene `subida` (enlace firmado de subida), al terminar sube ahí el MP4.
 // Cada pieza es una ruta (relativa al manifiesto) o un enlace firmado http(s). No lee ninguna clave.
-// Opcionales: MONTAJE_PUERTO (puerto local de Remotion) y MONTAJE_NAVEGADOR (ruta de Chrome).
+// Opcional: MONTAJE_NAVEGADOR (ruta de Chrome). Cada render busca su propio puerto libre en 48000-48999.
 import { bundle } from '@remotion/bundler'
 import { ensureBrowser, renderMedia, RenderInternals, selectComposition } from '@remotion/renderer'
 import { Buffer } from 'node:buffer'
 import console from 'node:console'
 import { copyFile, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { createServer } from 'node:net'
+import { constants, setPriority, tmpdir } from 'node:os'
 import { dirname, extname, join, resolve } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import process from 'node:process'
@@ -20,6 +21,8 @@ import { fileURLToPath } from 'node:url'
 const MAX_BYTES = 50_000_000
 const BITS_AUDIO = 192_000
 const HOLGURA_S = 0.1
+// Remotion espera 30 s a que la página pinte un cuadro; con el equipo cargado (otras pruebas, otros montajes) no alcanza.
+const ESPERA_CUADRO_MS = 120_000
 
 const ff = (bin, args) =>
   RenderInternals.callFf({
@@ -87,6 +90,34 @@ const prepararPiezas = async ({ escenas, musica, rotulo }, base, carpeta) => {
   return { escenas: listas, musica: fondo.archivo, rotulo }
 }
 
+// Remotion sirve el paquete en un puerto local, y hay máquinas que solo dejan conectar a 48000-48999.
+// Cada llamada toma uno libre al azar: dos renders a la vez en el mismo equipo no se pisan.
+const PUERTO_DESDE = 48_000
+const PUERTO_RANGO = 1_000
+const estaLibre = (port) =>
+  new Promise((listo) => {
+    const probe = createServer()
+    probe.once('error', () => listo(false))
+    probe.listen(port, '127.0.0.1', () => probe.close(() => listo(true)))
+  })
+const puertoLibre = async () => {
+  for (let intento = 0; intento < 50; intento++) {
+    const port = PUERTO_DESDE + Math.floor(Math.random() * PUERTO_RANGO)
+    if (await estaLibre(port)) return port
+  }
+  throw new Error('No hay un puerto libre entre 48000 y 48999')
+}
+// Otro render pudo tomar el puerto entre la prueba y el uso: se repite con otro puerto.
+const conPuerto = async (usar) => {
+  for (let intento = 1; ; intento++) {
+    try {
+      return await usar(await puertoLibre())
+    } catch (error) {
+      if (intento >= 5 || !/EADDRINUSE|\bport\b/i.test(error.message)) throw error
+    }
+  }
+}
+
 const subir = async (enlace, salida) => {
   const respuesta = await globalThis.fetch(enlace, {
     method: 'PUT',
@@ -98,6 +129,12 @@ const subir = async (enlace, salida) => {
 
 const montar = async (rutaManifiesto, salida) => {
   const inicio = performance.now()
+  // El montaje usa todo el procesador un rato: que ceda ante el resto del equipo (Chrome y FFmpeg lo heredan).
+  try {
+    setPriority(constants.priority.PRIORITY_BELOW_NORMAL)
+  } catch {
+    // Sin permiso para bajar la prioridad no pasa nada: solo se monta con la normal.
+  }
   const manifiesto = JSON.parse(await readFile(rutaManifiesto, 'utf8'))
   const carpeta = await mkdtemp(join(tmpdir(), 'anuncio-'))
   let paquete
@@ -105,33 +142,43 @@ const montar = async (rutaManifiesto, salida) => {
     const inputProps = await prepararPiezas(manifiesto, dirname(resolve(rutaManifiesto)), carpeta)
     const browserExecutable = process.env.MONTAJE_NAVEGADOR || null
     await ensureBrowser({ browserExecutable })
-    // Remotion sirve el paquete en un puerto local; hay máquinas que solo dejan conectar a un rango.
-    const port = Number(process.env.MONTAJE_PUERTO) || null
     paquete = await bundle({
       entryPoint: join(dirname(fileURLToPath(import.meta.url)), 'raiz.tsx'),
       publicDir: carpeta
     })
-    const composition = await selectComposition({ serveUrl: paquete, id: 'Anuncio', inputProps, port, browserExecutable })
+    const composition = await conPuerto((port) =>
+      selectComposition({
+        serveUrl: paquete,
+        id: 'Anuncio',
+        inputProps,
+        port,
+        browserExecutable,
+        timeoutInMilliseconds: ESPERA_CUADRO_MS
+      })
+    )
     const segundos = composition.durationInFrames / composition.fps
     // Unos 5 Mbps, menos si el anuncio es tan largo que pasaría del límite (con 10 % de margen).
     const kbps = Math.floor(Math.min(5_000_000, (MAX_BYTES * 8 * 0.9) / segundos - BITS_AUDIO) / 1000)
-    await renderMedia({
-      composition,
-      serveUrl: paquete,
-      inputProps,
-      port,
-      browserExecutable,
-      codec: 'h264',
-      audioCodec: 'aac',
-      audioBitrate: `${BITS_AUDIO / 1000}k`,
-      videoBitrate: `${kbps}k`,
-      encodingMaxRate: `${kbps}k`,
-      encodingBufferSize: `${kbps * 2}k`,
-      pixelFormat: 'yuv420p',
-      colorSpace: 'bt709',
-      concurrency: 2,
-      outputLocation: resolve(salida)
-    })
+    await conPuerto((port) =>
+      renderMedia({
+        composition,
+        serveUrl: paquete,
+        inputProps,
+        port,
+        browserExecutable,
+        timeoutInMilliseconds: ESPERA_CUADRO_MS,
+        codec: 'h264',
+        audioCodec: 'aac',
+        audioBitrate: `${BITS_AUDIO / 1000}k`,
+        videoBitrate: `${kbps}k`,
+        encodingMaxRate: `${kbps}k`,
+        encodingBufferSize: `${kbps * 2}k`,
+        pixelFormat: 'yuv420p',
+        colorSpace: 'bt709',
+        concurrency: 2,
+        outputLocation: resolve(salida)
+      })
+    )
     const { size } = await stat(salida)
     if (size >= MAX_BYTES) throw new Error(`El MP4 pesa ${size} bytes y el límite es ${MAX_BYTES}`)
     if (manifiesto.subida) await subir(manifiesto.subida, salida)

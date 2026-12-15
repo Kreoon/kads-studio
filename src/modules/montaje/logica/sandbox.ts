@@ -30,7 +30,7 @@ type Maquina = {
 // Lista cerrada: el proceso no hereda ninguna clave del servidor.
 const HEREDADAS = [
   'PATH', 'Path', 'HOME', 'USERPROFILE', 'LOCALAPPDATA', 'APPDATA', 'SystemRoot', 'TEMP', 'TMP', 'TMPDIR',
-  'MONTAJE_PUERTO', 'MONTAJE_NAVEGADOR'
+  'MONTAJE_NAVEGADOR'
 ]
 
 const leer = (ruta: string) => readFile(ruta, 'utf8').catch(() => null)
