@@ -1,0 +1,36 @@
+Evidencia T19 - casa-dev, HEAD 5ee3da9 + src/modules/generacion/datos. SOLO MODO PRUEBA.
+Grabaciones SINTETICAS; nunca se llamo al proveedor. Sin contraste real.
+
+$ npx vitest run src/modules/generacion/datos/apimart.test.ts
+✓ Compiled workflows in 774ms (20 steps, 1 workflow)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t23
+
+ ✓ src/modules/generacion/datos/apimart.test.ts (28 tests) 2136ms
+   ✓ MODO_PRUEBA (6)
+     ✓ entrega un clip MP4 vertical de la duración pedida, en segundos enteros 874ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  23:00:09
+   Duration  2.44s (tests 93%, import 5%, environment 1%)
+
+exit 0
+
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+
+Montaje real con las muestras de ambos clientes (montaje/render.mjs, prueba temporal, no versionada):
+{"duracion_s":5.63,"peso_bytes":310229,"render_s":26.2} - 1 passed

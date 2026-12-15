@@ -1,0 +1,34 @@
+{
+  "_origen": "SINTÉTICA: escrita a mano según docs.apimart.ai (consultada el 2026-12-14). Nunca salió de APIMart ni costó dinero. Contrastar con una respuesta real antes de usar MODO_PRUEBA=0.",
+  "crear": {
+    "code": 200,
+    "data": [{ "status": "submitted", "task_id": "prueba" }]
+  },
+  "imagen": {
+    "code": 200,
+    "data": {
+      "status": "completed",
+      "progress": 100,
+      "cost": 0,
+      "result": { "images": [{ "url": ["muestra://imagen"], "expires_at": 4102444800 }] }
+    }
+  },
+  "video": {
+    "code": 200,
+    "data": {
+      "status": "completed",
+      "progress": 100,
+      "cost": 0,
+      "result": { "videos": [{ "url": ["muestra://video"], "expires_at": 4102444800 }] }
+    }
+  },
+  "musica": {
+    "code": 200,
+    "data": {
+      "status": "completed",
+      "progress": 100,
+      "cost": 0,
+      "result": { "music": [{ "audio_url": "muestra://musica" }] }
+    }
+  }
+}
