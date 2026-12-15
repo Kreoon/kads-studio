@@ -85,4 +85,15 @@ describe('prototipo: pantalla, API y workflow', () => {
     expect(res.status).toBe(404)
     expect(await res.text()).not.toContain('Kads Studio')
   }, 40_000)
+
+  it('un cuerpo que no es JSON válido responde 400 con el sobre de error', async () => {
+    const res = await fetch(base + '/api/no-existe', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: '{roto',
+      signal: AbortSignal.timeout(30_000)
+    })
+    expect(res.status).toBe(400)
+    expect(await res.json()).toMatchObject({ error: { codigo: 'VALIDACION' } })
+  }, 40_000)
 })
