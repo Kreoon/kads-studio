@@ -201,8 +201,9 @@
       "npm run typecheck"
     ],
     "checkpoint": "git add -A && git commit -m \"T06: Módulos, rutas montadas e integración continua\" && git tag mp-T06",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T02:57:52.443Z"
   },
   {
     "id": "T07",
@@ -270,8 +271,9 @@
       "npm run build"
     ],
     "checkpoint": "git add -A && git commit -m \"T08: Estilo visual base y componentes\" && git tag mp-T08",
-    "estado": "pendiente",
-    "fase_producto": "nucleo"
+    "estado": "hecha",
+    "fase_producto": "nucleo",
+    "actualizado": "2026-12-15T03:04:12.295Z"
   },
   {
     "id": "T09",
