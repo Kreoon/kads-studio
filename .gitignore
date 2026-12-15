@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.workflow-data/
+.output/
+.nitro/
+.vercel/
+.env*
+!.env.example
