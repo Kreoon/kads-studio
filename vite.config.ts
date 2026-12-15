@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
 import { readFile } from 'node:fs/promises'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { workflow } from 'workflow/vite'
 
 // Solo en desarrollo: sin esto Nitro responde /muestrario.html con la pantalla principal.
@@ -23,9 +23,21 @@ const muestrario: Plugin = {
   }
 }
 
+// Vite no deja en process.env las variables sin VITE_, y la API las lee de ahí. Solo al desarrollar:
+// en Vercel ya vienen en el entorno. Lo que ya esté definido gana sobre .env.local.
+const envDelServidor: Plugin = {
+  name: 'env-del-servidor',
+  apply: 'serve',
+  config(_config, { mode }) {
+    for (const [nombre, valor] of Object.entries(loadEnv(mode, process.cwd(), ''))) {
+      process.env[nombre] ??= valor
+    }
+  }
+}
+
 // ADR-003: un solo proyecto. /api/** va a Express; todo lo demás, a la SPA.
 export default defineConfig({
-  plugins: [muestrario, tailwindcss(), nitro(), workflow()],
+  plugins: [envDelServidor, muestrario, tailwindcss(), nitro(), workflow()],
   nitro: {
     routes: {
       '/api/**': { handler: './server/app.ts', format: 'node' }

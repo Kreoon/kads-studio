@@ -80,9 +80,9 @@ describe('prototipo: pantalla, API y workflow', () => {
     expect(JSON.parse(cuerpo)).toEqual({ ok: true })
   }, 40_000)
 
-  it('una ruta /api que no existe responde 404 y no la pantalla', async () => {
+  it('una ruta /api desconocida sin sesión responde 401 y no la pantalla', async () => {
     const res = await pedir('/api/no-existe')
-    expect(res.status).toBe(404)
+    expect(res.status).toBe(401)
     expect(await res.text()).not.toContain('Kads Studio')
   }, 40_000)
 
