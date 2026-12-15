@@ -1,0 +1,31 @@
+T12 · Guion con los cuatro modelos · nodo casa-dev (/srv/data/dev/kads-studio-t12) · MODO_PRUEBA, sin gasto
+Respuestas grabadas sintéticas: ningún modelo real fue llamado.
+
+$ npx vitest run src/ia/guion.test.ts
+✓ Compiled workflows in 1.1s (20 steps, 1 workflow)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t12
+
+ ✓ src/ia/guion.test.ts (28 tests) 862ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  22:35:53
+   Duration  1.22s (tests 81%, import 14%, transform 2%, environment 2%, setup 1%)
+
+exit 0
+
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
