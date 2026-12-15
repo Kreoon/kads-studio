@@ -33,7 +33,7 @@
       "inicio": "2026-12-15T02:09:00.193Z"
     }
   },
-  "actualizado": "2026-12-15T03:07:37.023Z",
+  "actualizado": "2026-12-15T09:40:12.257Z",
   "tipo": "app-ia",
   "audiencia": "Uso personal de Alexander en el MVP; despues emprendedores de e-commerce y dropshipping en LATAM que no programan",
   "escala": "1 persona en el MVP; 3 personas nuevas en la prueba de usabilidad",
@@ -116,7 +116,7 @@
     }
   ],
   "relevo": {
-    "decisiones": 25
+    "decisiones": 27
   },
   "necesidades": {
     "rasgos": [

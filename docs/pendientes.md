@@ -21,3 +21,10 @@
 - T28: cabeceras y cron de vercel.json sin probar en un despliegue (Nitro escribe su propia salida de build): revisar en el primer preview. La CSP permite *.supabase.co; se puede fijar al proyecto de producción.
 - T29: la vista previa en Kreoon y repetir el recorrido allí no se hicieron: no hay despliegue ni cuenta de Vercel. Hacerlo en el primer preview, junto con la revisión de cabeceras y cron de T28.
 - T29: el recorrido se prueba solo en Chromium (escritorio y celular emulado): el disco de casa-dev no da para Firefox ni WebKit.
+
+## Revisión T25–T29 (observaciones menores, sin bloqueo)
+- `continuarAnuncio` (rama «solo volver a montar») pasa de `error` a `montando` sin pasar por el tope de 10 simultáneos; mejor que use `arrancarOEncolar`.
+- `guardarProgreso` (`piezas.ts`) no filtra por estado: un paso repetido podría bajar el progreso; añadir `.eq('estado','generando')`.
+- El mapa `usos` de `contarUso` no se limpia nunca (irrelevante con pocos invitados).
+- El banco de pruebas acumula anuncios «Termo de prueba» y gastos de las corridas e2e: limpiar de vez en cuando; los topes de prueba están subidos (1000/5000 USD) solo en casa-dev.
+- Corridas cortadas dejan anuncios en `montando`/`generando`, un candado `/tmp/kads-e2e-recorrido.lock` y servidores vite huérfanos en casa-dev.
