@@ -123,6 +123,15 @@
         color: var(--texto-suave);
         font-size: 0.875rem;
       }
+      #piezas {
+        margin-top: 24px;
+        font-size: 0.875rem;
+      }
+      #piezas a {
+        display: inline-block;
+        padding: 12px 0;
+        color: var(--texto-suave);
+      }
       @media (min-width: 768px) {
         main {
           padding: 48px 32px 64px;
@@ -198,9 +207,13 @@
           </div>
         </li>
       </ol>
+
+      <!-- Solo en desarrollo: el muestrario no entra en el build. -->
+      <p id="piezas" hidden><a href="/muestrario.html">Ver piezas de diseño</a></p>
     </main>
 
     <script type="module">
+      if (import.meta.env.DEV) document.getElementById('piezas').hidden = false
       const estado = document.getElementById('estado')
       const mostrar = (nombre, texto, icono) => {
         estado.dataset.estado = nombre

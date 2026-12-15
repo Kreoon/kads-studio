@@ -1,0 +1,141 @@
+@import 'tailwindcss' source('../');
+
+/* Fuente de verdad: masterplan/DESIGN.md. Ningún color, tamaño ni duración fuera de aquí. */
+:root {
+  color-scheme: light dark;
+  --fondo: #f3eee3;
+  --superficie: #fcfaf5;
+  --superficie2: #e9e2d3;
+  --texto: #16161a;
+  --texto-suave: #5a564d;
+  --acento: #7a5b22;
+  --acento-hover: #634918;
+  --acento-texto: #7a5b22;
+  --sobre-acento: #fcfaf5;
+  --acento-fondo: #efe4cc;
+  --exito: #2f6b2a;
+  --exito-fondo: #e2eedc;
+  --aviso: #8f4a0e;
+  --aviso-fondo: #f7e6d3;
+  --error: #a3342a;
+  --error-fondo: #f6e0dc;
+  --sobre-error: #fcfaf5;
+  --borde: #d8d0be;
+  --borde-control: #7f796c;
+  --foco: #7a5b22;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #16161a;
+    --superficie: #1e1e23;
+    --superficie2: #2a2a30;
+    --texto: #f3eee3;
+    --texto-suave: #b4aea2;
+    --acento: #c9a66b;
+    --acento-hover: #e2c690;
+    --acento-texto: #e2c690;
+    --sobre-acento: #16161a;
+    --acento-fondo: #322a1c;
+    --exito: #8fbf7a;
+    --exito-fondo: #22301f;
+    --aviso: #e89a5c;
+    --aviso-fondo: #36261a;
+    --error: #e58a7d;
+    --error-fondo: #3a2220;
+    --sobre-error: #16161a;
+    --borde: #34343b;
+    --borde-control: #7d786f;
+    --foco: #e2c690;
+  }
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie2: var(--superficie2);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-acento: var(--acento);
+  --color-acento-hover: var(--acento-hover);
+  --color-acento-texto: var(--acento-texto);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-acento-fondo: var(--acento-fondo);
+  --color-exito: var(--exito);
+  --color-exito-fondo: var(--exito-fondo);
+  --color-aviso: var(--aviso);
+  --color-aviso-fondo: var(--aviso-fondo);
+  --color-error: var(--error);
+  --color-error-fondo: var(--error-fondo);
+  --color-sobre-error: var(--sobre-error);
+  --color-borde: var(--borde);
+  --color-borde-control: var(--borde-control);
+  --color-foco: var(--foco);
+
+  --font-titulos: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-completo: 9999px;
+
+  --shadow-*: initial;
+  --shadow-baja: 0 1px 2px rgb(0 0 0 / 0.16);
+  --shadow-media: 0 8px 24px rgb(0 0 0 / 0.28);
+
+  --ease-salida: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-entrada: cubic-bezier(0.4, 0, 1, 1);
+  --ease-estandar: cubic-bezier(0.2, 0, 0.2, 1);
+
+  --container-formulario: 640px;
+  --container-recibo: 420px;
+  --container-pagina: 1040px;
+}
+
+@layer base {
+  body {
+    background: var(--fondo);
+    color: var(--texto);
+    font: 400 1rem/1.55 var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulos);
+    line-height: 1.15;
+  }
+  h1 {
+    font-size: 1.563rem;
+    font-weight: 700;
+  }
+  h2,
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  @media (min-width: 768px) {
+    h1 {
+      font-size: 1.953rem;
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}

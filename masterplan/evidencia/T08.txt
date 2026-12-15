@@ -1,0 +1,75 @@
+# T08 · evidencia (casa-dev, /srv/data/dev/kads-studio-t08: HEAD + archivos de T08)
+HEAD base: 68b0fe2
+$ npx vitest run src/shared/formato.test.ts
+✓ Compiled workflows in 1.3s (20 steps, 1 workflow)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t08
+
+ ✓ src/shared/formato.test.ts (16 tests) 852ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  22:03:40
+   Duration  1.05s (tests 95%, environment 1%, setup 1%, transform 1%, import 1%, worker 1%)
+
+exit 0
+$ npx vitest run src/shared/ui/tokens.test.ts
+✓ Compiled workflows in 716ms (20 steps, 1 workflow)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t08
+
+ ✓ src/shared/ui/tokens.test.ts (2 tests) 797ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  22:03:43
+   Duration  977ms (tests 96%, environment 1%, setup 1%, transform 1%, import 1%)
+
+exit 0
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
+$ npm run build
+.output/server/_libs/@vercel/queue+[...].mjs               165.61 kB │ gzip:  42.02 kB
+.output/server/_libs/jose+vercel__oidc.mjs                 170.76 kB │ gzip:  29.14 kB
+.output/server/_libs/vercel__cli-config3.mjs               186.32 kB │ gzip:  39.83 kB
+.output/server/_libs/vercel__cli-config.mjs                186.32 kB │ gzip:  39.84 kB
+.output/server/_libs/accepts+[...].mjs                     227.42 kB │ gzip:  30.71 kB
+.output/server/_libs/workflow__core.mjs                    310.68 kB │ gzip:  82.09 kB
+.output/server/_libs/workflow__core5.mjs                   376.37 kB │ gzip: 101.96 kB
+.output/server/_libs/@workflow/core+[5...].mjs             415.33 kB │ gzip: 113.08 kB
+.output/server/_libs/@workflow/core+[...].mjs              421.28 kB │ gzip: 110.94 kB
+.output/server/_libs/@workflow/core+[3...].mjs             496.41 kB │ gzip: 139.49 kB
+.output/server/_libs/body-parser+[...].mjs                 507.21 kB │ gzip: 204.33 kB
+.output/server/index.mjs                                   531.05 kB │ gzip: 123.04 kB
+.output/server/_libs/@workflow/core+[2...].mjs           1,256.45 kB │ gzip: 304.61 kB
+.output/server/_libs/quickjs-wasi+workflow__core.mjs     1,784.01 kB │ gzip: 643.11 kB
+.output/server/_libs/@workflow/core+[4...].mjs           1,830.45 kB │ gzip: 460.74 kB
+
+✓ built in 2.27s
+[nitro] ℹ Generated .output/nitro.json
+
+[nitro] ✔ You can preview this build using npx vite preview
+exit 0
+$ busqueda del muestrario en el build
+archivos: 0
+
+# Chromium (servidor temporal 127.0.0.1:48610, 390 y 1280 px, claro y oscuro)
+# primario esperado: claro rgb(122,91,34), oscuro rgb(201,166,107); bajos = controles de menos de 44 px
+light 390 {"fondo":"rgb(243, 238, 227)","desborde":0,"primario":"rgb(122, 91, 34)","bajos":[],"focoEnDialogo":"Volver","focoAlCerrar":"Abrir diálogo"} errores: []
+dark 390 {"fondo":"rgb(22, 22, 26)","desborde":0,"primario":"rgb(201, 166, 107)","bajos":[],"focoEnDialogo":"Volver","focoAlCerrar":"Abrir diálogo"} errores: []
+light 1280 {"fondo":"rgb(243, 238, 227)","desborde":0,"primario":"rgb(122, 91, 34)","bajos":[],"focoEnDialogo":"Volver","focoAlCerrar":"Abrir diálogo"} errores: []
+dark 1280 {"fondo":"rgb(22, 22, 26)","desborde":0,"primario":"rgb(201, 166, 107)","bajos":[],"focoEnDialogo":"Volver","focoAlCerrar":"Abrir diálogo"} errores: []
+enlace desde el inicio -> /muestrario.html
+exit 0
