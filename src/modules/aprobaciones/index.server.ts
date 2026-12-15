@@ -3,3 +3,5 @@
 import { Router } from 'express'
 
 export const rutasAprobaciones = Router()
+
+export { pagar, SinCobro, type Paso, type Pago, type Respuesta } from './logica/pagar'

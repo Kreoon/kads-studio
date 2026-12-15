@@ -1,0 +1,29 @@
+T18 · Libro de gasto: pagar una sola vez · nodo casa-dev (Supabase de pruebas local)
+
+$ npx vitest run tests/flujo/idempotencia.test.ts tests/flujo/tope.test.ts
+✓ Compiled workflows in 973ms (20 steps, 1 workflow)
+[warn] [nitro] The `rollup:before` hook is deprecated. Use `build:config` instead (the config is passed as `{ rollup }`, `{ rolldown }`, `{ rspack }` or `{ bun }`).
+
+ RUN  v5.1.2 /srv/data/dev/kads-studio-t07
+
+ ✓ tests/flujo/tope.test.ts (3 tests) 1227ms
+ ✓ tests/flujo/idempotencia.test.ts (9 tests) 1394ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  22:56:58
+   Duration  2.00s (tests 77%, import 20%, transform 2%, environment 1%, setup 1%)
+
+exit 0
+$ npm run lint
+
+> kads-studio@0.0.0 lint
+> eslint .
+
+exit 0
+$ npm run typecheck
+
+> kads-studio@0.0.0 typecheck
+> tsc --noEmit
+
+exit 0
